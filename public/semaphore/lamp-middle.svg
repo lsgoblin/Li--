@@ -1,0 +1,50 @@
+<svg width="68mm" height="40mm" preserveAspectRatio="none" version="1.1" viewBox="0 0 68 40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <defs>
+  <clipPath id="clipPath2684">
+   <circle cx="105.02" cy="149.48" r="12.315" d="m 117.33184,149.48372 a 12.315303,12.315303 0 0 1 -12.31531,12.3153 12.315303,12.315303 0 0 1 -12.3153,-12.3153 12.315303,12.315303 0 0 1 12.3153,-12.3153 12.315303,12.315303 0 0 1 12.31531,12.3153 z" display="none" fill="url(#radialGradient2688)" stroke="#000" stroke-linecap="round" stroke-width="2.5" style="mix-blend-mode:normal;paint-order:markers fill stroke"/>
+   <path class="powerclip" d="m65.977 124.28h78.046v49.463h-78.046zm51.355 25.208a12.315 12.315 0 0 0-12.315-12.315 12.315 12.315 0 0 0-12.315 12.315 12.315 12.315 0 0 0 12.315 12.315 12.315 12.315 0 0 0 12.315-12.315z" fill="url(#radialGradient2688)" stroke="#000" stroke-linecap="round" stroke-width="2.5" style="mix-blend-mode:normal;paint-order:markers fill stroke"/>
+  </clipPath>
+  <radialGradient id="radialGradient2688" cx="36.308" cy="37.416" r="13.565" gradientTransform="translate(68.709 112.07)" gradientUnits="userSpaceOnUse">
+   <stop stop-color="#3a3a3a" offset="0"/>
+   <stop stop-color="#3a3a3a" stop-opacity="0" offset="1"/>
+  </radialGradient>
+  <radialGradient id="radialGradient24075" cx="34.046" cy="21.228" r="13.565" gradientUnits="userSpaceOnUse">
+   <stop stop-opacity="0" offset="0"/>
+   <stop stop-color="#090909" offset="1"/>
+  </radialGradient>
+ </defs>
+ <g transform="translate(-70.972 -128.28)">
+  <path transform="matrix(.9997 0 0 1.0139 .0021326 -2.7962)" d="m71.977 129.28v38.463h66.046v-38.463" clip-path="url(#clipPath2684)" fill="#1a1a1a" stroke="#000" stroke-width="1.9744"/>
+ </g>
+ <g transform="translate(-.00040635 -.025509)">
+  <g transform="translate(-.037203)">
+   <circle cx="34.046" cy="21.228" r="12.315" fill="url(#radialGradient24075)" stroke="#000" stroke-linecap="round" stroke-width="2.5" style="mix-blend-mode:normal;paint-order:markers fill stroke"/>
+   <g fill="none">
+    <g stroke="#1a1a1a" stroke-linecap="butt" stroke-width=".3">
+     <circle cx="34.124" cy="21.304" r="3.3916" style="paint-order:markers fill stroke"/>
+     <circle cx="34.142" cy="21.304" r="4.653" style="paint-order:markers fill stroke"/>
+     <circle cx="34.126" cy="21.288" r="5.8368" style="paint-order:markers fill stroke"/>
+     <circle cx="34.144" cy="21.306" r="6.9982" style="paint-order:markers fill stroke"/>
+     <circle cx="34.126" cy="21.288" r="8.4344" style="paint-order:markers fill stroke"/>
+    </g>
+    <g stroke="#fff">
+     <ellipse cx="23.429" cy="27.493" rx=".45453" ry=".43886" stroke-linecap="round" stroke-width=".12884" style="paint-order:markers fill stroke"/>
+     <path d="m23.115 27.173 0.64209 0.6421" stroke-width=".1"/>
+     <ellipse cx="44.768" cy="27.492" rx=".45453" ry=".43886" stroke-linecap="round" stroke-width=".12884" style="paint-order:markers fill stroke"/>
+     <path d="m44.454 27.172 0.64209 0.6421" stroke-width=".1"/>
+     <ellipse cx="34.009" cy="8.7635" rx=".45453" ry=".43886" stroke-linecap="round" stroke-width=".12884" style="paint-order:markers fill stroke"/>
+     <path d="m33.695 8.4434 0.64209 0.6421" stroke-width=".1"/>
+     <ellipse cx="44.774" cy="15.02" rx=".45453" ry=".43886" stroke-linecap="round" stroke-width=".12884" style="paint-order:markers fill stroke"/>
+     <path d="m44.459 14.7 0.64209 0.6421" stroke-width=".1"/>
+     <ellipse cx="34.01" cy="33.702" rx=".45453" ry=".43886" stroke-linecap="round" stroke-width=".12884" style="paint-order:markers fill stroke"/>
+     <path d="m33.695 33.382 0.64209 0.6421" stroke-width=".1"/>
+     <ellipse cx="23.18" cy="14.972" rx=".45453" ry=".43886" stroke-linecap="round" stroke-width=".12884" style="paint-order:markers fill stroke"/>
+     <path d="m22.866 14.652 0.64209 0.6421" stroke-width=".1"/>
+    </g>
+    <path d="m48.557 21.244c0-7.8458-6.6957-14.534-14.52-14.534s-14.52 6.6878-14.52 14.534" stroke="#000" stroke-linejoin="bevel" stroke-width="2"/>
+   </g>
+  </g>
+  <circle cx="19.406" cy="4.0184" r=".81558" fill="#fff" stroke="#fff" stroke-linejoin="bevel" stroke-width=".5" style="paint-order:markers fill stroke"/>
+  <circle cx="48.3" cy="4.0187" r=".81558" fill="#fff" stroke="#fff" stroke-linejoin="bevel" stroke-width=".5" style="paint-order:markers fill stroke"/>
+ </g>
+</svg>

@@ -1,0 +1,238 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Light theme. Applied when <html> carries `.light`. */
+  :root,
+  .light {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 42%;
+    --accent: 0 0% 94%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 20%;
+    --radius: 0.65rem;
+
+    --signal-clear: 142 71% 38%;
+    --signal-caution: 38 92% 44%;
+    --signal-stop: 0 84% 52%;
+  }
+
+  .dark {
+    /* Dark is the default — this app is a control-room surface, not a document. */
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 5.5%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 6.5%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --radius: 0.65rem;
+
+    --signal-clear: 142 71% 45%;
+    --signal-caution: 38 92% 50%;
+    --signal-stop: 0 84% 60%;
+  }
+
+  :root {
+    /* Overridden at runtime by ThemeProvider. */
+    --accent-color: #38bdf8;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings:
+      'rlig' 1,
+      'calt' 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-foreground/15;
+  }
+}
+
+@layer components {
+  /* Frosted surface used by the header and floating controls. */
+  .glass {
+    @apply border border-border bg-background/70 backdrop-blur-xl backdrop-saturate-150;
+  }
+
+  .dark .glass {
+    @apply border-white/[0.08] bg-black/60;
+  }
+
+  .grid-fade {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.35) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+  }
+
+  /*
+   * Signal lamp cell — structure mirrors the reference PKP signal simulator's
+   * own component markup (a `Lens` box per chamber, holding a `Background`
+   * hood image and a circular `Color` div positioned inside it via custom
+   * properties), rather than a hand-drawn SVG. See Semaphore.tsx.
+   */
+  .signal-lens {
+    position: relative;
+    width: var(--width);
+    height: var(--height);
+    clear: both;
+    float: left;
+  }
+
+  .signal-lens-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    pointer-events: none;
+  }
+
+  .signal-lens-color {
+    position: absolute;
+    top: var(--top);
+    left: var(--left);
+    width: var(--width);
+    height: var(--height);
+    border-radius: 50%;
+    transition:
+      background-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Leaflet overrides — the stock theme is light and clashes badly with dark.  */
+/* -------------------------------------------------------------------------- */
+
+.leaflet-container {
+  /* Both set by the map component from the active basemap style. */
+  background: var(--map-bg, #0a0a0a);
+  font-family: inherit;
+  outline: none;
+}
+
+.leaflet-tile-pane {
+  filter: var(--map-filter, none);
+}
+
+.leaflet-control-attribution {
+  background: hsl(var(--background) / 0.75) !important;
+  color: hsl(var(--muted-foreground)) !important;
+  backdrop-filter: blur(8px);
+  border-radius: 6px 0 0 0;
+  font-size: 10px !important;
+  padding: 2px 6px !important;
+}
+
+.leaflet-control-attribution a {
+  color: hsl(var(--foreground) / 0.75) !important;
+}
+
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.leaflet-control-zoom a {
+  background: hsl(var(--background) / 0.85) !important;
+  color: hsl(var(--foreground) / 0.9) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  backdrop-filter: blur(12px);
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 30px !important;
+  font-size: 16px !important;
+  transition: background 150ms ease;
+}
+
+.leaflet-control-zoom a:first-child {
+  border-radius: 8px 8px 0 0 !important;
+}
+.leaflet-control-zoom a:last-child {
+  border-radius: 0 0 8px 8px !important;
+  border-top: none !important;
+}
+.leaflet-control-zoom a:hover {
+  background: hsl(var(--accent)) !important;
+}
+
+/* Markers are custom DOM; kill the default icon chrome. */
+.leaflet-div-icon {
+  background: transparent;
+  border: none;
+}
+
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tooltips styled to match the app surface rather than Leaflet's default. */
+.leaflet-tooltip.srm-tooltip {
+  background: hsl(var(--popover) / 0.94);
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+  color: hsl(var(--popover-foreground));
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+  backdrop-filter: blur(10px);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 5px 9px;
+}
+
+.leaflet-tooltip.srm-tooltip::before {
+  display: none;
+}
