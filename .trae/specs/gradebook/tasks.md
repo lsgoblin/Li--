@@ -2,15 +2,15 @@
 
 Each task changes one main class and its test class. Do the tasks in order.
 
-- [ ] T1: `Student` record with ID and name validation
+- [x] T1: `Student` record with ID and name validation
   - Files: `Student.java`, `StudentTest.java`
   - Check: `./mvnw -Dtest=StudentTest test`
-- [ ] T2: `addStudent` and `addScore` (R1, R2; AC1-AC4)
+- [x] T2: `addStudent` and `addScore` (R1, R2; AC1-AC4)
   - Files: `GradeBook.java`, `GradeBookTest.java`
   - Check: `./mvnw -Dtest=GradeBookTest test`
-- [ ] T3: `average` and `isPassing` (R3, R4; AC5-AC7)
+- [x] T3: `average` and `isPassing` (R3, R4; AC5-AC7)
   - Files: `GradeBook.java`, `GradeBookTest.java`
   - Check: `./mvnw -Dtest=GradeBookTest test`
-- [ ] T4: `failingStudents` (R5; AC8-AC9), then run the whole suite
+- [x] T4: `failingStudents` (R5; AC8-AC9), then run the whole suite
   - Files: `GradeBook.java`, `GradeBookTest.java`
   - Check: `./mvnw test`
