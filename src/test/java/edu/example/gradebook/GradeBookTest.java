@@ -97,4 +97,36 @@ class GradeBookTest {
         assertThrows(UnsupportedOperationException.class,
                 () -> failing.add(new Student("S005", "Eve")));
     }
+
+    // AC10
+    @Test
+    void dropsLowestWithThreeScores() {
+        book.addScore("S001", 70);
+        book.addScore("S001", 80);
+        book.addScore("S001", 90);
+        assertEquals(85.0, book.averageWithoutLowest("S001").getAsDouble());
+        assertEquals(80.0, book.average("S001").getAsDouble());
+    }
+
+    // AC11
+    @Test
+    void keepsAllWithTwoScores() {
+        book.addScore("S001", 70);
+        book.addScore("S001", 80);
+        assertEquals(75.0, book.averageWithoutLowest("S001").getAsDouble());
+    }
+
+    // AC12
+    @Test
+    void dropsOnlyOneLowest() {
+        book.addScore("S001", 60);
+        book.addScore("S001", 60);
+        book.addScore("S001", 90);
+        assertEquals(75.0, book.averageWithoutLowest("S001").getAsDouble());
+    }
+
+    @Test
+    void averageWithoutLowestIsEmptyWithoutScores() {
+        assertTrue(book.averageWithoutLowest("S001").isEmpty());
+    }
 }

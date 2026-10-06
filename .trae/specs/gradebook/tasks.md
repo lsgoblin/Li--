@@ -14,3 +14,7 @@ Each task changes one main class and its test class. Do the tasks in order.
 - [x] T4: `failingStudents` (R5; AC8-AC9), then run the whole suite
   - Files: `GradeBook.java`, `GradeBookTest.java`
   - Check: `./mvnw test`
+- [x] T5: `averageWithoutLowest` (R6; AC10-AC12), added with `/Plan`
+  - Plan: `.trae/documents/drop-lowest-plan.md`
+  - Files: `GradeBook.java`, `GradeBookTest.java`
+  - Check: `./mvnw test` (all earlier tests unchanged and passing)

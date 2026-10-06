@@ -1,6 +1,7 @@
 package edu.example.gradebook;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
@@ -44,6 +45,21 @@ public class GradeBook {
         return scores.get(studentId).stream()
                 .mapToInt(Integer::intValue)
                 .average();
+    }
+
+    /** R6: with three or more scores, drop one lowest score before averaging. */
+    public OptionalDouble averageWithoutLowest(String studentId) {
+        requireKnown(studentId);
+        List<Integer> list = scores.get(studentId);
+        if (list.size() < 3) {
+            return average(studentId);
+        }
+        int sum = 0;
+        for (int score : list) {
+            sum += score;
+        }
+        int lowest = Collections.min(list);
+        return OptionalDouble.of((double) (sum - lowest) / (list.size() - 1));
     }
 
     /** R3: 60 or more is passing. */

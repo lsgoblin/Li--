@@ -11,4 +11,7 @@ Tick an item only after the named test has actually run and passed.
 - [x] AC7 no scores gives empty average: `GradeBookTest.averageIsEmptyWithoutScores`
 - [x] AC8 failing list sorted by ID: `GradeBookTest.failingStudentsSortedById`
 - [x] AC9 failing list is read-only: `GradeBookTest.failingStudentsIsUnmodifiable`
+- [x] AC10 drop one lowest of three: `GradeBookTest.dropsLowestWithThreeScores`
+- [x] AC11 fewer than three, nothing dropped: `GradeBookTest.keepsAllWithTwoScores`
+- [x] AC12 only one lowest dropped: `GradeBookTest.dropsOnlyOneLowest`
 - [x] Whole suite: `./mvnw test` reports 0 failures and 0 errors

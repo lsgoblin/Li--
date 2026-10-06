@@ -21,6 +21,9 @@ and list the students who are failing.
 - R4: The average is an unrounded double. A student with no scores has no average.
 - R5: The failing list contains students with at least one score whose average is below 60,
   sorted by ID, and cannot be modified by the caller.
+- R6 (added for demo 2): With three or more scores, `averageWithoutLowest` drops one lowest
+  score before averaging. With fewer than three scores it returns the normal average.
+  `average` itself does not change.
 
 ## Acceptance criteria (input -> expected result)
 
@@ -35,3 +38,6 @@ and list the students who are failing.
 | AC7 | R4 | no scores | `OptionalDouble.empty()` |
 | AC8 | R5 | `S002` avg 50, `S001` avg 55, `S003` avg 90, `S004` no scores | `[S001, S002]` |
 | AC9 | R5 | modify the returned list | throws `UnsupportedOperationException` |
+| AC10 | R6 | scores `70`, `80`, `90` | `averageWithoutLowest` is `85.0`; `average` is still `80.0` |
+| AC11 | R6 | scores `70`, `80` | `averageWithoutLowest` is `75.0` (nothing dropped) |
+| AC12 | R6 | scores `60`, `60`, `90` | `averageWithoutLowest` is `75.0` (only one 60 dropped) |
