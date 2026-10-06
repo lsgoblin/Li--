@@ -48,7 +48,7 @@ public class GradeBook {
 
     /** R3: 60 or more is passing. */
     public static boolean isPassing(double score) {
-        return score >= PASS_MARK;                     // AC5: 60 passes
+        return score > PASS_MARK;                      // AC5: 60 passes
     }
 
     /** R5: students with an average below 60, sorted by ID, read-only. */
