@@ -1,0 +1,12 @@
+$ ./run.sh S002 --trace
+Using the offline fake model, scenario: normal
+  -> user: Student S002 (Bob) has 3 recorded score(s), average 50.0. Draft feedback for thi ...
+  <- tool call getScores {"studentId":"S002"}
+  -> tool: {"studentId":"S002","scores":[45,55,50],"average":50.0}
+  <- content (stop): {"summary":"Average 50 over 3 recorded scores.", "strength":"Consistent work on  ...
+status: REVIEW_REQUIRED
+summary:    Average 50 over 3 recorded scores.
+strength:   Consistent work on the exercises.
+suggestion: Book a review session on the basics.
+risk:       MEDIUM
+evidence:   [gradebook, scores:S002]

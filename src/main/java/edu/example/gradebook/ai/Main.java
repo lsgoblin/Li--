@@ -86,7 +86,7 @@ public class Main {
             return "(none)";
         }
         String flat = text.replaceAll("\\s+", " ");
-        return flat.length() > 110 ? flat.substring(0, 110) + " ..." : flat;
+        return flat.length() > 80 ? flat.substring(0, 80) + " ..." : flat;
     }
 
     /** The scripted offline model: one tool round, then a draft. Each scenario breaks one rule. */

@@ -1,0 +1,12 @@
+$ ./run.sh S002 --bad
+status: INVALID_DRAFT
+reason: a failing average cannot be reported as LOW risk (average 50.0)
+
+$ ./run.sh S002 --scope
+status: TOOL_SCOPE
+reason: unknown tool: setScore
+
+$ ./run.sh S002 --loop
+status: STEP_LIMIT
+reason: the model asked for tools in 3 rounds without producing a draft
+

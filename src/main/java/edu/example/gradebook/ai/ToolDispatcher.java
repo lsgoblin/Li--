@@ -28,8 +28,8 @@ public class ToolDispatcher {
         String requested = readStudentId(call.arguments());
         // The model may only ask about the student this run is about.
         if (requested != null && !requested.equals(selectedStudentId)) {
-            throw new Tools.ToolScopeException(
-                    "cross-student request: asked for " + requested + " during a run about " + selectedStudentId);
+            throw new Tools.ToolScopeException("cross-student request: asked for "
+                    + requested + " during a run about " + selectedStudentId);
         }
         String result = tools.execute(call.name(), selectedStudentId);
         return new Message(Message.TOOL, result, java.util.Map.of(
