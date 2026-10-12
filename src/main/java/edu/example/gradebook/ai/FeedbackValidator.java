@@ -12,10 +12,10 @@ import java.util.Set;
  * Turns the model's text into a Feedback value, or refuses it.
  *
  * Three layers, and they are different questions:
- *   1. is it JSON at all?            (syntax)
- *   2. are the fields there and the right type? (structure)
- *   3. does it agree with the grade book?       (business rules)
- * A value can pass 1 and 2 and still be rejected here.
+ *   1. is it JSON at all?                        (syntax)
+ *   2. exactly the agreed fields, right types?   (structure)
+ *   3. does it agree with Java's own data?       (business rules)
+ * These checks catch obvious errors. They do not prove the text is good: the teacher still reviews it.
  */
 public class FeedbackValidator {
 
@@ -36,7 +36,11 @@ public class FeedbackValidator {
         }
     }
 
-    public Feedback validate(String studentId, String modelContent) {
+    /**
+     * @param suppliedSources the evidence this draft may cite: "gradebook" and the ids of the
+     *                        passages Java has sent in this session
+     */
+    public Feedback validate(String studentId, String modelContent, Set<String> suppliedSources) {
         JsonNode root = parse(modelContent);
         checkShape(root);
         List<String> evidence = readEvidence(root);
@@ -45,6 +49,7 @@ public class FeedbackValidator {
                 text(root, "suggestion"), readRisk(root), evidence);
 
         checkAgainstGradeBook(draft);
+        checkEvidence(draft, suppliedSources);
         return draft;
     }
 
@@ -69,6 +74,7 @@ public class FeedbackValidator {
         if (!root.isObject()) {
             throw new InvalidFeedbackException("the content must be a JSON object");
         }
+        // Exactly the agreed fields: none missing (checked below) and none extra.
         List<String> unknown = new ArrayList<>();
         root.fieldNames().forEachRemaining(name -> {
             if (!ALLOWED.contains(name)) {
@@ -122,7 +128,11 @@ public class FeedbackValidator {
         return evidence;
     }
 
-    /** The checks that make this application, and not the model, the authority on the student. */
+    /**
+     * The ground truth is the GradeBook: the student's average and the pass mark (60).
+     *   average below 60  ->  MEDIUM or HIGH   (never LOW)
+     *   average 60 or more ->  LOW or MEDIUM   (never HIGH)
+     */
     private void checkAgainstGradeBook(Feedback draft) {
         OptionalDouble average = gradeBook.average(draft.studentId());
         if (average.isEmpty()) {
@@ -137,9 +147,13 @@ public class FeedbackValidator {
             throw new InvalidFeedbackException(
                     "a passing average cannot be reported as HIGH risk (average " + average.getAsDouble() + ")");
         }
+    }
+
+    /** A draft may only cite what Java actually sent. A made-up passage id is rejected. */
+    private void checkEvidence(Feedback draft, Set<String> suppliedSources) {
         for (String source : draft.evidence()) {
-            if (!source.equals("gradebook") && !source.startsWith("scores:")) {
-                throw new InvalidFeedbackException("unknown evidence source: " + source);
+            if (!suppliedSources.contains(source)) {
+                throw new InvalidFeedbackException("cites a source that was never supplied: " + source);
             }
         }
     }

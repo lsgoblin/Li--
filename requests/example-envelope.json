@@ -9,13 +9,13 @@
         "content": null,
         "tool_calls": [
           {
-            "id": "call_scores_1",
+            "id": "call_notes_1",
             "type": "function",
-            "function": { "name": "getScores", "arguments": "{\"studentId\":\"S002\"}" }
+            "function": { "name": "searchNotes", "arguments": "{\"query\":\"catching exceptions\"}" }
           }
         ]
       }
     }
   ],
-  "usage": { "prompt_tokens": 412, "completion_tokens": 24, "total_tokens": 436 }
+  "usage": { "prompt_tokens": 905, "completion_tokens": 21, "total_tokens": 926 }
 }

@@ -28,12 +28,12 @@ public class FakeModelClient implements ModelClient {
     }
 
     /** The messages the application sent, one entry per call. Inspect these in tests. */
-    public List<List<Message>> transcripts() {
+    public synchronized List<List<Message>> transcripts() {
         return List.copyOf(transcripts);
     }
 
     @Override
-    public ModelTurn complete(List<Message> messages, List<ToolDefinition> tools) {
+    public synchronized ModelTurn complete(List<Message> messages, List<ToolDefinition> tools) {
         transcripts.add(List.copyOf(messages));
         ModelTurn turn = script.pollFirst();
         if (turn == null) {

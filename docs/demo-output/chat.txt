@@ -1,0 +1,36 @@
+$ ./run.sh S002 --chat --trace
+Using the offline fake model, scenario: normal
+  -> [2 messages] user: Student S002 (Bob). Pass mark 60. Scores by exercise: E1 Maps 45, E2 Lists 55, E ...
+  <- tool call getClassAverage {}
+  -> [4 messages] tool: {"classAverage":64.1}
+  <- content (stop): {"summary":"Average 50 over 3 exercises.", "strength":"Hands in every exercise." ...
+status: REVIEW_REQUIRED
+summary:    Average 50 over 3 exercises.
+strength:   Hands in every exercise.
+suggestion: Reread maps-1 and redo the Maps exercise.
+risk:       MEDIUM
+evidence:   [gradebook, maps-1]
+
+teacher: Also point the student to the notes on catching exceptions.
+  -> [6 messages] user: Also point the student to the notes on catching exceptions.
+  <- tool call searchNotes {"query":"catching exceptions"}
+  -> [8 messages] tool: {"query":"catching exceptions","passages":[{"id":"exceptions-2","title":"Catchin ...
+  <- content (stop): {"summary":"Average 50 over 3 exercises.", "strength":"Hands in every exercise." ...
+status: REVIEW_REQUIRED
+summary:    Average 50 over 3 exercises.
+strength:   Hands in every exercise.
+suggestion: Reread maps-1 and redo the Maps exercise. Then read exceptions-2 on try and catch.
+risk:       MEDIUM
+evidence:   [gradebook, maps-1, exceptions-2]
+history:    9 messages, 2979 chars; old messages dropped so far: 0
+
+teacher: Make the suggestion shorter.
+  -> [7 messages] user: Make the suggestion shorter.
+  <- content (stop): {"summary":"Average 50 over 3 exercises.", "strength":"Hands in every exercise." ...
+status: REVIEW_REQUIRED
+summary:    Average 50 over 3 exercises.
+strength:   Hands in every exercise.
+suggestion: Read maps-1 and exceptions-2.
+risk:       MEDIUM
+evidence:   [gradebook, maps-1, exceptions-2]
+history:    8 messages, 2850 chars; old messages dropped so far: 3

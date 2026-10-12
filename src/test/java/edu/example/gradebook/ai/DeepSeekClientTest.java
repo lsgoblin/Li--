@@ -27,8 +27,8 @@ class DeepSeekClientTest {
                   "role": "assistant",
                   "content": null,
                   "tool_calls": [{
-                    "id": "call_topics_1",
-                    "function": {"name": "getScores", "arguments": "{\\"studentId\\":\\"S001\\"}"}
+                    "id": "call_notes_1",
+                    "function": {"name": "searchNotes", "arguments": "{\\"query\\":\\"maps\\"}"}
                   }]
                 }
               }]
@@ -47,8 +47,8 @@ class DeepSeekClientTest {
         ModelTurn turn = DeepSeekClient.parseEnvelope(TOOL_ENVELOPE);
         assertTrue(turn.wantsTools());
         assertEquals(1, turn.toolCalls().size());
-        assertEquals("getScores", turn.toolCalls().get(0).name());
-        assertEquals("call_topics_1", turn.toolCalls().get(0).id());
+        assertEquals("searchNotes", turn.toolCalls().get(0).name());
+        assertEquals("call_notes_1", turn.toolCalls().get(0).id());
     }
 
     @Test
@@ -60,7 +60,7 @@ class DeepSeekClientTest {
     void theRequestBodyNamesTheModelAndKeepsRoles() {
         DeepSeekClient client = new DeepSeekClient("https://example.invalid", "deepseek-chat", "test-key");
         String body = client.requestBody(List.of(Message.system("rules"), Message.user("draft it")),
-                new Tools(new edu.example.gradebook.GradeBook()).definitions());
+                new Tools(new edu.example.gradebook.GradeBook(), Fixtures.notes()).definitions());
         assertTrue(body.contains("\"model\":\"deepseek-chat\""), body);
         assertTrue(body.contains("\"role\":\"system\""), body);
         assertTrue(body.contains("\"tools\""), body);
