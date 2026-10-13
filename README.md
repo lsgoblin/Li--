@@ -11,6 +11,8 @@ The code for the v2.0 slides is kept under the git tag `v2.0`.
 
 ## Run
 
+Studying on your own? Follow the step-by-step [demo walkthrough](docs/demo-walkthrough.md): offline, live model, failures.
+
 Needs JDK 17 or newer.
 
 ```bash
