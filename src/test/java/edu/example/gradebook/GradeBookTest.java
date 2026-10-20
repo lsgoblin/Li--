@@ -11,6 +11,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 class GradeBookTest {
@@ -21,6 +22,42 @@ class GradeBookTest {
     void setUp() {
         book = new GradeBook();
         book.addStudent(new Student("S001", "Alice"));
+    }
+
+    @Test
+    void addsStudentWithIndependentScores() {
+        Student student = new Student("S002", "Bob");
+        book.addScore("S001", 80);
+
+        book.addStudent(student);
+
+        assertEquals(OptionalDouble.empty(), book.average("S002"));
+        book.addScore("S002", 50);
+        assertEquals(50.0, book.average("S002").getAsDouble());
+        assertEquals(80.0, book.average("S001").getAsDouble());
+        assertEquals(List.of(student), book.failingStudents());
+    }
+
+    @Test
+    void rejectsNullStudent() {
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> book.addStudent(null));
+
+        assertEquals("student must not be null", exception.getMessage());
+        book.addScore("S001", 80);
+        assertEquals(80.0, book.average("S001").getAsDouble());
+    }
+
+    @Test
+    void rejectedDuplicateKeepsOriginalStudentAndScores() {
+        book.addScore("S001", 50);
+
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> book.addStudent(new Student("S001", "Another Alice")));
+
+        assertEquals("duplicate student id: S001", exception.getMessage());
+        assertEquals(50.0, book.average("S001").getAsDouble());
+        assertEquals(List.of(new Student("S001", "Alice")), book.failingStudents());
     }
 
     // AC1
@@ -51,6 +88,52 @@ class GradeBookTest {
     @Test
     void rejectsScoreForUnknownStudent() {
         assertThrows(IllegalArgumentException.class, () -> book.addScore("S999", 80));
+    }
+
+    @Test
+    void appendsScoresIncludingRepeatedValues() {
+        book.addScore("S001", 80);
+        book.addScore("S001", 80);
+        book.addScore("S001", 20);
+
+        assertEquals(60.0, book.average("S001").getAsDouble());
+        assertEquals(80.0, book.averageWithoutLowest("S001").getAsDouble());
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {-1, 101, Integer.MIN_VALUE, Integer.MAX_VALUE})
+    void rejectedScorePreservesExistingScores(int score) {
+        book.addScore("S001", 70);
+        book.addScore("S001", 90);
+
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> book.addScore("S001", score));
+
+        assertEquals("score must be 0-100: " + score, exception.getMessage());
+        assertEquals(80.0, book.average("S001").getAsDouble());
+        assertEquals(80.0, book.averageWithoutLowest("S001").getAsDouble());
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {" ", "S999"})
+    void rejectsInvalidStudentIdWithoutChangingExistingScores(String studentId) {
+        book.addScore("S001", 80);
+
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> book.addScore(studentId, 50));
+
+        assertEquals("unknown student id: " + studentId, exception.getMessage());
+        assertEquals(80.0, book.average("S001").getAsDouble());
+    }
+
+    @Test
+    void rejectedScoreDoesNotCreateStudent() {
+        assertThrows(IllegalArgumentException.class, () -> book.addScore("S999", 50));
+
+        book.addStudent(new Student("S999", "Bob"));
+
+        assertTrue(book.average("S999").isEmpty());
     }
 
     // AC5: below, equal to, and above the pass mark
