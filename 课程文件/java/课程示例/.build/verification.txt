@@ -1,0 +1,243 @@
+
+=== 00_intro / HelloJava ===
+你好，Java！
+先预测结果，再运行，再修改，这是学习示例的推荐顺序。
+命令行参数数量：0
+
+=== 01_fundamentals / ArraysAndArrayList ===
+赋值后原数组也变了：[99, 70, 80]
+修改副本后原数组：[99, 70, 80]
+arraycopy 内容相等：true
+升序排列：[70, 80, 99]
+80 的下标：1
+区间 [0, 2)：[70, 80]
+统一填充：[6, 6, 6]
+一行：[1, 2]
+一行：[3, 4, 5]
+二维浅复制影响原行：100
+列表首项/长度：90/3
+删除 90：[75, 80]
+包含 80：true；下标：1
+清空后为空：true
+
+=== 01_fundamentals / ControlFlow ===
+及格
+星期三：学习 Java
+1~5 的和：15
+倒计时：3
+倒计时：2
+倒计时：1
+do-while 执行次数：1
+本轮数字：1
+本轮数字：3
+本轮数字：4
+第一个偶数：8
+
+=== 01_fundamentals / NumbersAndCharacters ===
+装箱/拆箱：100/100
+二进制文本变整数：10
+包装类转换为 double：42.0
+包装类内容相等：true
+比较 42 与 50：-1
+数字变文本：10
+格式化：整数=42，小数=3.14，百分比=85.0%
+abs(-3)：3
+ceil/floor/round：3.0/2.0/3
+sqrt(16)/pow(2,3)：4.0/8.0
+min/max：3/8
+sin(PI/2)：1.0
+模拟骰子 [1,6]：3
+J 是字母：true
+7 是数字：true
+空格是空白：true
+a 转大写：A
+转义字符：第一列	第二列
+下一行；反斜杠：\
+
+=== 01_fundamentals / StringsAndMethods ===
+原文本仍保留空格：[  Java Course  ]
+新文本：[Java Course]
+长度/首字符：11/J
+截取 [0,4)：Java
+包含 Course：true
+Course 的位置：5
+替换：Java Class
+正则替换数字：Java**
+大写：JAVA COURSE
+== 比引用：false
+equals 比内容：true
+可变字符串：开始：Java学习
+删除前缀：Java学习
+整数重载：5
+小数重载：6.0
+可变参数求和：60
+零个参数求和：0
+
+=== 01_fundamentals / VariablesAndOperators ===
+level=1, year=2026, score=85, population=8000000000
+temperature=26.5, pi=3.14159, grade=A, passed=true
+字段默认值：0, 0
+十进制/十六进制/二进制：10, 10, 10
+整数除法：2
+浮点除法：2.5
+取余：1
+优先级：14
+类型转换：85.0, 3
+n++ 返回旧值：3
+++n 返回新值：5
+复合赋值后：7
+短路 &&：false
+短路 ||：true
+三元表达式：及格
+取反：false
+位运算 &、|、^：2, 7, 5
+~1：-2；1 << 3：8
+-8 >> 1：-4；-8 >>> 1：2147483644
+instanceof String：true
+
+=== 02_oop / CirclePractice ===
+最大圆：圆：圆心=(2.7707849, 6.6554894)，半径=4.71，面积=69.70
+按面积从小到大：
+圆：圆心=(4.6365356, 7.8290176)，半径=3.45，面积=37.44
+圆：圆心=(0.5466526, 0.47939306)，半径=3.64，面积=41.57
+圆：圆心=(4.5125723, 3.8164308)，半径=4.52，面积=64.09
+圆：圆心=(2.7707849, 6.6554894)，半径=4.71，面积=69.70
+
+=== 02_oop / ClassesAndObjects ===
+小李：85 分
+小王：92 分
+学生总数：2
+
+=== 02_oop / IntStackDemo ===
+弹出栈顶：30
+从栈顶遍历：20
+从栈顶遍历：10
+重置后第一项：20
+清空后大小：0
+
+=== 02_oop / NestedClassesAndEnums ===
+课程学习记录
+Java 课程：第一课
+正在学习：局部类
+匿名类执行任务
+READY：准备中
+LEARNING：学习中
+
+=== 02_oop / PassByValue ===
+基本类型传参后：10
+修改元素后：[99, 2, 3]
+重新赋值形参后：[99, 2, 3]
+
+=== 02_oop / ShapePractice ===
+圆：半径=2.0，面积=12.57
+椭圆：半轴=3.0, 2.0，面积=18.85
+矩形：宽=3.0，高=4.0，面积=12.00
+三角形：底=3.0，高=4.0，面积=6.00
+正方形：宽=3.0，高=3.0，面积=9.00
+比较结果：负数较小，0 相等，正数较大
+圆与矩形比较：1
+正方形比三角形大：true
+
+=== 03_exceptions / ExceptionBasics ===
+有效成绩：85
+本次处理结束
+不是整数：abc
+本次处理结束
+范围错误：成绩必须在 0~100 之间
+本次处理结束
+受检异常：本次活动要求年满 18 岁
+程序仍能继续执行
+
+=== 03_exceptions / ResourcesAndChainedExceptions ===
+读取成绩：85
+业务说明：无法从文件读取整数成绩
+原始原因：NumberFormatException
+
+=== 04_generics_collections / CollectionsDemo ===
+List 保留重复与顺序：[java, oop, java, test]
+LinkedHashSet 按插入顺序去重：[java, oop, test]
+TreeSet 自动排序：[java, oop, test]
+java 出现 2 次
+oop 出现 1 次
+test 出现 1 次
+不存在的键默认值：0
+删除 oop 后排序：[java, java, test]
+java 出现次数：2
+队首：小李
+先出队：小李
+后出队：小王
+空队列 poll 返回：null
+
+=== 04_generics_collections / GenericsDemo ===
+类型安全的值：Java
+泛型方法首项：小李
+带边界的类型参数：42.0
+整数列表求和：60.0
+小数列表求和：4.0
+向父类型列表添加整数：[80, 90]
+未知元素类型列表：Java
+未知元素类型列表：泛型
+类型擦除后 Class 相同：true
+
+=== 05_modern_annotations_reflection / AnnotationsAndReflection ===
+三种 Class 获取方式一致：true
+注解元数据：教师=Java 教师，课次=3
+声明字段：capacity，类型=int
+声明字段：title，类型=String
+反射读取字段：Java 反射
+反射调用方法：欢迎小李学习Java 反射
+正常调用对照：欢迎小李学习Java 反射
+
+=== 05_modern_annotations_reflection / LambdaAndStreams ===
+Java 的长度大于 3：true
+流水线已创建，终止操作尚未开始
+筛选：Li
+筛选：Wang
+筛选：Chen
+筛选：Wang
+处理结果：[CHEN, WANG]
+CHEN
+WANG
+成绩总和：240
+
+Completed 18 main programs. Running JUnit...
+Get-FileHash : The term 'Get-FileHash' is not recognized as the name of a cmdlet, function, script file, or operable pr
+ogram. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At D:\大三上\课程文件\java\课程示例\06_junit\run-tests.ps1:10 char:6
++ if ((Get-FileHash -LiteralPath $jar -Algorithm SHA256).Hash.ToLowerIn ...
++      ~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Get-FileHash:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+╷
+├─ JUnit Platform Suite ✔
+├─ JUnit Jupiter ✔
+│  └─ CounterTest ✔
+│     ├─ twoIncrementsAccumulate() ✔
+│     ├─ resetReturnsToZero(int) ✔
+│     │  ├─ [1] 0 ✔
+│     │  ├─ [2] 1 ✔
+│     │  └─ [3] 5 ✔
+│     ├─ incrementRejectsOverflowWithoutChangingCount() ✔
+│     ├─ rejectsNegativeInitialValue() ✔
+│     ├─ startsAtGivenValue() ✔
+│     └─ incrementAddsOne() ✔
+└─ JUnit Vintage ✔
+
+Test run finished after 126 ms
+[         5 containers found      ]
+[         0 containers skipped    ]
+[         5 containers started    ]
+[         0 containers aborted    ]
+[         5 containers successful ]
+[         0 containers failed     ]
+[         8 tests found           ]
+[         0 tests skipped         ]
+[         8 tests started         ]
+[         0 tests aborted         ]
+[         8 tests successful      ]
+[         0 tests failed          ]
+

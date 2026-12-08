@@ -1,0 +1,126 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zep 记忆系统的实现思路 · 原文存档</title><link rel="stylesheet" href="../原文/存档样式.css"></head><body><aside class="leftbar"><a href="../index.html">← 本地目录</a><div class="group">本章导读</div><a href="../原文/本章导读/本章导读.html">本章导读</a><div class="group">核心概念串讲</div><a href="../原文/核心概念串讲/LLM 和 Agent 的核心术语和原理.html">LLM 和 Agent 的核心术语和原理</a><a href="../原文/核心概念串讲/如何调用 LLM 接口.html">如何调用 LLM 接口</a><a href="../原文/核心概念串讲/上下文是什么？token 怎么计费？.html">上下文是什么？token 怎么计费？</a><div class="group">AI 工具使用技巧</div><a href="../原文/AI 工具使用技巧/用 Codex 还是 Claude Code？.html">用 Codex 还是 Claude Code？</a><a href="../原文/AI 工具使用技巧/安装使用 Claude Code.html">安装使用 Claude Code</a><a href="../原文/AI 工具使用技巧/安装使用 Codex.html">安装使用 Codex</a><a href="../原文/AI 工具使用技巧/安装使用 OpenClaw.html">安装使用 OpenClaw</a><a href="../原文/AI 工具使用技巧/AI 编程的基本常识.html">AI 编程的基本常识</a><a href="../原文/AI 工具使用技巧/Claude Code 的常用技巧.html">Claude Code 的常用技巧</a><a href="../原文/AI 工具使用技巧/你的聊天记录存在哪.html">你的聊天记录存在哪</a><a href="../文章/用 Hooks 给 Claude Code 加规矩.html">用 Hooks 给 Claude Code 加规矩</a><a href="../文章/_goal 命令：给 Agent 设定目标.html">/goal 命令：给 Agent 设定目标</a><a href="../文章/Sub Agent：上下文管理的艺术.html">Sub Agent：上下文管理的艺术</a><a href="../文章/Fork Agent：共享上下文的艺术.html">Fork Agent：共享上下文的艺术</a><a href="../文章/用 Skills 定制你的 AI 工作流.html">用 Skills 定制你的 AI 工作流</a><div class="group">LLM 开发基础</div><a href="../原文/LLM 开发基础/LLM 是怎么预测下一个 token 的.html">LLM 是怎么预测下一个 token 的</a><a href="../原文/LLM 开发基础/用 Ollama 在本地运行大模型.html">用 Ollama 在本地运行大模型</a><a href="../原文/LLM 开发基础/看懂 Hugging Face 和模型文件.html">看懂 Hugging Face 和模型文件</a><a href="../原文/LLM 开发基础/Tensor 的常用操作.html">Tensor 的常用操作</a><a href="../文章/动手跑通 LLM 推理的全流程.html">动手跑通 LLM 推理的全流程</a><a href="../文章/动手用 LoRA 微调模型.html">动手用 LoRA 微调模型</a><div class="group">ML &amp; LLM 算法</div><a href="../原文/ML &amp; LLM 算法/机器学习的基本概念.html">机器学习的基本概念</a><a href="../原文/ML &amp; LLM 算法/什么是拟合.html">什么是拟合</a><a href="../文章/最小二乘法.html">最小二乘法</a><a href="../文章/梯度下降.html">梯度下降</a><a href="../文章/局部最优与全局最优.html">局部最优与全局最优</a><a href="../文章/过拟合与泛化.html">过拟合与泛化</a><a href="../文章/二分类问题：逻辑回归.html">二分类问题：逻辑回归</a><a href="../文章/实战：逻辑回归识别涂鸦.html">实战：逻辑回归识别涂鸦</a><a href="../文章/分类模型的评估.html">分类模型的评估</a><a href="../文章/多分类问题：Softmax 回归.html">多分类问题：Softmax 回归</a><a href="../文章/K 近邻算法.html">K 近邻算法</a><a href="../文章/实战：KNN 识别手写数字.html">实战：KNN 识别手写数字</a><a href="../文章/K-Means 聚类.html">K-Means 聚类</a><a href="../文章/实战：K-Means 颜色量化.html">实战：K-Means 颜色量化</a><a href="../文章/模拟退火算法.html">模拟退火算法</a><div class="group">Agent 开发基础</div><a href="../文章/动手实现一个 AI 聊天机器人.html">动手实现一个 AI 聊天机器人</a><a href="../文章/动手实现一个 RAG 问答机器人.html">动手实现一个 RAG 问答机器人</a><a href="../文章/RAG 原理和使用场景.html">RAG 原理和使用场景</a><a href="../文章/动手实现一个 Coding Agent.html">动手实现一个 Coding Agent</a><a href="../文章/用 Agent SDK 简化开发.html">用 Agent SDK 简化开发</a><a href="../文章/其他主流 Agent SDK 对比.html">其他主流 Agent SDK 对比</a><a href="../文章/给 Agent 加上可观测性.html">给 Agent 加上可观测性</a><a href="../文章/详解 LLM API 的流式响应模式.html">详解 LLM API 的流式响应模式</a><a href="../文章/Workflow vs Agent.html">Workflow vs Agent</a><a href="../文章/动手开发 MCP 工具.html">动手开发 MCP 工具</a><a href="../文章/拆解 MCP 通信协议.html">拆解 MCP 通信协议</a><a href="../文章/Claude Code 抓包分析工具.html">Claude Code 抓包分析工具</a><a href="../文章/给 Claude Code 发一句 Hi 会发生什么.html">给 Claude Code 发一句 Hi 会发生什么</a><a href="../文章/System Prompt 应该怎么写.html">System Prompt 应该怎么写</a><a href="../文章/如何实现上下文压缩.html">如何实现上下文压缩</a><a href="../文章/Claude Code 自动记忆系统.html">Claude Code 自动记忆系统</a><a href="../文章/Codex 自动记忆系统.html">Codex 自动记忆系统</a><a href="../文章/mem0 记忆库的实现思路.html">mem0 记忆库的实现思路</a><a class="current" aria-current="page" href="../文章/Zep 记忆系统的实现思路.html">Zep 记忆系统的实现思路</a><a href="../文章/权限检查是怎么实现的.html">权限检查是怎么实现的</a><a href="../文章/Plan Mode 是怎么实现的.html">Plan Mode 是怎么实现的</a><a href="../文章/文件读写是怎么实现的.html">文件读写是怎么实现的</a><a href="../文章/Harness Engineering 是什么.html">Harness Engineering 是什么</a><div class="group">实现 Claude Code</div><a href="../文章/Coding Agent 的命令系统.html">Coding Agent 的命令系统</a><a href="../文章/Agent 循环的逐步输出.html">Agent 循环的逐步输出</a><a href="../文章/Agent 的错误处理与重试.html">Agent 的错误处理与重试</a><a href="../文章/持久化聊天记录.html">持久化聊天记录</a><a href="../文章/工具调用的权限检查.html">工具调用的权限检查</a><a href="../文章/auto 模式自动进行权限审批.html">auto 模式自动进行权限审批</a><a href="../文章/可靠的文件编辑工具.html">可靠的文件编辑工具</a><a href="../文章/用 @ 引用文件.html">用 @ 引用文件</a><a href="../文章/更灵活的上下文注入机制.html">更灵活的上下文注入机制</a><a href="../文章/让 Agent 主动向你提问.html">让 Agent 主动向你提问</a><a href="../文章/让 Agent 跟踪多步任务.html">让 Agent 跟踪多步任务</a><a href="../文章/给 Agent 加上长期记忆.html">给 Agent 加上长期记忆</a><a href="../文章/支持 rewind 回退对话和代码.html">支持 rewind 回退对话和代码</a><a href="../文章/支持 compact 压缩上下文.html">支持 compact 压缩上下文</a><a href="../文章/给 Agent 注册 MCP server.html">给 Agent 注册 MCP server</a><a href="../文章/让 Agent 在后台运行命令.html">让 Agent 在后台运行命令</a><a href="../文章/实现 Sub Agent 机制.html">实现 Sub Agent 机制</a><a href="../文章/让 Agent 监听外部事件.html">让 Agent 监听外部事件</a><a href="../文章/支持图片输入.html">支持图片输入</a><a href="../文章/渐进式加载 Skills.html">渐进式加载 Skills</a><div class="group">当前页面的章节</div><div id="left-sections"></div></aside><main><div class="source">原文存档 · <a href="https://labuladong.online/zh/ai-coding/basics/zep-memory/">查看原站</a></div><div class="algo-content prose max-w-[960px] mx-auto" data-docsearch-content="true"><div class="space-y-2 mb-8 pb-6 border-b border-border"><h1 class="algo-page-title scroll-m-20 tracking-tight">Zep 记忆系统的实现思路</h1></div><div class="prose dark:prose-invert max-w-none"><div class="bg-purple-50 dark:bg-purple-950/40 text-purple-800 dark:text-purple-200 rounded-lg p-4 my-3"><div class="flex items-center gap-2 font-semibold mb-2 text-purple-900 dark:text-purple-100"><span class="text-purple-500 dark:text-purple-400"><svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"></path></svg></span>一句话总结</div><div class="prose prose-sm max-w-none [&amp;&gt;*:last-child]:mb-0"><p>Zep 把记忆存成一张实体关系图，并给每条事实记上时间。事实变了，旧的那条只会被标记为失效，不会删掉，所以随时能查到过去某个时刻的状态。</p></div></div>
+<p><span class="inline-flex items-baseline"><a href="https://labuladong.online/zh/ai-coding/basics/mem0-memory/">mem0 记忆库的实现思路</a></span> 拆的是「可变的 RAG」这条路：把对话提炼成一条条事实，编码成向量存进向量库，用的时候靠语义检索捞回来。</p>
+<p>这一篇看另一条完全不同的路：<a href="https://github.com/getzep/zep" rel="noopener" target="_blank">Zep<svg aria-hidden="true" class="lucide lucide-external-link inline-block h-3 w-3 ml-0.5 -translate-y-px opacity-60" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></a>。它不把记忆当成一堆孤立的事实，而是建成一张<strong>会随时间演化的关系图</strong>，还给每条事实记上完整的时间线。</p>
+<p>先说清楚 Zep 和它开源内核的关系。Zep 本身是一个商业的托管记忆服务，真正开源、能让你读到实现的是它的内核 <a href="https://github.com/getzep/graphiti" rel="noopener" target="_blank">Graphiti<svg aria-hidden="true" class="lucide lucide-external-link inline-block h-3 w-3 ml-0.5 -translate-y-px opacity-60" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></a>，一个时序知识图谱库。本文讲的原理都来自 Graphiti。</p>
+<p>它和 mem0 解决的是同一个问题（给 Agent 加记忆），但思路差得很远。读完你会发现，这两条路各有各的适用场景，不是谁取代谁。</p>
+<div data-vip-content="true"><div class="mdx-content" data-mdx-ready="true"><h2 id="把记忆存成一张关系图"><a aria-hidden="true" class="anchor-link" href="#把记忆存成一张关系图" tabindex="-1"><span class="anchor-icon">¶</span></a>把记忆存成一张关系图</h2>
+<p>mem0 存记忆是「平铺」的：每条记忆就是一句话，比如「用户爱吃辣」「用户叫 Alice」，彼此之间没有关联，各存各的。</p>
+<p>Zep 存记忆是「网状」的。它把记忆拆成三层：</p>
+<p>第一层是<strong>情节（episode）</strong>，就是原始的对话或文档，是没经过加工的事实源头。mem0 提炼完事实就把原始对话丢了，Zep 会留着，每条加工出来的信息都能溯源回到是哪段对话产生的。</p>
+<p>第二层是<strong>实体（entity）</strong>，从对话里识别出来的人、公司、地点、产品这些，每个实体还带一份会不断更新的简介。</p>
+<p>第三层是<strong>关系（也叫事实）</strong>，连接两个实体的一条边，写成一个三元组，比如「Alice -在职于-&gt; Google」。这一条边，差不多就对应 mem0 里的一条记忆。</p>
+<p>差别就在这里，mem0 的记忆之间没有连线，Zep 把实体之间的关系显式连成了图。</p>
+<p>这带来一个 mem0 给不了的能力：<strong>多跳查询</strong>。比如「Alice 同事所在公司的总部在哪」，在图里就可以顺着边查询，因为 Alice、同事、公司、总部等实体在图结构中都有边连接；在 mem0 那种平铺的事实库里，这种关联查询很难通过向量搜索找到答案。</p>
+<p>不过图结构只是第一个区别，Zep 更核心的设计在时间处理上。</p>
+<h2 id="双时间模型"><a aria-hidden="true" class="anchor-link" href="#双时间模型" tabindex="-1"><span class="anchor-icon">¶</span></a>双时间模型</h2>
+<p>mem0 怎么处理时间？它把绝对时间直接写进事实正文里，比如把「上个月搬的家」改写成「于 2026 年 5 月搬家」。只有一条时间线，而且揉在文字里。</p>
+<p>Zep 不一样，它给<strong>每条关系单独挂上时间字段，而且是两条独立的时间线</strong>。这套设计有个学名叫双时间模型（bi-temporal）。</p>
+<h3 id="四个时间字段"><a aria-hidden="true" class="anchor-link" href="#四个时间字段" tabindex="-1"><span class="anchor-icon">¶</span></a>四个时间字段</h3>
+<p>两条时间线，一共四个时间点。</p>
+<p>第一条是<strong>现实世界时间线</strong>，记录这件事在现实中的有效期：</p>
+<ul>
+<li>生效时间（<code>valid_at</code>）：这个事实在现实里<strong>什么时候开始为真</strong>。</li>
+<li>失效时间（<code>invalid_at</code>）：这个事实在现实里<strong>什么时候不再为真</strong>。</li>
+</ul>
+<p>第二条是<strong>系统认知时间线</strong>，记录系统对这件事的处理过程：</p>
+<ul>
+<li>录入时间（<code>created_at</code>）：系统<strong>什么时候把这条关系记进库</strong>。</li>
+<li>作废时间（<code>expired_at</code>）：系统<strong>什么时候把它标记为过时</strong>。</li>
+</ul>
+<p>后面的表格和示意都用这几个英文原名（<code>valid_at</code> / <code>invalid_at</code> / <code>created_at</code> / <code>expired_at</code>），你看 Zep 实际的数据时也是这套字段，对照着记。</p>
+<p>为什么非要分两条？因为「事情在现实里发生的时间」和「系统知道这件事的时间」经常对不上。</p>
+<p>你今天才告诉 Agent「我三个月前换工作了」，换工作这件事现实里三个月前就发生了，但系统是今天才知道的。这两个时间差了三个月。只有把两条线分开记，才能既回答「这事现实中啥时候发生的」，又回答「系统当时到底知不知道」。</p>
+<p>光说有点抽象，下面用一个完整的例子把这四个字段走一遍。</p>
+<h3 id="一个完整的例子"><a aria-hidden="true" class="anchor-link" href="#一个完整的例子" tabindex="-1"><span class="anchor-icon">¶</span></a>一个完整的例子</h3>
+<p>场景里有三个实体：<code>Alice</code>、<code>Google</code>、<code>Apple</code>。我们只关心一种关系：<code>Alice -在职于-&gt; 某公司</code>。跟着系统时间往前走，先后发生两件事。</p>
+<p><strong>第一步，插入第一条事实</strong>。</p>
+<p>系统时间是 2024-01-10，Alice 跟 Agent 说：「我在 Google 上班，去年入职的。」</p>
+<p>Zep 抽出一条关系边，记作 Edge1。它把「去年」按当前时间解析成 2023 年，于是这条边的四个时间是这样：</p>
+<div class="table-wrapper not-prose"><table><thead><tr><th style="text-align: center;">字段</th><th style="text-align: center;">值</th><th style="text-align: center;">含义</th></tr></thead><tbody><tr><td style="text-align: center;"><code>fact</code></td><td style="text-align: center;">Alice 在职于 Google</td><td style="text-align: center;">事实本身</td></tr><tr><td style="text-align: center;"><code>valid_at</code></td><td style="text-align: center;">2023-01-01</td><td style="text-align: center;">生效时间，现实中 2023 年起为真</td></tr><tr><td style="text-align: center;"><code>invalid_at</code></td><td style="text-align: center;">空</td><td style="text-align: center;">失效时间，现实中还没结束</td></tr><tr><td style="text-align: center;"><code>created_at</code></td><td style="text-align: center;">2024-01-10</td><td style="text-align: center;">录入时间，系统此刻记下</td></tr><tr><td style="text-align: center;"><code>expired_at</code></td><td style="text-align: center;">空</td><td style="text-align: center;">作废时间，系统仍然有效</td></tr></tbody></table></div>
+<p>这会儿图里只有这一条边，一切正常。</p>
+<p><strong>第二步，插入第二条事实，触发消解</strong>。</p>
+<p>系统时间来到 2024-06-15，Alice 又说：「我三个月前跳槽去了 Apple。」</p>
+<p>系统先抽出一条新边 Edge2。把「三个月前」按当前的 2024-06-15 往前推，解析出生效时间是 2024-03-15。注意这里的错位：<strong>跳槽这件事现实中三月就发生了，但系统六月才知道</strong>。</p>
+<div class="table-wrapper not-prose"><table><thead><tr><th style="text-align: center;">字段</th><th style="text-align: center;">值</th><th style="text-align: center;">含义</th></tr></thead><tbody><tr><td style="text-align: center;"><code>fact</code></td><td style="text-align: center;">Alice 在职于 Apple</td><td style="text-align: center;">事实本身</td></tr><tr><td style="text-align: center;"><code>valid_at</code></td><td style="text-align: center;">2024-03-15</td><td style="text-align: center;">生效时间，现实中三月就发生了</td></tr><tr><td style="text-align: center;"><code>invalid_at</code></td><td style="text-align: center;">空</td><td style="text-align: center;">失效时间，还没结束</td></tr><tr><td style="text-align: center;"><code>created_at</code></td><td style="text-align: center;">2024-06-15</td><td style="text-align: center;">录入时间，系统六月才录入</td></tr><tr><td style="text-align: center;"><code>expired_at</code></td><td style="text-align: center;">空</td><td style="text-align: center;">作废时间，仍然有效</td></tr></tbody></table></div>
+<p>接着是关键的一步。系统把这条新边和已有的 Edge1 一起交给大模型判断：一个人通常不会同时全职在两家公司，所以新边和 Edge1 <strong>矛盾</strong>了。</p>
+<p>矛盾确认后，系统怎么处理旧的 Edge1？这正是 Zep 和 mem0 最大的分歧点。</p>
+<p>mem0 的做法是「只增不改」：新旧两条矛盾记忆并排放着谁也不动，把消解矛盾的活儿推迟到查询时，让最终的模型自己判断。</p>
+<p>Zep 的做法是<strong>当场消解，但不删除旧的</strong>。它回填 Edge1 的两个字段，注意这两个字段填的是不同的值：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>Edge1.invalid_at = Edge2.valid_at = 2024-03-15</span></span>
+<span class="line"><span>（失效时间。现实中，从 Alice 跳槽那一刻起，「在职于 Google」就不再为真了）</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Edge1.expired_at = 当前系统时间 = 2024-06-15</span></span>
+<span class="line"><span>（作废时间。系统是此刻才把这条边标记为过时的）</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Edge1 本身保留在图里，不删</span></span></code></pre></div></div>
+<p>消解之后，图里两条边并存，但状态不同了：</p>
+<div class="table-wrapper not-prose"><table><thead><tr><th style="text-align: center;">边</th><th style="text-align: center;"><code>valid_at</code>（生效）</th><th style="text-align: center;"><code>invalid_at</code>（失效）</th><th style="text-align: center;"><code>created_at</code>（录入）</th><th style="text-align: center;"><code>expired_at</code>（作废）</th></tr></thead><tbody><tr><td style="text-align: center;">Edge1（Google）</td><td style="text-align: center;">2023-01-01</td><td style="text-align: center;"><strong>2024-03-15</strong></td><td style="text-align: center;">2024-01-10</td><td style="text-align: center;"><strong>2024-06-15</strong></td></tr><tr><td style="text-align: center;">Edge2（Apple）</td><td style="text-align: center;">2024-03-15</td><td style="text-align: center;">空</td><td style="text-align: center;">2024-06-15</td><td style="text-align: center;">空</td></tr></tbody></table></div>
+<p>画成时间轴，两条线是错开的：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>现实世界时间线（valid_at -&gt; invalid_at）：</span></span>
+<span class="line"><span>  2023 ────在 Google────|2024-03-15|────在 Apple────-&gt;</span></span>
+<span class="line"><span>                         （跳槽真实发生）</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>系统认知时间线（created_at -&gt; expired_at）：</span></span>
+<span class="line"><span>  2024-01-10 ────只知道 Google────|2024-06-15|────才知道是 Apple────-&gt;</span></span>
+<span class="line"><span>                                   （系统得知跳槽）</span></span></code></pre></div></div>
+<p>中间这三个月，现实里 Alice 已经在 Apple，但系统库里还以为她在 Google。这个错位记不下来，就是 mem0 那种单时间线的局限。</p>
+<p><strong>第三步，三种查询</strong>。</p>
+<p>现在图里存着完整的历史，可以问三种不同的问题。</p>
+<p>第一种，「Alice 现在在哪上班？」只要那些没被作废的边，Edge1 被作废了，排除掉，返回 Edge2，答案是 Apple。这是最常规的查询，要的是当前状态。</p>
+<p>第二种，「Alice 在 2024 年 2 月在哪上班？」这是查历史。只看现实世界时间线：哪条边的生效时间早于二月、失效时间又晚于二月。Edge1 生效于 2023 年、失效于三月，正好覆盖二月，命中，答案是 Google。</p>
+<p>第二种查询能成立，靠的就是 Zep「失效不删除」的设计。Edge1 虽然早被作废了，但它记录的那段史实「Alice 2023 年到 2024 年三月在 Google」还原样留着，查历史照样能查到。换成覆盖或只留最新的存法，这段历史就永远找不回来了。</p>
+<p>第三种最有意思，「2024 年 4 月那个当下，系统库里当时以为 Alice 在哪？」这是查系统的历史认知，只看系统认知时间线：哪条边在四月那个时点已经录入、又还没被作废。</p>
+<p>Edge1 一月录入、六月才作废，四月时它正当值，命中。Edge2 六月才录入，四月时根本还不存在。所以答案是 Google。</p>
+<p>第二种和第三种查询，问的都是「2024 年 4 月」，答案却不一样：</p>
+<div class="table-wrapper not-prose"><table><thead><tr><th style="text-align: center;">问的是「2024 年 4 月」</th><th style="text-align: center;">看哪条时间线</th><th style="text-align: center;">答案</th><th style="text-align: center;">为什么</th></tr></thead><tbody><tr><td style="text-align: center;">现实中 Alice 在哪</td><td style="text-align: center;">现实世界时间线</td><td style="text-align: center;"><strong>Apple</strong></td><td style="text-align: center;">她三月就真跳槽了</td></tr><tr><td style="text-align: center;">系统当时以为她在哪</td><td style="text-align: center;">系统认知时间线</td><td style="text-align: center;"><strong>Google</strong></td><td style="text-align: center;">系统六月才知道，四月还蒙在鼓里</td></tr></tbody></table></div>
+<p>这就是双时间模型的全部意义。「现实里发生了什么」和「系统当时以为发生了什么」是两件事，Zep 用两条时间线把它们分开存，所以两个问题都答得上来。</p>
+<p>这个能力在需要复盘和审计的场景特别重要。比如事后追查「Agent 在五月给 Alice 推送 Google 内部活动，是不是出 bug 了」，答案是没出 bug，因为系统五月确实只知道她在 Google，按当时的认知这么推是对的。</p>
+<p>mem0 只有揉进正文的一条时间，最多答得了前两种问题，第三种答不了。</p>
+<h2 id="底层原理"><a aria-hidden="true" class="anchor-link" href="#底层原理" tabindex="-1"><span class="anchor-icon">¶</span></a>底层原理</h2>
+<p>理解了双时间这个核心，再快速看一遍 Zep 内部的两个主要流程：怎么把对话存进图，怎么再查出来。</p>
+<h3 id="一段对话怎么变成图"><a aria-hidden="true" class="anchor-link" href="#一段对话怎么变成图" tabindex="-1"><span class="anchor-icon">¶</span></a>一段对话怎么变成图</h3>
+<p>往里塞一段对话，Zep 大致做这么几件事：</p>
+<p>先用大模型从对话里<strong>抽实体</strong>，认出里面有 Alice、Google、Apple 这些实体。</p>
+<p>然后<strong>给实体去重</strong>，判断这次提到的 Alice 和库里已有的 Alice 是不是同一个。先用简单的字符串比较，比如名字归一化后精确匹配、用哈希算法做模糊匹配，如果这些方法都拿不准时，才花钱调大模型来定夺。</p>
+<p>接着<strong>抽关系</strong>，从对话里提取实体之间的事实三元组。比如从「我在 Google 上班」这句，抽出 <code>Alice -在职于-&gt; Google</code> 这一条边，头实体 Alice、关系「在职于」、尾实体 Google。</p>
+<p>再<strong>解析时间</strong>，把「上个月」「三个月前」这类相对说法，用对话发生的时间当参照，换算成绝对日期，填进生效、失效字段。还是「三个月前跳槽去了 Apple」这句，对话发生在 2024-06-15，往前推三个月，生效时间就落在 2024-03-15。</p>
+<p>最后<strong>消解矛盾</strong>，也就是上面例子里那一步，让新事实把过时的旧边标记失效。</p>
+<p>这套流程比 mem0 重不少。mem0 提炼一段对话基本就是一两次大模型调用，Zep 这边实体、关系、去重、消解每一步都可能要调大模型，一段对话存进去要调用很多次。换来的是一张结构化、带时间、可溯源的图。</p>
+<h3 id="怎么把记忆查出来"><a aria-hidden="true" class="anchor-link" href="#怎么把记忆查出来" tabindex="-1"><span class="anchor-icon">¶</span></a>怎么把记忆查出来</h3>
+<p>查询这边，Zep 用的是三路混合检索，比 mem0 更全：</p>
+<p>一路是<strong>语义检索</strong>，跟 RAG 一样，把查询转成向量找语义最接近的，这路能搞定「换了说法也能匹配」。</p>
+<p>一路是<strong>关键词检索</strong>，按字面精确匹配，专门补语义检索的短板，遇到人名、产品名、错误码这种必须逐字对上的查询更靠谱。</p>
+<p>还有一路是<strong>图遍历</strong>，这是图结构独有的。从命中的节点出发，顺着边往外走几步，把关联的事实也一并查出来。</p>
+<p>三路的结果汇到一起重新打分排序，取最相关的几条返回。查询的对象也不限于关系，实体、原始情节、甚至实体聚成的社区都能查。</p>
+<p>这里说的是检索模块的完整能力。后面「如何使用」里那个最省事的 <code>search</code>，默认只跑语义和关键词两路、只返回关系，图遍历和查别的对象要用更完整的检索接口、指定配置才打开。</p>
+<h2 id="如何使用"><a aria-hidden="true" class="anchor-link" href="#如何使用" tabindex="-1"><span class="anchor-icon">¶</span></a>如何使用</h2>
+<p>原理讲完，看一眼实际怎么调。下面是示意代码，帮你建立直观印象（真要跑起来得先准备好图数据库和大模型，环境比 mem0 重，这里就不展开了）：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> graphiti_core </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Graphiti</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># 连上底层的图数据库</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">client </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Graphiti(graph_uri, user, password)</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># 传入一段对话，reference_time 是这段对话发生的时间</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># 用来解析「三个月前」这类相对时间</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> client.add_episode(</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">    name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"对话片段"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">    episode_body</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"我三个月前跳槽去了 Apple。"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">    reference_time</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">datetime(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2024</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">6</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">15</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">    source_description</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"和 Alice 的聊天"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># 查相关的事实，默认走语义 + 关键词两路</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">results </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> client.search(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"Alice 在哪上班"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span></code></pre></div></div>
+<p>用法上和 mem0 是对应的：<code>add_episode</code> 对应 mem0 的「存一段对话」，<code>search</code> 对应「查相关记忆」。区别在数据层面，存到数据库的是一张带时间线的图，而不是一批向量。</p>
+<h2 id="何时需要-zep"><a aria-hidden="true" class="anchor-link" href="#何时需要-zep" tabindex="-1"><span class="anchor-icon">¶</span></a>何时需要 Zep</h2>
+<p>必须说明，<strong>大多数简单场景其实用不上 Zep</strong>。</p>
+<p>普通的个人助手、聊天机器人、coding agent，要的记忆无非是「用户叫什么」「喜欢什么口味」「习惯用什么技术栈」这类零散偏好。这种需求 mem0 完全够用，几行代码接进来，轻量又快，没必要为了精确的时间线去搭一整套图数据库和成倍的大模型调用。</p>
+<p>那什么时候才轮到 Zep 出场？大概是这么几种情况：</p>
+<p>事实<strong>会随时间反复变化，而且你需要追踪变化过程</strong>，关心「什么时候变的、变之前是什么」。比如病人的病史、用户的持仓、客户在 CRM 里的状态流转。</p>
+<p>实体之间的<strong>关系本身很重要</strong>，需要顺着关系做多跳推理，而不只是查一条孤立的事实。</p>
+<p>需要<strong>回溯历史、做审计</strong>，要能回答「系统在某个时间点基于什么信息做的决策」，上面那个跳槽例子的第三种查询就是这类。</p>
+<p>一句话，mem0 适合「记住一堆零散事实」，Zep 适合「维护一张随时间演化、能回溯的关系网」。代价是 Zep 工程上重得多，所以不是你的 Agent 需要更强的记忆，而是你的场景真的需要时间线和关系推理时，才值得上 Zep。</p>
+<p>两条主流的记忆路线到这就讲完了。</p>
+<p>mem0 是可变的 RAG，把对话提炼成事实存成向量，靠语义检索召回，轻量好用，适合记零散偏好。</p>
+<p>Zep（内核 Graphiti）是时序知识图谱，把记忆建成实体关系图，给每条事实挂上双时间，事实变化时旧的标记失效而不删除，因此能回溯任意历史时刻的状态，适合事实会演化、关系要推理、历史要审计的复杂场景。</p>
+<p>它俩的根本差异，一是存储结构，平铺的向量还是结网的图；二是对时间的处理，单条揉进正文的时间还是两条独立的时间线。给自己的 Agent 选记忆方案时，照着这两点和你的实际场景对一下，就知道该用哪个了。</p></div></div></div><div data-article-end="true"></div></div></main></body></html>

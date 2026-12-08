@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1524 590" role="img" aria-labelledby="title desc">
+  <title id="title">一个 token 的一维向量经过多头注意力和 28 层 Transformer 的流程</title>
+  <desc id="desc">一个 token ID 从二维 Embedding 表中查出一行，得到 1024 维的一维向量。第一层把它同时送入 16 个注意力头，每个头各自计算 Q、K、V 并输出一个 128 维向量；16 个头的输出拼接成 2048 维，经线性层变回 1024 维，再经过 FFN 得到新的 1024 维向量。每一层都输出一个新的 1024 维向量，如此穿过 28 层。</desc>
+  <defs>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#64748b" flood-opacity="0.13"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8dbbff"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#af91ef"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #172033; }
+      .title { font-size: 22px; font-weight: 700; text-anchor: middle; }
+      .term { font-size: 16px; font-weight: 650; text-anchor: middle; }
+      .dim { font-size: 14px; fill: #65728a; text-anchor: middle; }
+      .dots { font-size: 30px; font-weight: 700; text-anchor: middle; fill: #a18bc7; }
+      .dots-sm { font-size: 24px; font-weight: 700; text-anchor: middle; fill: #b9a6dd; }
+      .flow { stroke: #8dbbff; stroke-width: 2.4; fill: none; marker-end: url(#arrow-blue); }
+      .inner-flow { stroke: #af91ef; stroke-width: 2.4; fill: none; marker-end: url(#arrow-purple); }
+      .inner-line { stroke: #af91ef; stroke-width: 2.4; fill: none; }
+      .vec-box { fill: #eef8ff; stroke: #9ed4ef; stroke-width: 2; }
+      .vec-bars { fill: #67c4e3; }
+      .head-box { fill: #fcfaff; stroke: #d8c7ff; stroke-width: 2; }
+      .stage-box { fill: #e7f7ef; stroke: #a8dcc4; stroke-width: 1.5; }
+      .layer-box { fill: #f4efff; stroke: #c6a8ff; stroke-width: 2; }
+      .watermark { font-size: 20px; font-weight: 600; fill: #64748b; fill-opacity: 0.11; }
+    </style>
+    <pattern id="wm" width="320" height="160" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)"><text x="0" y="80" class="watermark">labuladong.online</text></pattern>
+  </defs>
+
+  <rect width="1524" height="590" fill="#ffffff"/>
+
+  <!-- Token ID -->
+  <rect x="20" y="226" width="100" height="48" rx="12" fill="#eaf7fb"/>
+  <text x="70" y="257" font-size="20" text-anchor="middle" fill="#007596">104307</text>
+  <text x="70" y="308" class="title">Token ID</text>
+
+  <path d="M 128 250 L 160 250" class="flow"/>
+
+  <!-- Embedding -->
+  <g filter="url(#shadow)">
+    <rect x="164" y="146" width="136" height="204" rx="16" fill="#f4f8ff" stroke="#a9ccff" stroke-width="2"/>
+  </g>
+  <g fill="#d7e7ff">
+    <rect x="183" y="173" width="20" height="20" rx="7"/><rect x="209" y="173" width="20" height="20" rx="7"/><rect x="235" y="173" width="20" height="20" rx="7"/><rect x="261" y="173" width="20" height="20" rx="7"/>
+    <rect x="183" y="199" width="20" height="20" rx="7"/><rect x="209" y="199" width="20" height="20" rx="7"/><rect x="235" y="199" width="20" height="20" rx="7" fill="#47c5dd"/><rect x="261" y="199" width="20" height="20" rx="7"/>
+    <rect x="183" y="225" width="20" height="20" rx="7"/><rect x="209" y="225" width="20" height="20" rx="7"/><rect x="235" y="225" width="20" height="20" rx="7"/><rect x="261" y="225" width="20" height="20" rx="7" fill="#47c5dd"/>
+    <rect x="183" y="251" width="20" height="20" rx="7"/><rect x="209" y="251" width="20" height="20" rx="7"/><rect x="235" y="251" width="20" height="20" rx="7"/><rect x="261" y="251" width="20" height="20" rx="7"/>
+  </g>
+  <text x="232" y="308" class="title" fill="#1947d1">Embedding</text>
+  <text x="232" y="334" class="dim">[151,936, 1024]</text>
+
+  <path d="M 308 250 L 340 250" class="flow"/>
+  <g filter="url(#shadow)"><rect x="344" y="200" width="110" height="100" rx="15" class="vec-box"/></g><g class="vec-bars"><rect x="350" y="220" width="13" height="27" rx="6"/><rect x="367" y="220" width="13" height="27" rx="6"/><rect x="384" y="220" width="13" height="27" rx="6"/><circle cx="407" cy="233" r="3"/><circle cx="416" cy="233" r="3"/><circle cx="425" cy="233" r="3"/><rect x="435" y="220" width="13" height="27" rx="6"/></g><text x="399" y="282" class="term" fill="#08789a">x⁰ₜ · [1024]</text>
+  <path d="M 462 250 L 494 250" class="flow"/>
+
+  <!-- Transformer Layer 1 -->
+  <g filter="url(#shadow)">
+    <rect x="498" y="40" width="860" height="390" rx="20" fill="#f7f1ff" stroke="#c6a8ff" stroke-width="2"/>
+  </g>
+  <text x="928" y="68" class="title" fill="#6d28d9">Transformer Layer 1</text>
+  <text x="702" y="88" class="term" fill="#6d28d9">Multi-Head Attention</text>
+  <path d="M 498 250 L 556 250" class="inner-line"/>
+  <path d="M 556 250 L 556 140.0 Q 556 128.0 568 128.0 L 610 128.0" class="inner-flow"/>
+  <path d="M 556 250 L 556 360.0 Q 556 372.0 568 372.0 L 610 372.0" class="inner-flow"/>
+  <path d="M 556 196.0 L 610 196.0" class="inner-flow"/>
+  <path d="M 556 264.0 L 610 264.0" class="inner-flow"/>
+  <circle cx="556" cy="250" r="3.5" fill="#af91ef"/>
+  <rect x="614" y="100" width="176" height="56" rx="12" class="head-box"/><text x="702.0" y="122" class="term" fill="#6d28d9">Head 1</text><text x="702.0" y="144" class="dim">Q₁ K₁ V₁ → [128]</text>
+  <rect x="614" y="168" width="176" height="56" rx="12" class="head-box"/><text x="702.0" y="190" class="term" fill="#6d28d9">Head 2</text><text x="702.0" y="212" class="dim">Q₂ K₂ V₂ → [128]</text>
+  <rect x="614" y="236" width="176" height="56" rx="12" class="head-box"/><text x="702.0" y="258" class="term" fill="#6d28d9">Head 3</text><text x="702.0" y="280" class="dim">Q₃ K₃ V₃ → [128]</text>
+  <rect x="614" y="344" width="176" height="56" rx="12" class="head-box"/><text x="702.0" y="366" class="term" fill="#6d28d9">Head 16</text><text x="702.0" y="388" class="dim">Q₁₆ K₁₆ V₁₆ → [128]</text>
+  <text x="702.0" y="328.0" class="dots">···</text>
+  <path d="M 790 128.0 L 820 128.0 Q 832 128.0 832 140.0 L 832 250" class="inner-line"/>
+  <path d="M 790 372.0 L 820 372.0 Q 832 372.0 832 360.0 L 832 250" class="inner-line"/>
+  <path d="M 790 196.0 L 832 196.0" class="inner-line"/>
+  <path d="M 790 264.0 L 832 264.0" class="inner-line"/>
+  <circle cx="832" cy="250" r="3.5" fill="#af91ef"/>
+  <path d="M 832 250 L 858 250" class="inner-flow"/>
+
+  <!-- Concat -> Linear -> FFN -->
+  <rect x="862" y="204" width="132" height="92" rx="14" class="stage-box"/>
+  <text x="928" y="242" class="term" fill="#047857">Concat</text>
+  <text x="928" y="269" class="dim">16 × [128] → [2048]</text>
+
+  <path d="M 1002 250 L 1028 250" class="inner-flow"/>
+
+  <rect x="1032" y="204" width="132" height="92" rx="14" class="stage-box"/>
+  <text x="1098" y="242" class="term" fill="#047857">Linear</text>
+  <text x="1098" y="269" class="dim">[2048] → [1024]</text>
+
+  <path d="M 1172 250 L 1198 250" class="inner-flow"/>
+
+  <rect x="1202" y="204" width="132" height="92" rx="14" class="stage-box"/>
+  <text x="1268" y="242" class="term" fill="#047857">FFN</text>
+  <text x="1268" y="269" class="dim">[1024] → [1024]</text>
+
+  <path d="M 1342 250 L 1358 250" class="inner-line"/>
+  <path d="M 1358 250 L 1390 250" class="flow"/>
+  <g filter="url(#shadow)"><rect x="1394" y="200" width="110" height="100" rx="15" class="vec-box"/></g><g class="vec-bars"><rect x="1400" y="220" width="13" height="27" rx="6"/><rect x="1417" y="220" width="13" height="27" rx="6"/><rect x="1434" y="220" width="13" height="27" rx="6"/><circle cx="1457" cy="233" r="3"/><circle cx="1466" cy="233" r="3"/><circle cx="1475" cy="233" r="3"/><rect x="1485" y="220" width="13" height="27" rx="6"/></g><text x="1449" y="282" class="term" fill="#08789a">x¹ₜ · [1024]</text>
+  <path d="M 1449 308 L 1449 456" class="flow"/>
+  <rect x="1397" y="460" width="104" height="90" rx="15" class="layer-box"/><text x="1449" y="496" class="term" fill="#6d28d9">Layer 2</text><text x="1449" y="532" class="dots-sm">···</text>
+  <path d="M 1389 505 L 1361 505" class="flow"/>
+  <g filter="url(#shadow)"><rect x="1247" y="460" width="110" height="90" rx="15" class="vec-box"/></g><g class="vec-bars"><rect x="1253" y="480" width="13" height="27" rx="6"/><rect x="1270" y="480" width="13" height="27" rx="6"/><rect x="1287" y="480" width="13" height="27" rx="6"/><circle cx="1310" cy="493" r="3"/><circle cx="1319" cy="493" r="3"/><circle cx="1328" cy="493" r="3"/><rect x="1338" y="480" width="13" height="27" rx="6"/></g><text x="1302" y="538" class="term" fill="#08789a">x²ₜ · [1024]</text>
+  <path d="M 1239 505 L 1211 505" class="flow"/>
+  <rect x="1103" y="460" width="104" height="90" rx="15" class="layer-box"/><text x="1155" y="496" class="term" fill="#6d28d9">Layer 3</text><text x="1155" y="532" class="dots-sm">···</text>
+  <path d="M 1095 505 L 1067 505" class="flow"/>
+  <g filter="url(#shadow)"><rect x="953" y="460" width="110" height="90" rx="15" class="vec-box"/></g><g class="vec-bars"><rect x="959" y="480" width="13" height="27" rx="6"/><rect x="976" y="480" width="13" height="27" rx="6"/><rect x="993" y="480" width="13" height="27" rx="6"/><circle cx="1016" cy="493" r="3"/><circle cx="1025" cy="493" r="3"/><circle cx="1034" cy="493" r="3"/><rect x="1044" y="480" width="13" height="27" rx="6"/></g><text x="1008" y="538" class="term" fill="#08789a">x³ₜ · [1024]</text>
+  <path d="M 945 505 L 917 505" class="flow"/>
+  <text x="895" y="514" class="dots">···</text>
+  <path d="M 873 505 L 845 505" class="flow"/>
+  <rect x="737" y="460" width="104" height="90" rx="15" class="layer-box"/><text x="789" y="496" class="term" fill="#6d28d9">Layer 28</text><text x="789" y="532" class="dots-sm">···</text>
+  <path d="M 729 505 L 701 505" class="flow"/>
+  <g filter="url(#shadow)"><rect x="587" y="460" width="110" height="90" rx="15" class="vec-box"/></g><g class="vec-bars"><rect x="593" y="480" width="13" height="27" rx="6"/><rect x="610" y="480" width="13" height="27" rx="6"/><rect x="627" y="480" width="13" height="27" rx="6"/><circle cx="650" cy="493" r="3"/><circle cx="659" cy="493" r="3"/><circle cx="668" cy="493" r="3"/><rect x="678" y="480" width="13" height="27" rx="6"/></g><text x="642" y="538" class="term" fill="#08789a">x²⁸ₜ · [1024]</text>
+  <rect width="1524" height="590" fill="url(#wm)" pointer-events="none"/>
+</svg>

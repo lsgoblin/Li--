@@ -1,0 +1,6 @@
+$ ./run.sh --class
+drafting 3 students, at most 4 at a time, waiting at most 2 s for each
+S001  REVIEW_REQUIRED  risk LOW
+S002  REVIEW_REQUIRED  risk MEDIUM
+S003  TIMEOUT          no answer within 2 s
+total 2.9 s

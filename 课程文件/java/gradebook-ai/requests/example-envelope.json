@@ -1,0 +1,21 @@
+{
+  "comment": "Shape of a DeepSeek chat completion response, for the lecture. Values are illustrative.",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "tool_calls",
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_notes_1",
+            "type": "function",
+            "function": { "name": "searchNotes", "arguments": "{\"query\":\"catching exceptions\"}" }
+          }
+        ]
+      }
+    }
+  ],
+  "usage": { "prompt_tokens": 905, "completion_tokens": 21, "total_tokens": 926 }
+}

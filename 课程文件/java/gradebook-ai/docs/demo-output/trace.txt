@@ -1,0 +1,12 @@
+$ ./run.sh S002 --trace
+Using the offline fake model, scenario: normal
+  -> [2 messages] user: Student S002 (Bob). Pass mark 60. Scores by exercise: E1 Maps 45, E2 Lists 55, E ...
+  <- tool call getClassAverage {}
+  -> [4 messages] tool: {"classAverage":64.1}
+  <- content (stop): {"summary":"Average 50 over 3 exercises.", "strength":"Hands in every exercise." ...
+status: REVIEW_REQUIRED
+summary:    Average 50 over 3 exercises.
+strength:   Hands in every exercise.
+suggestion: Reread maps-1 and redo the Maps exercise.
+risk:       MEDIUM
+evidence:   [gradebook, maps-1]

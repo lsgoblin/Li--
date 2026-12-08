@@ -1,0 +1,189 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>文件读写是怎么实现的 · 原文存档</title><link rel="stylesheet" href="../原文/存档样式.css"></head><body><aside class="leftbar"><a href="../index.html">← 本地目录</a><div class="group">本章导读</div><a href="../原文/本章导读/本章导读.html">本章导读</a><div class="group">核心概念串讲</div><a href="../原文/核心概念串讲/LLM 和 Agent 的核心术语和原理.html">LLM 和 Agent 的核心术语和原理</a><a href="../原文/核心概念串讲/如何调用 LLM 接口.html">如何调用 LLM 接口</a><a href="../原文/核心概念串讲/上下文是什么？token 怎么计费？.html">上下文是什么？token 怎么计费？</a><div class="group">AI 工具使用技巧</div><a href="../原文/AI 工具使用技巧/用 Codex 还是 Claude Code？.html">用 Codex 还是 Claude Code？</a><a href="../原文/AI 工具使用技巧/安装使用 Claude Code.html">安装使用 Claude Code</a><a href="../原文/AI 工具使用技巧/安装使用 Codex.html">安装使用 Codex</a><a href="../原文/AI 工具使用技巧/安装使用 OpenClaw.html">安装使用 OpenClaw</a><a href="../原文/AI 工具使用技巧/AI 编程的基本常识.html">AI 编程的基本常识</a><a href="../原文/AI 工具使用技巧/Claude Code 的常用技巧.html">Claude Code 的常用技巧</a><a href="../原文/AI 工具使用技巧/你的聊天记录存在哪.html">你的聊天记录存在哪</a><a href="../文章/用 Hooks 给 Claude Code 加规矩.html">用 Hooks 给 Claude Code 加规矩</a><a href="../文章/_goal 命令：给 Agent 设定目标.html">/goal 命令：给 Agent 设定目标</a><a href="../文章/Sub Agent：上下文管理的艺术.html">Sub Agent：上下文管理的艺术</a><a href="../文章/Fork Agent：共享上下文的艺术.html">Fork Agent：共享上下文的艺术</a><a href="../文章/用 Skills 定制你的 AI 工作流.html">用 Skills 定制你的 AI 工作流</a><div class="group">LLM 开发基础</div><a href="../原文/LLM 开发基础/LLM 是怎么预测下一个 token 的.html">LLM 是怎么预测下一个 token 的</a><a href="../原文/LLM 开发基础/用 Ollama 在本地运行大模型.html">用 Ollama 在本地运行大模型</a><a href="../原文/LLM 开发基础/看懂 Hugging Face 和模型文件.html">看懂 Hugging Face 和模型文件</a><a href="../原文/LLM 开发基础/Tensor 的常用操作.html">Tensor 的常用操作</a><a href="../文章/动手跑通 LLM 推理的全流程.html">动手跑通 LLM 推理的全流程</a><a href="../文章/动手用 LoRA 微调模型.html">动手用 LoRA 微调模型</a><div class="group">ML &amp; LLM 算法</div><a href="../原文/ML &amp; LLM 算法/机器学习的基本概念.html">机器学习的基本概念</a><a href="../原文/ML &amp; LLM 算法/什么是拟合.html">什么是拟合</a><a href="../文章/最小二乘法.html">最小二乘法</a><a href="../文章/梯度下降.html">梯度下降</a><a href="../文章/局部最优与全局最优.html">局部最优与全局最优</a><a href="../文章/过拟合与泛化.html">过拟合与泛化</a><a href="../文章/二分类问题：逻辑回归.html">二分类问题：逻辑回归</a><a href="../文章/实战：逻辑回归识别涂鸦.html">实战：逻辑回归识别涂鸦</a><a href="../文章/分类模型的评估.html">分类模型的评估</a><a href="../文章/多分类问题：Softmax 回归.html">多分类问题：Softmax 回归</a><a href="../文章/K 近邻算法.html">K 近邻算法</a><a href="../文章/实战：KNN 识别手写数字.html">实战：KNN 识别手写数字</a><a href="../文章/K-Means 聚类.html">K-Means 聚类</a><a href="../文章/实战：K-Means 颜色量化.html">实战：K-Means 颜色量化</a><a href="../文章/模拟退火算法.html">模拟退火算法</a><div class="group">Agent 开发基础</div><a href="../文章/动手实现一个 AI 聊天机器人.html">动手实现一个 AI 聊天机器人</a><a href="../文章/动手实现一个 RAG 问答机器人.html">动手实现一个 RAG 问答机器人</a><a href="../文章/RAG 原理和使用场景.html">RAG 原理和使用场景</a><a href="../文章/动手实现一个 Coding Agent.html">动手实现一个 Coding Agent</a><a href="../文章/用 Agent SDK 简化开发.html">用 Agent SDK 简化开发</a><a href="../文章/其他主流 Agent SDK 对比.html">其他主流 Agent SDK 对比</a><a href="../文章/给 Agent 加上可观测性.html">给 Agent 加上可观测性</a><a href="../文章/详解 LLM API 的流式响应模式.html">详解 LLM API 的流式响应模式</a><a href="../文章/Workflow vs Agent.html">Workflow vs Agent</a><a href="../文章/动手开发 MCP 工具.html">动手开发 MCP 工具</a><a href="../文章/拆解 MCP 通信协议.html">拆解 MCP 通信协议</a><a href="../文章/Claude Code 抓包分析工具.html">Claude Code 抓包分析工具</a><a href="../文章/给 Claude Code 发一句 Hi 会发生什么.html">给 Claude Code 发一句 Hi 会发生什么</a><a href="../文章/System Prompt 应该怎么写.html">System Prompt 应该怎么写</a><a href="../文章/如何实现上下文压缩.html">如何实现上下文压缩</a><a href="../文章/Claude Code 自动记忆系统.html">Claude Code 自动记忆系统</a><a href="../文章/Codex 自动记忆系统.html">Codex 自动记忆系统</a><a href="../文章/mem0 记忆库的实现思路.html">mem0 记忆库的实现思路</a><a href="../文章/Zep 记忆系统的实现思路.html">Zep 记忆系统的实现思路</a><a href="../文章/权限检查是怎么实现的.html">权限检查是怎么实现的</a><a href="../文章/Plan Mode 是怎么实现的.html">Plan Mode 是怎么实现的</a><a class="current" aria-current="page" href="../文章/文件读写是怎么实现的.html">文件读写是怎么实现的</a><a href="../文章/Harness Engineering 是什么.html">Harness Engineering 是什么</a><div class="group">实现 Claude Code</div><a href="../文章/Coding Agent 的命令系统.html">Coding Agent 的命令系统</a><a href="../文章/Agent 循环的逐步输出.html">Agent 循环的逐步输出</a><a href="../文章/Agent 的错误处理与重试.html">Agent 的错误处理与重试</a><a href="../文章/持久化聊天记录.html">持久化聊天记录</a><a href="../文章/工具调用的权限检查.html">工具调用的权限检查</a><a href="../文章/auto 模式自动进行权限审批.html">auto 模式自动进行权限审批</a><a href="../文章/可靠的文件编辑工具.html">可靠的文件编辑工具</a><a href="../文章/用 @ 引用文件.html">用 @ 引用文件</a><a href="../文章/更灵活的上下文注入机制.html">更灵活的上下文注入机制</a><a href="../文章/让 Agent 主动向你提问.html">让 Agent 主动向你提问</a><a href="../文章/让 Agent 跟踪多步任务.html">让 Agent 跟踪多步任务</a><a href="../文章/给 Agent 加上长期记忆.html">给 Agent 加上长期记忆</a><a href="../文章/支持 rewind 回退对话和代码.html">支持 rewind 回退对话和代码</a><a href="../文章/支持 compact 压缩上下文.html">支持 compact 压缩上下文</a><a href="../文章/给 Agent 注册 MCP server.html">给 Agent 注册 MCP server</a><a href="../文章/让 Agent 在后台运行命令.html">让 Agent 在后台运行命令</a><a href="../文章/实现 Sub Agent 机制.html">实现 Sub Agent 机制</a><a href="../文章/让 Agent 监听外部事件.html">让 Agent 监听外部事件</a><a href="../文章/支持图片输入.html">支持图片输入</a><a href="../文章/渐进式加载 Skills.html">渐进式加载 Skills</a><div class="group">当前页面的章节</div><div id="left-sections"></div></aside><main><div class="source">原文存档 · <a href="https://labuladong.online/zh/ai-coding/claude-code/file-read-write/">查看原站</a></div><div class="algo-content prose max-w-[960px] mx-auto" data-docsearch-content="true"><div class="space-y-2 mb-8 pb-6 border-b border-border"><h1 class="algo-page-title scroll-m-20 tracking-tight">文件读写是怎么实现的</h1></div><div class="prose dark:prose-invert max-w-none"><div class="bg-purple-50 dark:bg-purple-950/40 text-purple-800 dark:text-purple-200 rounded-lg p-4 my-3"><div class="flex items-center gap-2 font-semibold mb-2 text-purple-900 dark:text-purple-100"><span class="text-purple-500 dark:text-purple-400"><svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"></path></svg></span>一句话总结</div><div class="prose prose-sm max-w-none [&amp;&gt;*:last-child]:mb-0"><p>Claude Code 的 Read、Edit、Write 三个工具共用一份读取记录：没读过的文件不让改，读完之后文件又被别人改了，就得重新读一遍。Edit 只需要给出要替换的那段内容，省下重新输出整个文件的 token。</p></div></div>
+<p><span class="inline-flex items-baseline"><a href="https://labuladong.online/zh/ai-coding/claude-code/hi-request/">给 Claude Code 发一句 Hi 会发生什么</a></span> 提到过，Claude Code 每轮对话都会给模型带上一份工具列表（<code>tools</code> 数组）。</p>
+<p>文件操作是 Claude Code 里调用最频繁的工具，由三个工具承担：Read 读文件，Edit 编辑文件，Write 写文件。</p>
+<p>读写文件看起来是最简单的操作，但让一个 LLM 来做，会碰到几个棘手的问题：</p>
+<ul>
+<li>模型可能产生幻觉，没读过一个文件就直接去改，凭想象编造文件内容把原文件搞乱</li>
+<li>模型读完一个文件之后，用户可能在编辑器里改了同一个文件，模型再来写就会把用户的改动覆盖掉</li>
+<li>一个 500 行的文件只改一行，如果每次都让模型重新输出完整的 500 行，token 消耗太大</li>
+</ul>
+<p>Claude Code 围绕这三个问题做了一套状态管理机制。这篇先看工具描述里的设计，再拆解背后的实现。</p>
+<div data-vip-content="true"><div class="mdx-content" data-mdx-ready="true"><h2 id="工具描述中的关键点"><a aria-hidden="true" class="anchor-link" href="#工具描述中的关键点" tabindex="-1"><span class="anchor-icon">¶</span></a>工具描述中的关键点</h2>
+<p>模型在 System Prompt 里看到的工具描述，决定了它怎么选择和使用这三个工具。</p>
+<h3 id="read"><a aria-hidden="true" class="anchor-link" href="#read" tabindex="-1"><span class="anchor-icon">¶</span></a>Read</h3>
+<p>Read 工具的描述：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>Reads a file from the local filesystem. You can access any file directly by</span></span>
+<span class="line"><span>using this tool. Assume this tool is able to read all files on the machine.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Usage:</span></span>
+<span class="line"><span>- The file_path parameter must be an absolute path, not a relative path</span></span>
+<span class="line"><span>- By default, it reads up to 2000 lines starting from the beginning of the file</span></span>
+<span class="line"><span>- When you already know which part of the file you need, only read that part.</span></span>
+<span class="line"><span>  This can be important for larger files.</span></span>
+<span class="line"><span>- Results are returned using cat -n format, with line numbers starting at 1</span></span>
+<span class="line"><span>- This tool can read images, PDF files, and Jupyter notebooks.</span></span>
+<span class="line"><span>- This tool can only read files, not directories. To read a directory, use an ls</span></span>
+<span class="line"><span>  command via the Bash tool.</span></span>
+<span class="line"><span>- If you read a file that exists but has empty contents you will receive a system</span></span>
+<span class="line"><span>  reminder warning in place of file contents.</span></span></code></pre></div></div>
+<p>参数定义：</p>
+<div class="table-wrapper not-prose"><table><thead><tr><th style="text-align: center;">参数</th><th style="text-align: center;">类型</th><th style="text-align: center;">描述</th></tr></thead><tbody><tr><td style="text-align: center;"><code>file_path</code></td><td style="text-align: center;">string（必填）</td><td style="text-align: center;">要读取的文件的绝对路径</td></tr><tr><td style="text-align: center;"><code>offset</code></td><td style="text-align: center;">number（可选）</td><td style="text-align: center;">从第几行开始读，文件太大时使用</td></tr><tr><td style="text-align: center;"><code>limit</code></td><td style="text-align: center;">number（可选）</td><td style="text-align: center;">读取多少行，文件太大时使用</td></tr></tbody></table></div>
+<p>Read 读取文件是基础，从工具描述可以看到几个关键点：</p>
+<ul>
+<li>读取文本文件时，输出带行号的 <code>cat -n</code> 格式。这是为了方便后续编辑文件时能够按照行号进行替换。</li>
+<li>为了避免大量内容撑爆上下文，一次默认最多读 2000 行。</li>
+<li>支持 <code>offset</code> 和 <code>limit</code> 参数按范围读取大文件的某一段。</li>
+</ul>
+<p>Read 也能处理图片、PDF 和 Jupyter Notebook 等其他格式的文件：</p>
+<p>图片会被压缩成 base64 让多模态模型直接看；PDF 会被转成文档块或逐页提取成图片；Notebook 会被解析成结构化的 json 数据。</p>
+<p>这些格式都没有类似 <code>cat -n</code> 的行号输出，也不参与后面要讲的 readFileState 状态管理，我们这篇只关注文本文件的读取。</p>
+<h3 id="edit"><a aria-hidden="true" class="anchor-link" href="#edit" tabindex="-1"><span class="anchor-icon">¶</span></a>Edit</h3>
+<p>Edit 工具的描述：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>Performs exact string replacements in files.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Usage:</span></span>
+<span class="line"><span>- You must use your Read tool at least once in the conversation before editing.</span></span>
+<span class="line"><span>  This tool will error if you attempt an edit without reading the file.</span></span>
+<span class="line"><span>- When editing text from Read tool output, ensure you preserve the exact</span></span>
+<span class="line"><span>  indentation (tabs/spaces) as it appears AFTER the line number prefix. The line</span></span>
+<span class="line"><span>  number prefix format is: line number + tab. Everything after that is the actual</span></span>
+<span class="line"><span>  file content to match. Never include any part of the line number prefix in the</span></span>
+<span class="line"><span>  old_string or new_string.</span></span>
+<span class="line"><span>- ALWAYS prefer editing existing files in the codebase. NEVER write new files</span></span>
+<span class="line"><span>  unless explicitly required.</span></span>
+<span class="line"><span>- Only use emojis if the user explicitly requests it.</span></span>
+<span class="line"><span>- The edit will FAIL if old_string is not unique in the file. Either provide a</span></span>
+<span class="line"><span>  larger string with more surrounding context to make it unique or use replace_all</span></span>
+<span class="line"><span>  to change every instance.</span></span>
+<span class="line"><span>- Use replace_all for replacing and renaming strings across the file.</span></span></code></pre></div></div>
+<p>参数定义：</p>
+<div class="table-wrapper not-prose"><table><thead><tr><th style="text-align: center;">参数</th><th style="text-align: center;">类型</th><th style="text-align: center;">描述</th></tr></thead><tbody><tr><td style="text-align: center;"><code>file_path</code></td><td style="text-align: center;">string（必填）</td><td style="text-align: center;">要修改的文件的绝对路径</td></tr><tr><td style="text-align: center;"><code>old_string</code></td><td style="text-align: center;">string（必填）</td><td style="text-align: center;">要被替换的文本</td></tr><tr><td style="text-align: center;"><code>new_string</code></td><td style="text-align: center;">string（必填）</td><td style="text-align: center;">替换后的文本（必须和 old_string 不同）</td></tr><tr><td style="text-align: center;"><code>replace_all</code></td><td style="text-align: center;">boolean（可选）</td><td style="text-align: center;">是否替换所有匹配项，默认 false</td></tr></tbody></table></div>
+<p>Edit 做的是精确字符串替换：模型给一段 <code>old_string</code> 和一段 <code>new_string</code>，工具在文件里找到 <code>old_string</code> 替换成 <code>new_string</code>。</p>
+<p>从工具描述可以看到几条关键约束：</p>
+<ul>
+<li>必须先 Read 文件内容才能 Edit，否则报错。这是为了防止凭幻觉盲改文件。</li>
+<li><code>old_string</code> 必须在文件里唯一匹配，如果有多个匹配点的话会报错。要么填充 <code>old_string</code> 的周围字符串使其唯一，要么使用 <code>replace_all</code> 修改所有匹配项。</li>
+<li>优先用 Edit 而不是 Write 新建文件。</li>
+</ul>
+<p>后面会看到这些约束在工具代码层面是怎么强制执行的。</p>
+<h3 id="write"><a aria-hidden="true" class="anchor-link" href="#write" tabindex="-1"><span class="anchor-icon">¶</span></a>Write</h3>
+<p>Write 工具的描述：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>Writes a file to the local filesystem.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Usage:</span></span>
+<span class="line"><span>- This tool will overwrite the existing file if there is one at the provided path.</span></span>
+<span class="line"><span>- If this is an existing file, you MUST use the Read tool first to read the file's</span></span>
+<span class="line"><span>  contents. This tool will fail if you did not read the file first.</span></span>
+<span class="line"><span>- Prefer the Edit tool for modifying existing files — it only sends the diff.</span></span>
+<span class="line"><span>  Only use this tool to create new files or for complete rewrites.</span></span>
+<span class="line"><span>- NEVER create documentation files (*.md) or README files unless explicitly</span></span>
+<span class="line"><span>  requested by the User.</span></span>
+<span class="line"><span>- Only use emojis if the user explicitly requests it.</span></span></code></pre></div></div>
+<p>参数定义：</p>
+<div class="table-wrapper not-prose"><table><thead><tr><th style="text-align: center;">参数</th><th style="text-align: center;">类型</th><th style="text-align: center;">描述</th></tr></thead><tbody><tr><td style="text-align: center;"><code>file_path</code></td><td style="text-align: center;">string（必填）</td><td style="text-align: center;">要写入的文件的绝对路径</td></tr><tr><td style="text-align: center;"><code>content</code></td><td style="text-align: center;">string（必填）</td><td style="text-align: center;">要写入的完整文件内容</td></tr></tbody></table></div>
+<p>Write 是整体覆盖写入，它和 Edit 共享同一条约束：覆盖已有文件前必须先 Read。</p>
+<p><strong>Edit 和 Write 的核心区别在最后一句话里：<code>Prefer the Edit tool — it only sends the diff</code></strong>。</p>
+<p>Edit 只需要模型输出「要改的那一小段」（old_string + new_string），Write 要模型输出「整个文件的完整内容」。一个 500 行的文件改一行，Edit 只传几行 token，Write 要传 500 行。所以工具描述明确告诉模型：修改文件优先用 Edit，Write 只用于新建文件或彻底重写。这就是对第三个问题（token 消耗）的应对。</p>
+<p>不过工具描述里的这些约束只是写在 prompt 里劝模型遵守，模型如果不听话，照样可以不读就写。真正让这些约束变成硬性规则的，是背后的状态校验机制。</p>
+<div class="bg-blue-50 dark:bg-blue-950/40 text-blue-800 dark:text-blue-200 rounded-lg p-4 my-3"><div class="flex items-center gap-2 font-semibold mb-2 text-blue-900 dark:text-blue-100"><span class="text-blue-500 dark:text-blue-400"><svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" fill-rule="evenodd"></path></svg></span>LLM 对 emojis 的偏爱</div><div class="prose prose-sm max-w-none [&amp;&gt;*:last-child]:mb-0"><p>在 Edit 和 Write 工具描述中还有个有意思的要求：<code>Only use emojis if the user explicitly requests it.</code></p><p>在 <span class="inline-flex items-baseline"><a href="https://labuladong.online/zh/ai-coding/basics/api-and-apikey/">如何调用 LLM 接口</a></span> 中，我们直接调用接口和 LLM 对话（没有任何提示词约束），就会发现 LLM 喜欢输出类似 😁😀 这样的 emojis 表情。</p><p>Claude Code 作为一个 Coding Agent，主要帮用户处理工作内容，不适合出现 emojis，所以在工具描述中单独提出这个要求。</p></div></div>
+<h2 id="readfilestate一切约束的基础"><a aria-hidden="true" class="anchor-link" href="#readfilestate一切约束的基础" tabindex="-1"><span class="anchor-icon">¶</span></a>readFileState：一切约束的基础</h2>
+<p>Read、Edit、Write 三个工具之间共享一个核心状态：<strong>readFileState</strong>。它是一个 LRU Cache，记录模型读过哪些文件、什么时候读的、读了哪一段。</p>
+<p>每条记录的数据结构如下：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">type</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> FileState</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // 读到的原始内容</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  content</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // 读取时文件的 mtime 时间戳</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  timestamp</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // 读取的起始行和行数</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  offset</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  limit</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // 是否只看了部分（如自动注入的 CLAUDE.md 被截断）</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  isPartialView</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> boolean</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre></div></div>
+<p>三个工具和 readFileState 的关系可以用一句话概括：<strong>Read 写入登记，Edit 和 Write 校验登记并刷新登记</strong>。</p>
+<p>Read 成功读取文件后，把文件内容和时间戳登记进去。Edit 和 Write 在执行前先查登记：这个文件读过吗？读完之后被别人改过吗？都没问题才放行，执行完再用新内容和新时间戳刷新登记。</p>
+<p>这个 LRU Cache 最多存 100 条记录，总大小上限 25MB。如果一个 session 里读写了很多文件，早期读过的文件可能被驱逐。被驱逐意味着「已读登记」消失了，下次要编辑它就得重新 Read。</p>
+<h2 id="read登记--限流"><a aria-hidden="true" class="anchor-link" href="#read登记--限流" tabindex="-1"><span class="anchor-icon">¶</span></a>Read：登记 + 限流</h2>
+<h3 id="读取和格式化"><a aria-hidden="true" class="anchor-link" href="#读取和格式化" tabindex="-1"><span class="anchor-icon">¶</span></a>读取和格式化</h3>
+<p>Read 读取文件后，给每一行加上行号前缀，格式类似 <code>cat -n</code>：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>     1	import React from 'react'</span></span>
+<span class="line"><span>     2	import { useState } from 'react'</span></span>
+<span class="line"><span>     3	</span></span>
+<span class="line"><span>     4	function Counter() {</span></span>
+<span class="line"><span>     5	  const [count, setCount] = useState(0)</span></span></code></pre></div></div>
+<p>行号从 1 开始，如果模型指定了 <code>offset</code> 和 <code>limit</code> 参数，Read 只返回对应范围的行。比如 <code>offset=100, limit=50</code> 就只读第 100 到 149 行。</p>
+<p>这就是 Edit 工具描述里那条 <code>Never include any part of the line number prefix in the old_string or new_string</code> 的由来，修改文件时的 <code>old_string</code> 不能把行号前缀带进去。</p>
+<h3 id="限流"><a aria-hidden="true" class="anchor-link" href="#限流" tabindex="-1"><span class="anchor-icon">¶</span></a>限流</h3>
+<p>为了防止大文件消耗过多上下文 token，Read 设了两道主要闸门。</p>
+<p>第一道是<strong>文件大小检查</strong>，在读取前用 <code>stat</code> 获取文件大小，默认上限 256KB，超过直接报错，根本不读文件。报错信息只有几十个字节，比读进来 25000 token 的内容再报错要省得多。</p>
+<p>不过这道闸只在不指定 <code>limit</code> 时才生效。如果模型指定了读取行数（<code>limit</code> 参数），文件大小的限制就跳过了，可以读大文件的某一段。</p>
+<p>第二道是<strong>token 预算</strong>，读完文件内容后估算读取内容消耗的 token 数，超过 25000 token 也报错。</p>
+<h3 id="重复读取去重"><a aria-hidden="true" class="anchor-link" href="#重复读取去重" tabindex="-1"><span class="anchor-icon">¶</span></a>重复读取去重</h3>
+<p>模型有时候会反复读同一个文件。readFileState 里已经记录了上次读的内容和 mtime，如果同一个文件、同样的 <code>offset/limit</code> 范围、mtime 也没变（说明内容没改过），<strong>就不再返回完整内容</strong>，而是返回一条提示：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>File unchanged since last read. The content from the earlier Read tool_result</span></span>
+<span class="line"><span>in this conversation is still current — refer to that instead of re-reading.</span></span></code></pre></div></div>
+<p>因为上下文里面已经存在这些文件内容了，再读一次到上下文中纯属浪费上下文。</p>
+<p>Claude Code 的源码注释里提到大约 18% 的 Read 调用是对同一文件的重复读取，这个去重优化节省了不少 token。</p>
+<p>不过有一个细节：去重机制只对 Read 工具记录的的 readFileState 条目生效。Edit 和 Write 工具执行完也会刷新 readFileState，但它们写入的条目不参与去重。</p>
+<p>因为 Edit/Write 改过文件之后内容已经变了，模型可能想再 Read 同一个文件确保改动生效，应该拿到改过的新版本，不能被挡回去。</p>
+<h3 id="写入登记"><a aria-hidden="true" class="anchor-link" href="#写入登记" tabindex="-1"><span class="anchor-icon">¶</span></a>写入登记</h3>
+<p>所有检查通过、内容准备好之后，Read 把结果登记到 readFileState：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">readFileState.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(fullFilePath, {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  content: content,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  timestamp: Math.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">floor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(mtimeMs),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  offset: offset,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  limit: limit,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span></code></pre></div></div>
+<p><code>content</code> 存的是原始文件内容（不带行号前缀），<code>timestamp</code> 存的是读取时文件的 mtime。后续 Edit 和 Write 的校验就靠这两个值。</p>
+<h2 id="edit部分编辑"><a aria-hidden="true" class="anchor-link" href="#edit部分编辑" tabindex="-1"><span class="anchor-icon">¶</span></a>Edit：部分编辑</h2>
+<p>Edit 是设计最精巧的一个工具。它的执行分两个阶段：先校验（<code>validateInput</code>），再执行（<code>call</code>）。</p>
+<h3 id="校验阶段"><a aria-hidden="true" class="anchor-link" href="#校验阶段" tabindex="-1"><span class="anchor-icon">¶</span></a>校验阶段</h3>
+<p>模型输出一个 Edit 调用后，Claude Code 先跑一遍校验，任何一步不通过都直接拒绝：</p>
+<p><strong>1. 空操作检查</strong>：<code>old_string</code> 和 <code>new_string</code> 完全一样就没有意义，直接拒绝。</p>
+<p><strong>2. 先读后写检查</strong>：查 readFileState 里有没有这个文件的登记。</p>
+<p>如果没有，就说明还没读文件就想改，直接拒绝，报错 <code>File has not been read yet</code>。这一步就是工具描述里 <code>You must use your Read tool at least once in the conversation before editing</code> 这条约束的硬性实现。</p>
+<p>这里还会检查一个 <code>isPartialView</code> 标记。Claude Code 在启动时会自动注入一些文件的内容（比如 CLAUDE.md），但注入的内容可能因为超过了长度限制被截断或处理过，这种记录会标记为 <code>isPartialView: true</code>。</p>
+<p>Edit 和 Write 看到这个标记就视同「没读过」，强制模型显式 Read 一次才能编辑。</p>
+<p><strong>3. mtime 防覆盖检查</strong>：拿文件当前的 mtime 和 readFileState 里记录的 <code>timestamp</code> 比对。如果 mtime 变大了，说明文件在模型读完之后被别人改过（用户在编辑器里改了、linter 格式化了等等），拒绝并要求重新 Read。</p>
+<p>这一步防的是并发修改：模型读了一个文件，用户又在编辑器里改了同一个文件，模型再来 Edit 就会基于过时的内容做替换，把用户的改动覆盖掉，mtime 检查能把这种情况拦住。</p>
+<p><strong>4. 唯一性预检</strong>：在文件内容里搜索 <code>old_string</code>，匹配到 0 处就报「找不到」；匹配到多于 1 处且没有开 <code>replace_all</code>，就报「必须唯一匹配」。这就是工具描述里 <code>The edit will FAIL if old_string is not unique in the file</code> 的实现。</p>
+<p>这四步全通过才进入真正的执行阶段。</p>
+<h3 id="执行阶段"><a aria-hidden="true" class="anchor-link" href="#执行阶段" tabindex="-1"><span class="anchor-icon">¶</span></a>执行阶段</h3>
+<p>执行阶段有一个关键设计：<strong><code>call()</code> 会重新从磁盘读取文件内容，不用 readFileState 里的缓存</strong>。</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  content</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">originalFileContents</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  encoding</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  lineEndings</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> readFileForEdit</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(absoluteFilePath)</span></span></code></pre></div></div>
+<p>为什么不直接用缓存？因为 <code>validateInput</code> 和 <code>call()</code> 之间有一段时间间隔（比如在等用户点审批按钮），这段时间里文件可能又被改了。所以 <code>call()</code> 内部会再做一次 mtime 校验，确认文件确实没变，然后用刚从磁盘读到的最新内容做替换。</p>
+<p>这里要求读文件、做替换、写回磁盘之间不要插入任何异步操作，保证整个过程是原子的。</p>
+<h3 id="字符串替换"><a aria-hidden="true" class="anchor-link" href="#字符串替换" tabindex="-1"><span class="anchor-icon">¶</span></a>字符串替换</h3>
+<p>在使用 Claude Code 的时候，终端会用红色/绿色显示每次编辑文件的 diff，你可能以为编辑文件用的也是这种 diff patch 的方式。</p>
+<p>但实际上编辑文件的逻辑就是最朴素的字符串替换操作：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// replace_all = false（默认），只替换第一处</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">updatedFile </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> originalContent.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">replace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(oldString, newString)</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// replace_all = true，替换所有匹配</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">updatedFile </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> originalContent.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">replaceAll</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(oldString, newString)</span></span></code></pre></div></div>
+<p>完成替换后，用 <code>writeFileSync</code> 将新内容整体写回磁盘，保留原文件的编码（UTF-8 或 UTF-16LE）和换行符风格（CRLF 或 LF）。</p>
+<p>那 diff/patch 去哪了？Claude Code 确实会算出一份 diff，但这份 diff <strong>只用来在终端里做绿/红色的变更高亮展示</strong>，不参与文件写入。</p>
+<h3 id="刷新-state"><a aria-hidden="true" class="anchor-link" href="#刷新-state" tabindex="-1"><span class="anchor-icon">¶</span></a>刷新 state</h3>
+<p>写完文件后，Edit 用新内容和新 mtime 刷新 readFileState：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">readFileState.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(absoluteFilePath, {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  content: updatedFile,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  timestamp: </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getFileModificationTime</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(absoluteFilePath),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  offset: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  limit: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span></code></pre></div></div>
+<h2 id="write整体覆盖"><a aria-hidden="true" class="anchor-link" href="#write整体覆盖" tabindex="-1"><span class="anchor-icon">¶</span></a>Write：整体覆盖</h2>
+<p>Write 工具的逻辑比 Edit 简单，但共享同样的「先读后写」约束。</p>
+<p><strong>新建文件</strong>（路径不存在）：跳过先读校验，直接写入。这是 Write 存在的主要场景之一。</p>
+<p><strong>覆盖已有文件</strong>：必须先 Read，readFileState 里要有记录，同样要跑 mtime 防覆盖检查，逻辑和 Edit 完全一致。</p>
+<h2 id="总结"><a aria-hidden="true" class="anchor-link" href="#总结" tabindex="-1"><span class="anchor-icon">¶</span></a>总结</h2>
+<p>回顾一下这套文件操作机制，有几个设计思路值得留意：</p>
+<ul>
+<li>readFileState 是单一事实来源，三个工具共享的这个 LRU Cache 把「模型看过什么、什么时候看的」固化成结构化状态，所有校验都基于它，而不是靠 prompt 劝模型「记得先读再写」</li>
+<li>Edit 和 Write 在工具层做硬性约束，readFileState 里查不到记录就拒绝执行，从根上掐掉了模型凭幻觉乱改文件的可能性</li>
+<li>mtime 时间戳防并发覆盖，模型读完文件后如果文件被用户或其他程序改了，mtime 会变大，下次 Edit/Write 就会拦住并要求重新 Read，宁可让模型多读一次，也不冒覆盖别人改动的风险</li>
+<li>Edit 工具通过 <code>old_string, new_string</code> 替换的方式修改文件，节省 token</li>
+</ul></div></div></div><div data-article-end="true"></div></div></main></body></html>

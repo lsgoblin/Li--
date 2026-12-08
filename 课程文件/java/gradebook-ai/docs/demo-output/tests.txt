@@ -1,0 +1,8 @@
+$ ./mvnw test
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0  ClassDrafterTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0  DeepSeekClientTest
+Tests run: 21, Failures: 0, Errors: 0, Skipped: 0  GradeBookAiTest
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0  SessionTest
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0  RetrievalTest
+Tests run: 42, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS

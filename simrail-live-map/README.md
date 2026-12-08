@@ -1,0 +1,367 @@
+# SimRail Live Map
+
+Real-time map, timetables and signal tracking for **SimRail — The Railway Simulator**.
+Next.js 15 (App Router) · React 19 · TypeScript · Tailwind · Leaflet · Cloudflare Workers.
+
+**License: [AGPL-3.0-or-later](LICENSE).** This project vendors real rolling-stock
+photos/specs, real signal positions, and static station data from
+[`simrail/map-v2`](https://github.com/simrail/map-v2) (also AGPL-3.0) — see
+["Relationship to simrail/map-v2"](#relationship-to-simrailmap-v2) below for
+exactly what was taken and what that license requires of you as a deployer.
+
+---
+
+## Quick start
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+Open <http://localhost:3000>. No API key is needed to run it.
+
+---
+
+## Architecture
+
+```
+src/
+├── app/
+│   ├── api/simrail/[resource]/route.ts   Allow-listed proxy for the SimRail API
+│   ├── api/steam/route.ts                SteamID → name + avatar
+│   ├── layout.tsx  page.tsx  globals.css
+├── components/
+│   ├── MapView.tsx            Composition root: state, selection, layers, follow
+│   ├── ServerGate.tsx         Full-screen server picker shown before the map
+│   ├── MapChrome.tsx          Header stats, layer toggles (incl. OSM overlay), legend, error banner
+│   ├── SettingsMenu.tsx       Theme, basemap, accent, language
+│   ├── LanguagePicker.tsx
+│   ├── map/                   Leaflet map + DivIcon markers (+ markers.css)
+│   ├── panels/                Train and station detail Sheets
+│   ├── signals/               SVG semaphore
+│   ├── vehicles/              Real photo when available, generated illustration otherwise
+│   └── ui/                    shadcn-style primitives
+└── lib/
+    ├── i18n/          Dictionary interface + ten locale files
+    ├── theme/         UI theme, basemap styles, accent colour
+    └── simrail/
+        ├── types.ts           Raw wire types + normalised domain models
+        ├── endpoints.ts       Upstream registry, allow-list, cache TTLs
+        ├── client.ts          Typed fetchers against our own proxy
+        ├── hooks.ts           SWR polling hooks
+        ├── normalize.ts       Raw → domain, delay calculation
+        ├── signals.ts         Signal aspect derivation
+        ├── vehicles.ts        Rolling-stock parsing (see quirk 8)
+        ├── railcarSpecs.ts    Vendored per-unit specs + photo lookup
+        ├── staticSignals.ts   Vendored real signal positions
+        ├── staticStations.ts  Vendored non-playable/remote station lists
+        ├── geo.ts             Bearings, projection, distance
+        └── data/              The four vendored JSON datasets — see below
+```
+
+### Rolling stock: real photos and specs where they exist
+
+SimRail's own API hosts station photographs but **not** vehicle photographs:
+`Thumbnails/Vehicles/*` returns 404 for every naming pattern tried, while the
+station equivalent (`Thumbnails/Stations/gr1m.jpg`) resolves at 2634×1131. So
+there is no image source to fetch for trains from SimRail itself.
+
+`lib/simrail/data/railcars.json` is vendored from
+[`simrail/map-v2`](https://github.com/simrail/map-v2) (AGPL-3.0) — 131 real
+per-unit specs (producer, years of production, tare weight, length, max speed,
+required DLC), 90 of which also have a photo. `vehicles.ts` joins a train's
+`Vehicles[]` entry to this table by its exact `family/type` string; when a
+match exists, `VehicleArt` renders the real photo (resized to 480px wide,
+converted to WebP — the originals were ~1.7 MB PNGs, ~150 MB for all 90) with
+a graceful fallback to the generated silhouette on load failure. Wagons (none
+of the 42 in the table have a photo) and anything not in the table — new DLC
+content, mainly — always get the generated silhouette.
+
+### Why the proxy
+
+`panel.simrail.eu:8084` (servers, trains, stations, positions) does answer
+direct cross-origin `fetch()` calls from a browser — verified empirically, not
+assumed; an earlier version of these notes claimed otherwise. So CORS alone
+doesn't force a proxy for those four endpoints. Three other things still do:
+
+- The EDR endpoint is plain **HTTP** (`http://api1.aws.simrail.eu:8092`), which
+  an HTTPS page cannot fetch at all — that's a mixed-content block, not CORS,
+  and no amount of permissive headers fixes it client-side.
+- One shared edge cache means 500 concurrent viewers produce one upstream
+  request per TTL instead of 500 hitting `panel.simrail.eu` directly.
+- It's the one place to add resilience (timeouts, the `STEAM_API_KEY` secret)
+  without shipping any of it to the client.
+
+`/api/simrail/[resource]` gets you all three. Only the keys listed in
+`endpoints.ts` are reachable; the client never supplies a URL, so the proxy
+cannot be turned into an open relay.
+
+| Resource     | Upstream                                    | Edge TTL | Client poll |
+| ------------ | ------------------------------------------- | -------- | ----------- |
+| `servers`    | `panel:8084/servers-open`                   | 60 s     | 120 s       |
+| `stations`   | `panel:8084/stations-open`                  | 20 s     | 30 s        |
+| `trains`     | `panel:8084/trains-open`                    | 5 s      | 15 s        |
+| `positions`  | `panel:8084/train-positions-open`           | 2 s      | 3 s         |
+| `time`       | `api1:8082/api/getTime`                     | 5 s      | 10 s        |
+| `timezone`   | `api1:8082/api/getTimeZone`                 | 600 s    | —           |
+| `timetable`  | `api1:8082/api/getAllTimetables`            | 300 s    | on demand   |
+
+### Two-speed train polling
+
+`/trains-open` is a large payload carrying route, driver and next-signal data.
+`/train-positions-open` returns four fields per train and is safe to poll every
+few seconds. The hook polls both at different rates and folds positions onto the
+metadata by `id`, so movement stays smooth without re-downloading everything.
+
+---
+
+## Notes on the SimRail API
+
+Real quirks this codebase works around — all of them will bite a fresh
+integration:
+
+1. **Coordinate keys are misspelled, inconsistently.**
+   `/trains-open` → `Latititute`/`Longitute`; `/stations-open` →
+   `Latititude`/`Longitude`; `/train-positions-open` → `Latitude`/`Longitude`.
+   All three are typed faithfully in `types.ts` and normalised in one place.
+
+2. **`SignalInFrontSpeed: 32767` is a sentinel, not a speed.** It means "line
+   speed, no restriction". Rendering it literally is the most common bug in
+   SimRail integrations.
+
+3. **`getAllTimetables` has no `{ result, data }` envelope.** Every other
+   endpoint does. `client.ts` handles both shapes.
+
+4. **There is no delay field.** Delay is derived: compare the in-game clock
+   against the schedule at `VDDelayedTimetableIndex`, the last timetable point
+   the train passed. Expect `0` for a train still sitting at its origin.
+
+5. **There is no heading field.** Bearings are computed from consecutive
+   position samples, with an 8 m threshold so idle trains don't spin.
+
+6. **Live responses carry fields the wiki does not document.** `TrainData`
+   includes `ControlledByXboxID` and `RequiredMapDLCs`. The Xbox one matters:
+   those drivers are human but have `ControlledBySteamID: null`, so the obvious
+   "no SteamID means bot" test misclassifies them. They are typed optional and
+   handled in `normalize.ts`; the panel shows them as Xbox players with no Steam
+   profile to resolve.
+
+7. **Don't put `stale-while-revalidate` on the browser-facing response.** It
+   applies to the browser too, so a polling client happily reuses a stale body
+   for the whole window: requests fire on schedule, coordinates never change,
+   and nothing on the map moves. The proxy sends `Cache-Control: no-store` to
+   the browser and caches only at the edge via `CDN-Cache-Control`.
+
+8. **`Vehicles` uses a far richer grammar than the wiki shows.** The wiki only
+   documents `EN57/EN57-1796`. Live servers also send, from a sample of 1138
+   distinct strings across de1/en1/pl1/cz1:
+
+   ```
+   family / type [_ uicNumber] [: brakeRegime [: loadWeight]] [@ Cargo]
+
+   412W/412W_33565300177-6:P:48@Coal                 open wagon, 48 t of coal
+   629Z/629Z_31514960133-0:P:0                       same wagon type, empty (0 t)
+   406Ra/406Ra_34517981215-0:P:42@Ethanol            tank wagon
+   629Z/629Z_31514960133-0:P:76@RandomContainer2x40  container flat
+   412W/412W_v4_364-9 Variant:P:41@Ballast           skin variant
+   163_035-9:P                                       loco, no family segment
+   ```
+
+   The segment after the colon is the wagon's **brake regime** — `G`/`P`/`R`
+   (towarowy/pośredni/szybki — goods/passenger/rapid), a real PKP freight
+   setting. A second colon segment, when present, is the **load weight in
+   tonnes**: the same wagon type shows up both empty (`:P:0`, no `@Cargo`) and
+   loaded (`:P:48@Coal`) with a matching non-zero weight, which only makes
+   sense as a per-instance load rather than a fixed property of the wagon type.
+   Both are surfaced in the consist list — a small badge for the brake regime,
+   the tonnage appended to the cargo chip. See `lib/simrail/vehicles.ts`.
+
+## Signals: what is real, what is derived, what is estimated
+
+This is the one feature where the API cannot give you what the UI shows, so
+it's worth being precise about the boundary between fact and interpretation.
+
+**Real, from the API:** each train reports the *name* of the signal ahead of
+it, the *distance* to it, and the *speed it indicates* (`SignalInFrontSpeed`).
+
+**Derived, but verified:** that speed reliably falls into one of the standard
+PKP restriction classes — **0** (stop), **40**, **50**, **60**, **100**,
+**130** km/h, or the **32767** sentinel meaning line speed. `aspectFromSpeed`
+in `lib/simrail/signals.ts` buckets on exactly these breakpoints (50 gets its
+own exact-match branch, since it's a distinct class from "anything up to 60").
+This was cross-checked against `simrail/map-v2`'s independent implementation of
+the same derivation and the breakpoints agree, which is good convergent
+evidence they're right — two implementations arrived at 40/50/60/100/130
+starting from different data samples.
+
+**Derived, and admittedly uncertain:** the *lamp configuration* for the five
+intermediate classes. `Instrukcja Ie-1` is the authority on what a real PKP
+semaphore shows for each of them, and no freely accessible transcription of it
+was found while building this. What's solid — a single red for stop, a single
+green for line speed, a five-chamber head with hooded lenses — is drawn
+faithfully in `components/signals/Semaphore.tsx`. For the rest, rather than
+invent five distinct hardware configurations with no way to verify them, the
+component groups 40/50/60 into one "heavy restriction" look and 100/130 into
+lighter ones — three visual bands standing in for seven data-accurate states.
+The exact km/h value is never hidden by this simplification: it's always shown
+as text (and drives the map's dot colour and the legend) regardless of which
+lamp pattern the graphic falls back to. If you have the Ie-1 tables, correcting
+`ASPECT_LAMPS` to show all seven distinctly is a single-object change.
+
+**Real position where it's known, estimated otherwise:**
+`lib/simrail/data/signals.json` is vendored from `simrail/map-v2` (AGPL-3.0) —
+920 real, presumably game-data-mined signal coordinates. `deriveSignals` looks
+up each observed signal's label there first; only when it's missing does it
+fall back to the original estimate (projecting `DistanceToSignalInFront`
+forward along the observing train's heading, which needs two position samples
+before a bearing exists, and is only ever approximate — good to roughly a
+track's width on straight line, worse in curves). Coverage is real but not
+exhaustive: mainline block signal names (`L447_207`) matched reliably in
+testing, but many station-internal names (`3475_Rc_B`) didn't, likely because
+the table predates some in-game content.
+
+The rest of the 920 — every signal no train currently reports — is also drawn,
+dimmed, so the block-signal topology has a presence even where nothing is
+running (`unobservedSignals` in `signals.ts`).
+
+The in-app legend states all of this too, in miniature, so users aren't misled
+by a confident-looking graphic.
+
+### Stations: three tiers, only one of them live
+
+`/stations-open` only ever returns *playable* dispatch posts. Two other real
+tiers exist in-game and the live API says nothing about either:
+
+- **Non-playable stops** — on the network, but with no signal box a player can
+  take at all. Vendored as `data/non-playable-stations.json` (51 entries),
+  drawn as a quiet hollow square with no dispatcher of any kind.
+- **Remotely-dispatched posts** — a signal box physically staffed from a
+  *different*, playable post. Vendored as `data/remote-stations.json` (8
+  entries); each one's `id` field is the name of the live post controlling it,
+  which is looked up and shown as "Controlled from: {post}" in its tooltip.
+
+Both are static lists, off the live API entirely, from `simrail/map-v2`
+(AGPL-3.0) via `staticStations.ts`.
+
+## Internationalisation
+
+Ten locales live in `lib/i18n/locales/`: `pl`, `en`, `de`, `cs`, `uk`, `fr`,
+`es`, `it`, `ru`, `zh`. Every locale must satisfy the `Dictionary` interface in
+`lib/i18n/types.ts`, so adding a key fails the build until all ten are filled
+in — there are no silent fallbacks to English.
+
+The active locale is detected from `navigator.languages` on first visit and
+persisted afterwards. Both the language and the theme are applied after mount
+(with a tiny pre-paint script for the theme) so the server and first client
+render agree and hydration stays clean.
+
+## Appearance
+
+`lib/theme/` holds three independent settings, all persisted:
+
+- **UI theme** — light or dark, seeded from `prefers-color-scheme`.
+- **Basemap** — dark, light, Voyager or terrain. Deliberately *not* tied to the
+  UI theme: a light map with dark chrome is a legitimate daytime choice.
+- **Accent** — six presets plus a native colour input for anything custom.
+
+### Real-world overlay (OpenRailwayMap)
+
+Two extra, off-by-default toggles — "Signalling (OSM)" and "Track speed
+(OSM)" — draw free public tiles from `tiles.openrailwaymap.org`. This is
+real-world Polish rail infrastructure sourced from OpenStreetMap, not SimRail
+telemetry, so it only approximately matches the in-game network; both toggles
+carry that caveat in their tooltip. No licensing concern here — it's a public
+tile server, the same one `simrail/map-v2` points at, referenced by URL rather
+than vendored.
+
+---
+
+## Deploying to Cloudflare
+
+This uses [`@opennextjs/cloudflare`](https://opennext.js.org/cloudflare), which
+is Cloudflare's current supported path for Next.js. It deploys to **Workers with
+static assets** — the successor to Pages for this kind of app. `next-on-pages`,
+the older Pages-specific adapter, is in maintenance mode and does not support
+several App Router features, so it is not used here.
+
+```bash
+npx wrangler login
+```
+
+```bash
+npm run cf:deploy
+```
+
+Preview the real Workers runtime locally before shipping:
+
+```bash
+npm run cf:preview
+```
+
+Optional Steam key (keeps profile lookups on the official API):
+
+```bash
+npx wrangler secret put STEAM_API_KEY
+```
+
+If you must deploy through the Cloudflare Pages dashboard instead, point it at
+this repo with build command `npm run cf:build` and output directory
+`.open-next/assets` — but the Workers path above is the one that is tested.
+
+### One thing to verify on first deploy
+
+The upstream API listens on ports **8084** and **8082**. Cloudflare Workers
+allows outbound `fetch` to non-standard ports, but this is worth confirming in
+your account on the first deploy rather than assuming: hit
+`/api/simrail/servers` on the deployed URL and check you get JSON rather than a
+502. If it is blocked, the fix is to front the upstream with a small Worker on
+443 or a Cloudflare Tunnel; the proxy is already the only place that knows the
+upstream hosts, so it is a one-file change in `endpoints.ts`.
+
+---
+
+## Relationship to `simrail/map-v2`
+
+[`simrail/map-v2`](https://github.com/simrail/map-v2) is the community's
+existing SimRail map (the one behind `map.simrail.app`), licensed **AGPL-3.0**.
+It was both a reference and, for four static datasets, a direct source:
+
+| Vendored as                              | What it is                                            | Source file(s)                          |
+| ----------------------------------------- | ------------------------------------------------------ | ---------------------------------------- |
+| `lib/simrail/data/railcars.json`          | 131 real per-unit specs (producer, weight, length, max speed, required DLC) | `packages/map/components/railcars.json` |
+| `public/trains/*.webp`                    | 90 real vehicle photos (resized 480px, converted to WebP from the ~150 MB of original PNGs) | `packages/map/public/trains/*.png` |
+| `lib/simrail/data/signals.json`           | 920 real signal positions                              | `packages/map/components/signals.json`  |
+| `lib/simrail/data/non-playable-stations.json` | 51 stops with no signal box                        | `packages/map/components/stations.json` |
+| `lib/simrail/data/remote-stations.json`   | 8 remotely-staffed posts                                | `packages/map/components/stationsRemote.json` |
+
+Independently re-implemented rather than copied: the real-world PKP speed
+classes and brake-regime letters (facts, not `map-v2`'s particular code), the
+CORS behaviour (verified directly against SimRail's servers, not taken on
+faith), and every line of application code — the proxy, the map, the panels,
+the i18n system, the theme system, the semaphore illustration. None of that is
+derived from `map-v2`'s source.
+
+**What vendoring the datasets means for this project:** AGPL-3.0 is a strong
+copyleft — the combined work must be licensed AGPL-3.0-or-later (see
+[`LICENSE`](LICENSE)), and section 13 requires that anyone interacting with it
+*over a network* be offered this project's corresponding source code. If you
+deploy this, that means linking to your fork's public repository somewhere a
+user can find it (the settings menu or footer is a reasonable place) —
+`git init` and a public GitHub remote satisfies this in practice. If AGPL-3.0
+is a problem for your use case, the fix is mechanical: delete
+`lib/simrail/data/`, `public/trains/`, `railcarSpecs.ts` and
+`staticStations.ts`, and revert `staticSignals.ts`'s lookup to always miss —
+everything has a heuristic or estimated fallback already, by design, so the
+app keeps working with reduced accuracy rather than breaking.
+
+## Attribution
+
+Game data © SimRail. Basemap © OpenStreetMap contributors, © CARTO.
+Real-world rail overlay © OpenStreetMap contributors, via OpenRailwayMap.
+Vehicle photos, per-unit specs, real signal positions, and non-playable/remote
+station lists via [`simrail/map-v2`](https://github.com/simrail/map-v2)
+(AGPL-3.0) — see the table above for exactly which files.
+This is an unofficial community project, not affiliated with SimRail.

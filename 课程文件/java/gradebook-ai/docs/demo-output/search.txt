@@ -1,0 +1,13 @@
+$ ./run.sh --search "dictionary lookup"
+query: dictionary lookup    (embeddings: offline toy model)
+rank keyword (BM25)         vector (cosine)        hybrid (RRF)          
+1    -                      maps-1 1.00            maps-1 0.0164         
+2    -                      maps-3 0.91            maps-3 0.0161         
+3    -                      maps-2 0.77            maps-2 0.0159         
+
+$ ./run.sh --search "ConcurrentModificationException"
+query: ConcurrentModificationException    (embeddings: offline toy model)
+rank keyword (BM25)         vector (cosine)        hybrid (RRF)          
+1    lists-2 2.15           exceptions-2 1.00      lists-2 0.0318        
+2    -                      exceptions-1 0.99      exceptions-2 0.0164   
+3    -                      exceptions-3 0.95      exceptions-1 0.0161   

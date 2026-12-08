@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fa">
+<title>我的任务看板 · 个人任务管理</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-2: #f9fafb;
+    --column: #eceff5;
+    --border: #e4e7ec;
+    --border-strong: #d0d5dd;
+    --text: #1d2939;
+    --text-2: #475467;
+    --text-3: #98a2b3;
+    --primary: #3b5bdb;
+    --primary-hover: #2f4bc4;
+    --primary-soft: #edf2ff;
+    --danger: #d92d20;
+    --danger-hover: #b42318;
+    --danger-soft: #fef3f2;
+    --high: #d92d20;   --high-bg: #fef3f2;   --high-border: #fecdca;
+    --medium: #b54708; --medium-bg: #fffaeb; --medium-border: #fedf89;
+    --low: #067647;    --low-bg: #ecfdf3;    --low-border: #abefc6;
+    --todo: #667085;
+    --doing: #3b5bdb;
+    --done: #12b76a;
+    --radius: 12px;
+    --shadow-sm: 0 1px 2px rgba(16, 24, 40, .06);
+    --shadow: 0 4px 14px rgba(16, 24, 40, .08);
+    --shadow-lg: 0 20px 48px rgba(16, 24, 40, .2);
+    --ring: 0 0 0 3px rgba(59, 91, 219, .18);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  svg { flex: none; }
+  .visually-hidden {
+    position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; border: 0; padding: 0; margin: -1px;
+  }
+  .container { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- 顶部 ---------- */
+  .app-header { background: var(--surface); border-bottom: 1px solid var(--border); }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding-top: 20px; padding-bottom: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .logo {
+    width: 42px; height: 42px; border-radius: 12px; flex: none;
+    display: grid; place-items: center; color: #fff;
+    background: linear-gradient(135deg, #4c6ef5, #3b5bdb);
+    box-shadow: 0 4px 10px rgba(59, 91, 219, .25);
+  }
+  h1 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: .3px; }
+  .summary {
+    margin: 2px 0 0; color: var(--text-2); font-size: 13px;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .summary .overdue-text { color: var(--high); font-weight: 600; }
+  .progress { width: 120px; height: 6px; border-radius: 99px; background: #eaecf0; overflow: hidden; }
+  .progress > span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--done); transition: width .35s ease; }
+
+  .toolbar { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; padding-bottom: 16px; }
+  .search { position: relative; flex: 1 1 280px; max-width: 420px; }
+  .search > svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-3); pointer-events: none; }
+  .search input {
+    width: 100%; height: 40px; padding: 0 70px 0 38px;
+    border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface);
+    outline: none; transition: border-color .15s, box-shadow .15s;
+  }
+  .search input::placeholder { color: var(--text-3); }
+  .search input:focus { border-color: var(--primary); box-shadow: var(--ring); }
+  .search input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+  .search kbd {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    min-width: 22px; height: 22px; padding: 0 6px; border-radius: 6px;
+    border: 1px solid var(--border-strong); background: var(--surface-2);
+    color: var(--text-3); font: 12px/20px ui-monospace, Consolas, monospace; text-align: center;
+  }
+  .search .clear-btn {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    width: 28px; height: 28px; border: none; border-radius: 8px; background: transparent;
+    color: var(--text-3); display: none; place-items: center;
+  }
+  .search .clear-btn:hover { background: #f2f4f7; color: var(--text); }
+  .search.has-value kbd { display: none; }
+  .search.has-value .clear-btn { display: grid; }
+
+  .filter-group { display: flex; align-items: center; gap: 6px; }
+  .filter-label { color: var(--text-2); font-size: 13px; margin-right: 2px; white-space: nowrap; }
+  .chip {
+    height: 34px; padding: 0 13px; border-radius: 99px;
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-2);
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .chip:hover { border-color: var(--text-3); color: var(--text); }
+  .chip[aria-pressed="true"] { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+  .pdot { width: 8px; height: 8px; border-radius: 50%; }
+  .pdot.high { background: var(--high); }
+  .pdot.medium { background: #f79009; }
+  .pdot.low { background: var(--done); }
+
+  .filter-result { display: none; align-items: center; gap: 8px; color: var(--text-2); font-size: 13px; }
+  .filter-result.show { display: flex; }
+  .link-btn { border: none; background: none; padding: 0; color: var(--primary); font-weight: 500; }
+  .link-btn:hover { text-decoration: underline; }
+
+  /* ---------- 按钮 ---------- */
+  .btn {
+    height: 40px; padding: 0 16px; border-radius: 10px;
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    font-weight: 550; white-space: nowrap;
+    transition: background .15s, border-color .15s, box-shadow .15s, transform .05s;
+  }
+  .btn:hover { background: var(--surface-2); }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+  .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+  .btn-danger:hover { background: var(--danger-hover); border-color: var(--danger-hover); }
+  .btn-sm { height: 32px; padding: 0 12px; font-size: 13px; border-radius: 8px; }
+  .icon-btn {
+    width: 32px; height: 32px; border: none; border-radius: 8px; background: transparent;
+    display: inline-grid; place-items: center; color: var(--text-2); flex: none;
+    transition: background .15s, color .15s;
+  }
+  .icon-btn:hover { background: #e9ecf2; color: var(--text); }
+  .icon-btn.danger:hover { background: var(--danger-soft); color: var(--danger); }
+  :is(.btn, .chip, .icon-btn, .move-btn, .tab, .link-btn, .toast-action, .quick-dates button, .fab):focus-visible {
+    outline: 2px solid var(--primary); outline-offset: 2px;
+  }
+
+  /* ---------- 看板 ---------- */
+  .board {
+    flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px; align-items: start; padding-top: 24px; padding-bottom: 32px;
+  }
+  .column {
+    display: flex; flex-direction: column; min-height: 440px;
+    padding: 12px; border-radius: 14px; background: var(--column);
+    border: 2px dashed transparent; transition: border-color .15s, background .15s;
+  }
+  .column.drag-over { border-color: var(--primary); background: #e6ebfb; }
+  .column-header { display: flex; align-items: center; gap: 8px; padding: 2px 4px 12px; }
+  .column-header h2 { margin: 0; font-size: 15px; font-weight: 650; }
+  .column-header .icon-btn { margin-left: auto; }
+  .col-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  [data-status="todo"] .col-dot { background: var(--todo); }
+  [data-status="doing"] .col-dot { background: var(--doing); }
+  [data-status="done"] .col-dot { background: var(--done); }
+  .count {
+    min-width: 24px; height: 22px; padding: 0 8px; border-radius: 99px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--surface); color: var(--text-2); font-size: 12px; font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .count.bump { animation: bump .35s ease; }
+  .card-list { flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 120px; }
+
+  /* ---------- 卡片 ---------- */
+  .card {
+    position: relative; padding: 12px 14px 12px 16px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow-sm); cursor: grab; outline: none;
+    transition: box-shadow .15s, border-color .15s, opacity .15s, transform .15s;
+  }
+  .card::before {
+    content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px;
+    border-radius: 0 3px 3px 0; background: var(--prio);
+  }
+  .card:hover { box-shadow: var(--shadow); border-color: var(--border-strong); }
+  .card:focus-visible { border-color: var(--primary); box-shadow: var(--ring); }
+  .card:active { cursor: grabbing; }
+  .card.dragging { opacity: .4; transform: scale(.98); }
+  .card.flash { animation: flash 1.4s ease; }
+  .card.prio-high { --prio: var(--high); }
+  .card.prio-medium { --prio: #f79009; }
+  .card.prio-low { --prio: var(--done); }
+
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .badge { padding: 1px 8px; border-radius: 6px; border: 1px solid; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .badge.high { color: var(--high); background: var(--high-bg); border-color: var(--high-border); }
+  .badge.medium { color: var(--medium); background: var(--medium-bg); border-color: var(--medium-border); }
+  .badge.low { color: var(--low); background: var(--low-bg); border-color: var(--low-border); }
+  .card-actions { display: flex; gap: 2px; margin: -4px -6px -4px 0; opacity: .55; transition: opacity .15s; }
+  .card:hover .card-actions, .card:focus-within .card-actions { opacity: 1; }
+
+  .card-title { margin: 0 0 4px; font-size: 15px; font-weight: 600; line-height: 1.45; word-break: break-word; }
+  .card-desc {
+    margin: 0 0 10px; color: var(--text-2); font-size: 13px; line-height: 1.55;
+    white-space: pre-wrap; word-break: break-word;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card.is-done .card-title { color: var(--text-2); text-decoration: line-through; text-decoration-color: var(--text-3); }
+  .card.is-done .card-desc { color: var(--text-3); }
+  .due {
+    display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 6px;
+    background: #f2f4f7; color: var(--text-2); font-size: 12px;
+  }
+  .due.soon { background: var(--medium-bg); color: var(--medium); }
+  .due.overdue { background: var(--high-bg); color: var(--high); font-weight: 600; }
+  .due.finished { background: var(--low-bg); color: var(--low); }
+  .card-move { display: flex; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+  .move-btn {
+    flex: 1; min-width: 0; height: 32px; padding: 0 6px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2);
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    font-size: 12.5px; white-space: nowrap; transition: background .15s, border-color .15s, color .15s;
+  }
+  .move-btn:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+  .move-btn.to-done:hover { border-color: var(--done); background: var(--low-bg); color: var(--low); }
+  mark { background: #fff1a8; color: inherit; border-radius: 3px; padding: 0 1px; }
+
+  .drop-placeholder {
+    flex: none; border: 2px dashed var(--primary); border-radius: var(--radius);
+    background: rgba(59, 91, 219, .07);
+  }
+
+  /* ---------- 空状态 ---------- */
+  .empty {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    padding: 32px 16px; text-align: center; color: var(--text-3);
+    border: 1.5px dashed var(--border-strong); border-radius: var(--radius);
+  }
+  .empty-title { color: var(--text-2); font-size: 14px; font-weight: 600; }
+  .empty-hint { max-width: 240px; font-size: 12.5px; }
+  .empty .btn { margin-top: 8px; }
+  .column.drag-over .empty { display: none; }
+
+  /* ---------- 页脚 ---------- */
+  .app-footer { padding: 4px 0 28px; color: var(--text-3); font-size: 12.5px; text-align: center; }
+  .app-footer kbd { padding: 0 5px; border: 1px solid var(--border-strong); border-radius: 4px; background: var(--surface); font: 11px/18px ui-monospace, Consolas, monospace; }
+  .app-footer .link-btn { font-size: 12.5px; }
+
+  /* ---------- 对话框 ---------- */
+  dialog {
+    width: min(560px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto;
+    padding: 0; border: none; border-radius: 16px;
+    background: var(--surface); color: var(--text); box-shadow: var(--shadow-lg);
+  }
+  dialog::backdrop { background: rgba(16, 24, 40, .45); backdrop-filter: blur(2px); }
+  dialog[open] { animation: pop .18s ease-out; }
+  dialog.shake { animation: shake .35s ease; }
+  .confirm-dialog { width: min(420px, calc(100% - 32px)); }
+  .dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px 6px; }
+  .dialog-header h2 { margin: 0; font-size: 18px; font-weight: 650; }
+  .dialog-content { padding: 10px 20px 2px; }
+  .dialog-footer {
+    position: sticky; bottom: 0; z-index: 1; /* 内容较长时操作按钮始终可见 */
+    display: flex; align-items: center; justify-content: flex-end; gap: 10px;
+    padding: 14px 20px 20px; background: var(--surface);
+  }
+  .dialog-footer .hint { margin-right: auto; color: var(--text-3); font-size: 12px; }
+  .confirm-msg { margin: 0; color: var(--text-2); word-break: break-word; }
+
+  .field { min-width: 0; margin: 0 0 12px; padding: 0; border: none; }
+  .field > label, .field > legend { display: block; margin-bottom: 6px; padding: 0; font-size: 13px; font-weight: 600; }
+  .req { color: var(--danger); margin-left: 2px; }
+  .input {
+    width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: 10px;
+    background: #fff; outline: none; transition: border-color .15s, box-shadow .15s;
+  }
+  .input::placeholder { color: var(--text-3); }
+  textarea.input { height: auto; min-height: 100px; padding: 10px 12px; line-height: 1.55; resize: vertical; }
+  .input:focus { border-color: var(--primary); box-shadow: var(--ring); }
+  .input[aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 3px rgba(217, 45, 32, .12); }
+  .field-meta { display: flex; justify-content: space-between; gap: 8px; min-height: 18px; margin-top: 4px; font-size: 12px; }
+  .error { color: var(--danger); }
+  .counter { margin-left: auto; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .counter.warn { color: var(--medium); }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .segmented { display: flex; gap: 6px; }
+  .segmented label { position: relative; flex: 1; margin: 0; }
+  .segmented input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .segmented label > span {
+    height: 42px; display: flex; align-items: center; justify-content: center; gap: 6px;
+    border: 1px solid var(--border-strong); border-radius: 10px; background: #fff;
+    color: var(--text-2); font-weight: 500; transition: all .15s;
+  }
+  .segmented input:hover + span { border-color: var(--text-3); }
+  .segmented input:focus-visible + span { box-shadow: var(--ring); }
+  .segmented input[value="high"]:checked + span { background: var(--high-bg); border-color: var(--high); color: var(--high); font-weight: 600; }
+  .segmented input[value="medium"]:checked + span { background: var(--medium-bg); border-color: #f79009; color: var(--medium); font-weight: 600; }
+  .segmented input[value="low"]:checked + span { background: var(--low-bg); border-color: var(--done); color: var(--low); font-weight: 600; }
+  .segmented.is-invalid label > span { border-color: var(--danger); }
+  .quick-dates { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  .quick-dates button {
+    padding: 2px 9px; border: 1px solid var(--border); border-radius: 6px;
+    background: var(--surface-2); color: var(--text-2); font-size: 12px;
+  }
+  .quick-dates button:hover { border-color: var(--primary); color: var(--primary); }
+  select.input { appearance: none; -webkit-appearance: none; padding-right: 36px; cursor: pointer;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2398a2b3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center; }
+
+  /* ---------- 提示消息 ---------- */
+  .toasts {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 1000;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    width: max-content; max-width: calc(100% - 28px); pointer-events: none;
+  }
+  .toast {
+    pointer-events: auto; display: flex; align-items: center; gap: 10px; max-width: 100%;
+    padding: 9px 8px 9px 14px; border-radius: 10px; background: #1d2939; color: #fff;
+    box-shadow: var(--shadow-lg); font-size: 14px; animation: toast-in .22s ease-out;
+  }
+  .toast.leaving { animation: toast-out .2s ease-in forwards; }
+  .t-icon { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+  .toast-success .t-icon { background: var(--done); }
+  .toast-error .t-icon { background: var(--danger); }
+  .toast-info .t-icon { background: #4c6ef5; }
+  .t-text { min-width: 0; word-break: break-word; }
+  .toast-action { border: none; background: transparent; color: #a5b8ff; font-weight: 600; padding: 4px 6px; border-radius: 6px; white-space: nowrap; }
+  .toast-action:hover { background: rgba(255, 255, 255, .1); }
+  .toast-close { width: 26px; height: 26px; border: none; border-radius: 6px; background: transparent; color: #98a2b3; display: grid; place-items: center; }
+  .toast-close:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+
+  /* ---------- 移动端 ---------- */
+  .tabs { display: none; }
+  .fab { display: none; }
+
+  @media (max-width: 960px) {
+    .container { padding: 0 16px; }
+    .board { gap: 12px; }
+    .column { padding: 10px; }
+  }
+
+  @media (max-width: 720px) {
+    .container { padding: 0 14px; }
+    .header-inner { padding-top: 14px; padding-bottom: 12px; }
+    h1 { font-size: 18px; }
+    .progress { width: 72px; }
+    #addBtn { display: none; }
+    .toolbar { gap: 10px; padding-bottom: 12px; }
+    .search { flex: 1 1 100%; max-width: none; }
+    .search input { height: 44px; font-size: 16px; } /* 16px 避免 iOS 聚焦时自动缩放 */
+    .search kbd { display: none; }
+    .filter-group { width: 100%; overflow-x: auto; scrollbar-width: none; }
+    .filter-group::-webkit-scrollbar { display: none; }
+    .chip { height: 36px; flex: 1; justify-content: center; }
+    .filter-label { display: none; }
+
+    .tabs {
+      position: sticky; top: 0; z-index: 20; display: flex; gap: 6px; padding: 10px 14px;
+      background: rgba(244, 246, 250, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .tab {
+      flex: 1; height: 42px; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--surface); color: var(--text-2); font-weight: 600;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .tab .count { background: #f2f4f7; }
+    .tab[aria-selected="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .tab[aria-selected="true"] .count { background: rgba(255, 255, 255, .22); color: #fff; }
+
+    .board { display: block; padding-top: 14px; padding-bottom: 96px; }
+    .column { display: none; min-height: 0; padding: 0; border: none; background: transparent; }
+    .column.is-active { display: flex; }
+    .column-header { display: none; }
+    .card-list { min-height: 0; gap: 12px; }
+    .card { padding: 14px 16px 14px 18px; cursor: default; }
+    .card-title { font-size: 16px; }
+    .card-desc { font-size: 14px; -webkit-line-clamp: 5; }
+    .card-actions { opacity: 1; }
+    .icon-btn { width: 40px; height: 40px; }
+    .due { font-size: 13px; }
+    .move-btn { height: 42px; font-size: 14px; }
+    .empty { padding: 48px 16px; background: var(--surface); }
+
+    .app-footer { padding-bottom: 96px; }
+    .fab {
+      position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 30;
+      width: 56px; height: 56px; border: none; border-radius: 50%;
+      display: grid; place-items: center; background: var(--primary); color: #fff;
+      box-shadow: 0 8px 20px rgba(59, 91, 219, .4);
+    }
+    .fab:active { transform: scale(.95); }
+    .toasts { bottom: calc(88px + env(safe-area-inset-bottom)); }
+
+    dialog {
+      width: 100%; max-width: 100%; max-height: 92vh; margin: auto 0 0;
+      border-radius: 18px 18px 0 0; padding-bottom: env(safe-area-inset-bottom);
+    }
+    dialog[open] { animation: sheet .24s ease-out; }
+    .confirm-dialog { width: 100%; }
+    .field-row { grid-template-columns: 1fr; gap: 0; }
+    .input { height: 46px; font-size: 16px; }
+    textarea.input { font-size: 16px; }
+    .segmented label > span { height: 46px; }
+    .quick-dates button { padding: 5px 12px; font-size: 13px; }
+    .dialog-footer .hint { display: none; }
+    .dialog-footer .btn { flex: 1; height: 46px; }
+  }
+
+  /* ---------- 动画 ---------- */
+  @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.3); } 100% { transform: scale(1); } }
+  @keyframes flash { 0%, 35% { box-shadow: 0 0 0 3px rgba(59, 91, 219, .35), var(--shadow); border-color: var(--primary); } 100% { box-shadow: var(--shadow-sm); } }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+  @keyframes sheet { from { transform: translateY(100%); } to { transform: none; } }
+  @keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  @keyframes toast-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes toast-out { to { opacity: 0; transform: translateY(6px); } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/></svg>
+      </div>
+      <div>
+        <h1>我的任务看板</h1>
+        <div class="summary">
+          <span id="summaryText">加载中…</span>
+          <span class="progress" role="progressbar" aria-label="完成进度" aria-valuemin="0" aria-valuemax="100" id="progress"><span id="progressBar"></span></span>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="btn btn-primary" id="addBtn" title="新建任务（快捷键 N）">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      新建任务
+    </button>
+  </div>
+
+  <div class="container toolbar">
+    <div class="search" id="searchWrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label for="searchInput" class="visually-hidden">搜索任务</label>
+      <input type="search" id="searchInput" placeholder="搜索标题或描述…" autocomplete="off" enterkeyhint="search">
+      <kbd title="按 / 聚焦搜索框">/</kbd>
+      <button type="button" class="clear-btn" id="clearSearch" aria-label="清空搜索">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="filter-group" id="priorityFilter" role="group" aria-label="按优先级筛选">
+      <span class="filter-label">优先级</span>
+      <button type="button" class="chip" data-priority="all" aria-pressed="true">全部</button>
+      <button type="button" class="chip" data-priority="high" aria-pressed="false"><span class="pdot high"></span>高</button>
+      <button type="button" class="chip" data-priority="medium" aria-pressed="false"><span class="pdot medium"></span>中</button>
+      <button type="button" class="chip" data-priority="low" aria-pressed="false"><span class="pdot low"></span>低</button>
+    </div>
+    <div class="filter-result" id="filterResult" aria-live="polite">
+      <span id="filterResultText"></span>
+      <button type="button" class="link-btn" data-action="clear-filter">清除筛选</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="任务状态"></nav>
+
+<main class="container board" id="board" aria-label="任务看板"></main>
+
+<footer class="app-footer container">
+  数据仅保存在当前浏览器的 localStorage 中 · 快捷键 <kbd>N</kbd> 新建、<kbd>/</kbd> 搜索 ·
+  <button type="button" class="link-btn" id="resetBtn">恢复示例数据</button>
+</footer>
+
+<button type="button" class="fab" id="fab" aria-label="新建任务">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+</button>
+
+<!-- 新建 / 编辑任务 -->
+<dialog id="taskDialog" aria-labelledby="dialogTitle">
+  <form id="taskForm" novalidate>
+    <div class="dialog-header">
+      <h2 id="dialogTitle">新建任务</h2>
+      <button type="button" class="icon-btn" data-close aria-label="关闭">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="dialog-content">
+      <div class="field">
+        <label for="fTitle">标题<span class="req" aria-hidden="true">*</span></label>
+        <input class="input" id="fTitle" name="title" maxlength="50" autocomplete="off" placeholder="例如：完成本周周报" aria-describedby="errTitle" aria-required="true">
+        <div class="field-meta"><span class="error" id="errTitle"></span><span class="counter" id="cTitle">0/50</span></div>
+      </div>
+      <div class="field">
+        <label for="fDesc">描述</label>
+        <textarea class="input" id="fDesc" name="description" maxlength="300" rows="4" placeholder="补充任务细节、步骤或备注（可选）" aria-describedby="errDesc"></textarea>
+        <div class="field-meta"><span class="error" id="errDesc"></span><span class="counter" id="cDesc">0/300</span></div>
+      </div>
+      <div class="field-row">
+        <fieldset class="field">
+          <legend>优先级<span class="req" aria-hidden="true">*</span></legend>
+          <div class="segmented" id="fPriority">
+            <label><input type="radio" name="priority" value="high"><span><span class="pdot high"></span>高</span></label>
+            <label><input type="radio" name="priority" value="medium"><span><span class="pdot medium"></span>中</span></label>
+            <label><input type="radio" name="priority" value="low"><span><span class="pdot low"></span>低</span></label>
+          </div>
+          <div class="field-meta"><span class="error" id="errPriority"></span></div>
+        </fieldset>
+        <div class="field">
+          <label for="fDue">截止日期<span class="req" aria-hidden="true">*</span></label>
+          <input class="input" type="date" id="fDue" name="dueDate" aria-describedby="errDue" aria-required="true">
+          <div class="quick-dates" aria-label="快速选择日期">
+            <button type="button" data-days="0">今天</button>
+            <button type="button" data-days="1">明天</button>
+            <button type="button" data-days="7">一周后</button>
+          </div>
+          <div class="field-meta"><span class="error" id="errDue"></span></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fStatus">状态</label>
+        <select class="input" id="fStatus" name="status"></select>
+      </div>
+    </div>
+    <div class="dialog-footer">
+      <span class="hint">Ctrl + Enter 快速保存</span>
+      <button type="button" class="btn" data-close>取消</button>
+      <button type="submit" class="btn btn-primary" id="submitBtn">创建任务</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- 通用确认框 -->
+<dialog id="confirmDialog" class="confirm-dialog" aria-labelledby="confirmTitle" aria-describedby="confirmMsg">
+  <div class="dialog-header"><h2 id="confirmTitle">确认操作</h2></div>
+  <div class="dialog-content"><p class="confirm-msg" id="confirmMsg"></p></div>
+  <div class="dialog-footer">
+    <button type="button" class="btn" data-close>取消</button>
+    <button type="button" class="btn btn-danger" id="confirmOk">确定</button>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ================= 常量 ================= */
+  const STORAGE_KEY = 'personal-task-board:v1';
+  const STATUSES = [
+    { key: 'todo',  label: '待办',   empty: '暂无待办任务',     hint: '点击下方按钮，记录你的下一件要做的事' },
+    { key: 'doing', label: '进行中', empty: '没有进行中的任务', hint: '把待办卡片拖到这里，或点击卡片上的“进行中”按钮' },
+    { key: 'done',  label: '已完成', empty: '还没有已完成的任务', hint: '完成的任务会出现在这里，继续加油！' },
+  ];
+  const STATUS_INDEX = Object.fromEntries(STATUSES.map((s, i) => [s.key, i]));
+  const STATUS_LABEL = Object.fromEntries(STATUSES.map(s => [s.key, s.label]));
+  const PRIORITIES = { high: '高', medium: '中', low: '低' };
+  const LIMITS = { title: 50, description: 300 };
+  const MOBILE_QUERY = window.matchMedia('(max-width: 720px)');
+
+  const svg = (body, size = 16, sw = 2) =>
+    `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+  const ICONS = {
+    plus: svg('<path d="M12 5v14M5 12h14"/>', 18, 2.2),
+    edit: svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>', 16, 1.9),
+    trash: svg('<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/>', 16, 1.9),
+    calendar: svg('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>', 13, 2),
+    left: svg('<path d="M19 12H5M12 19l-7-7 7-7"/>', 14, 2.2),
+    right: svg('<path d="M5 12h14M12 5l7 7-7 7"/>', 14, 2.2),
+    check: svg('<path d="M20 6 9 17l-5-5"/>', 14, 2.6),
+    inbox: svg('<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11Z"/>', 32, 1.5),
+    searchOff: svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6"/>', 32, 1.5),
+    close: svg('<path d="M18 6 6 18M6 6l12 12"/>', 14, 2.2),
+    info: svg('<path d="M12 16v-5M12 8h.01"/>', 13, 3),
+    alert: svg('<path d="M12 7v6M12 17h.01"/>', 13, 3),
+  };
+
+  /* ================= 工具函数 ================= */
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const clip = (s, n = 18) => (s.length > n ? s.slice(0, n) + '…' : s);
+  const uid = () => (window.crypto && crypto.randomUUID)
+    ? crypto.randomUUID()
+    : 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+  function highlight(text, keyword) {
+    if (!keyword) return escapeHtml(text);
+    const lower = text.toLowerCase();
+    const kw = keyword.toLowerCase();
+    let out = '', from = 0, idx;
+    while ((idx = lower.indexOf(kw, from)) !== -1) {
+      out += escapeHtml(text.slice(from, idx)) + '<mark>' + escapeHtml(text.slice(idx, idx + kw.length)) + '</mark>';
+      from = idx + kw.length;
+    }
+    return out + escapeHtml(text.slice(from));
+  }
+
+  /* ---------- 日期（全部使用本地时区，避免 toISOString 的时差问题） ---------- */
+  const pad = n => String(n).padStart(2, '0');
+  const toDateStr = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const startOfToday = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+  const dateFromToday = n => { const d = startOfToday(); d.setDate(d.getDate() + n); return toDateStr(d); };
+  function parseDate(s) {
+    if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+    const [y, m, d] = s.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    return (dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d) ? dt : null;
+  }
+  const daysFromToday = s => { const d = parseDate(s); return d ? Math.round((d - startOfToday()) / 86400000) : null; };
+  function formatDate(s) {
+    const d = parseDate(s);
+    if (!d) return '';
+    const week = '日一二三四五六'[d.getDay()];
+    const md = `${d.getMonth() + 1}月${d.getDate()}日`;
+    return d.getFullYear() === new Date().getFullYear() ? `${md} 周${week}` : `${d.getFullYear()}年${md}`;
+  }
+  function dueInfo(task) {
+    if (!task.dueDate) return { text: '未设置截止日期', cls: '' };
+    const date = formatDate(task.dueDate);
+    if (task.status === 'done') return { text: `${date} · 已完成`, cls: 'finished' };
+    const diff = daysFromToday(task.dueDate);
+    if (diff < 0) return { text: `已逾期 ${-diff} 天 · ${date}`, cls: 'overdue' };
+    if (diff === 0) return { text: `今天到期 · ${date}`, cls: 'soon' };
+    if (diff === 1) return { text: `明天到期 · ${date}`, cls: 'soon' };
+    if (diff <= 3) return { text: `${diff} 天后到期 · ${date}`, cls: 'soon' };
+    return { text: date, cls: '' };
+  }
+
+  /* ================= 数据与存储 ================= */
+  function sampleTasks() {
+    const now = Date.now();
+    return [
+      ['准备季度项目汇报', '整理本季度关键数据，完成 PPT 初稿，周四前发给负责人预审。', 'high', 3, 'todo'],
+      ['回复合作方邮件', '确认下周会议时间，并附上需求文档的最新版本。', 'medium', -1, 'todo'],
+      ['预约年度体检', '在线预约社区医院体检，提前一天晚上 10 点后禁食。', 'low', 12, 'todo'],
+      ['完成数据库课程大作业', '图书管理系统：ER 图与建表 SQL 已完成，剩余触发器和实验报告。', 'high', 1, 'doing'],
+      ['阅读《深度工作》', '每天 30 分钟，本周读完第 3–4 章并整理读书笔记。', 'low', 6, 'doing'],
+      ['整理电脑文件并备份', '清理下载文件夹，按项目归档文档，备份到移动硬盘。', 'medium', -2, 'done'],
+    ].map(([title, description, priority, days, status], i) => ({
+      id: uid(), title, description, priority, dueDate: dateFromToday(days), status,
+      createdAt: now - (6 - i) * 3600000, updatedAt: now - (6 - i) * 3600000,
+    }));
+  }
+
+  function sanitizeTask(raw, seen) {
+    if (!raw || typeof raw !== 'object') return null;
+    const title = String(raw.title ?? '').trim().slice(0, LIMITS.title);
+    if (!title) return null;
+    let id = typeof raw.id === 'string' && raw.id ? raw.id : uid();
+    if (seen.has(id)) id = uid();
+    seen.add(id);
+    return {
+      id,
+      title,
+      description: String(raw.description ?? '').slice(0, LIMITS.description),
+      priority: PRIORITIES[raw.priority] ? raw.priority : 'medium',
+      dueDate: parseDate(raw.dueDate) ? raw.dueDate : '',
+      status: STATUS_LABEL[raw.status] ? raw.status : 'todo',
+      createdAt: Number(raw.createdAt) || Date.now(),
+      updatedAt: Number(raw.updatedAt) || Date.now(),
+    };
+  }
+
+  /** 返回 { tasks, status: 'ok' | 'fresh' | 'corrupt' | 'unavailable' } */
+  function loadTasks() {
+    let raw;
+    try {
+      raw = localStorage.getItem(STORAGE_KEY);
+    } catch (e) {
+      return { tasks: sampleTasks(), status: 'unavailable' };
+    }
+    if (raw === null) return { tasks: sampleTasks(), status: 'fresh' };
+    try {
+      const data = JSON.parse(raw);
+      const list = Array.isArray(data) ? data : data && data.tasks;
+      if (!Array.isArray(list)) throw new Error('格式错误');
+      const seen = new Set();
+      return { tasks: list.map(t => sanitizeTask(t, seen)).filter(Boolean), status: 'ok' };
+    } catch (e) {
+      try { localStorage.setItem(STORAGE_KEY + ':backup', raw); } catch (_) { /* 忽略 */ }
+      return { tasks: sampleTasks(), status: 'corrupt' };
+    }
+  }
+
+  function persist() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, tasks: state.tasks }));
+      return true;
+    } catch (e) {
+      toast('保存失败：浏览器存储不可用或空间已满，刷新后更改可能丢失', { type: 'error', duration: 6000 });
+      return false;
+    }
+  }
+
+  /* ================= 状态 ================= */
+  const state = {
+    tasks: [],
+    keyword: '',
+    priority: 'all',
+    activeTab: 'todo',
+    editingId: null,
+    flashId: null,
+    lastDeleted: null,
+  };
+  const findTask = id => state.tasks.find(t => t.id === id);
+  const isMobile = () => MOBILE_QUERY.matches;
+  const isFiltering = () => state.keyword.trim() !== '' || state.priority !== 'all';
+  function matchesFilter(t) {
+    if (state.priority !== 'all' && t.priority !== state.priority) return false;
+    const kw = state.keyword.trim().toLowerCase();
+    return !kw || t.title.toLowerCase().includes(kw) || t.description.toLowerCase().includes(kw);
+  }
+
+  /* ================= DOM 引用 ================= */
+  const els = {
+    board: $('#board'),
+    tabs: $('#tabs'),
+    search: $('#searchInput'),
+    searchWrap: $('#searchWrap'),
+    clearSearch: $('#clearSearch'),
+    priorityFilter: $('#priorityFilter'),
+    filterResult: $('#filterResult'),
+    filterResultText: $('#filterResultText'),
+    summary: $('#summaryText'),
+    progress: $('#progress'),
+    progressBar: $('#progressBar'),
+    addBtn: $('#addBtn'),
+    fab: $('#fab'),
+    resetBtn: $('#resetBtn'),
+    dialog: $('#taskDialog'),
+    form: $('#taskForm'),
+    dialogTitle: $('#dialogTitle'),
+    submitBtn: $('#submitBtn'),
+    fTitle: $('#fTitle'),
+    fDesc: $('#fDesc'),
+    fDue: $('#fDue'),
+    fStatus: $('#fStatus'),
+    fPriority: $('#fPriority'),
+    cTitle: $('#cTitle'),
+    cDesc: $('#cDesc'),
+    confirm: $('#confirmDialog'),
+    confirmTitle: $('#confirmTitle'),
+    confirmMsg: $('#confirmMsg'),
+    confirmOk: $('#confirmOk'),
+    toasts: $('#toasts'),
+  };
+  const columnEls = {};
+
+  function buildLayout() {
+    els.board.innerHTML = STATUSES.map(s => `
+      <section class="column" id="col-${s.key}" data-status="${s.key}" aria-labelledby="colTitle-${s.key}">
+        <header class="column-header">
+          <span class="col-dot" aria-hidden="true"></span>
+          <h2 id="colTitle-${s.key}">${s.label}</h2>
+          <span class="count" data-count aria-live="polite"></span>
+          <button type="button" class="icon-btn" data-action="add" data-status="${s.key}" title="在“${s.label}”中新增任务" aria-label="在“${s.label}”中新增任务">${ICONS.plus}</button>
+        </header>
+        <div class="card-list" data-list></div>
+      </section>`).join('');
+
+    els.tabs.innerHTML = STATUSES.map(s => `
+      <button type="button" class="tab" role="tab" id="tab-${s.key}" data-tab="${s.key}" aria-controls="col-${s.key}" aria-selected="false">
+        <span>${s.label}</span><span class="count" data-tab-count></span>
+      </button>`).join('');
+
+    els.fStatus.innerHTML = STATUSES.map(s => `<option value="${s.key}">${s.label}</option>`).join('');
+
+    for (const s of STATUSES) {
+      const col = $(`#col-${s.key}`);
+      columnEls[s.key] = {
+        col,
+        list: $('[data-list]', col),
+        count: $('[data-count]', col),
+        tabCount: $(`#tab-${s.key} [data-tab-count]`),
+      };
+    }
+  }
+
+  /* ================= 渲染 ================= */
+  const prevCounts = {};
+
+  function cardHtml(t) {
+    const kw = state.keyword.trim();
+    const due = dueInfo(t);
+    const idx = STATUS_INDEX[t.status];
+    const moves = STATUSES.filter(s => s.key !== t.status).map(s => {
+      const back = STATUS_INDEX[s.key] < idx;
+      const content = back ? `${ICONS.left}${s.label}` : `${s.label}${s.key === 'done' ? ICONS.check : ICONS.right}`;
+      return `<button type="button" class="move-btn${s.key === 'done' ? ' to-done' : ''}" data-action="move" data-to="${s.key}" aria-label="移至“${s.label}”" title="移至“${s.label}”">${content}</button>`;
+    }).join('');
+
+    return `
+      <article class="card prio-${t.priority}${t.status === 'done' ? ' is-done' : ''}${t.id === state.flashId ? ' flash' : ''}"
+               draggable="true" tabindex="0" data-id="${escapeHtml(t.id)}"
+               aria-label="${escapeHtml(t.title)}，${PRIORITIES[t.priority]}优先级，${escapeHtml(due.text)}。按 Enter 编辑，Delete 删除">
+        <div class="card-top">
+          <span class="badge ${t.priority}">${PRIORITIES[t.priority]}优先级</span>
+          <div class="card-actions">
+            <button type="button" class="icon-btn" data-action="edit" title="编辑" aria-label="编辑任务">${ICONS.edit}</button>
+            <button type="button" class="icon-btn danger" data-action="delete" title="删除" aria-label="删除任务">${ICONS.trash}</button>
+          </div>
+        </div>
+        <h3 class="card-title">${highlight(t.title, kw)}</h3>
+        ${t.description ? `<p class="card-desc">${highlight(t.description, kw)}</p>` : ''}
+        <span class="due ${due.cls}">${ICONS.calendar}${escapeHtml(due.text)}</span>
+        <div class="card-move" role="group" aria-label="切换状态">${moves}</div>
+      </article>`;
+  }
+
+  function emptyHtml(s, filteredOut) {
+    if (filteredOut) {
+      return `
+        <div class="empty">
+          ${ICONS.searchOff}
+          <div class="empty-title">没有匹配的任务</div>
+          <div class="empty-hint">该列有任务，但不符合当前搜索或筛选条件</div>
+          <button type="button" class="btn btn-sm" data-action="clear-filter">清除筛选</button>
+        </div>`;
+    }
+    return `
+      <div class="empty">
+        ${ICONS.inbox}
+        <div class="empty-title">${s.empty}</div>
+        <div class="empty-hint">${s.hint}</div>
+        <button type="button" class="btn btn-sm" data-action="add" data-status="${s.key}">${ICONS.plus}添加任务</button>
+      </div>`;
+  }
+
+  function setCount(el, text, key) {
+    if (el.textContent !== text) {
+      el.textContent = text;
+      if (key in prevCounts) {
+        el.classList.remove('bump');
+        void el.offsetWidth; // 重启动画
+        el.classList.add('bump');
+      }
+    }
+  }
+
+  function render() {
+    const filtering = isFiltering();
+    let visibleTotal = 0;
+
+    for (const s of STATUSES) {
+      const all = state.tasks.filter(t => t.status === s.key);
+      const visible = all.filter(matchesFilter);
+      visibleTotal += visible.length;
+
+      const { list, count, tabCount } = columnEls[s.key];
+      list.innerHTML = visible.length
+        ? visible.map(cardHtml).join('')
+        : emptyHtml(s, filtering && all.length > 0);
+
+      const text = filtering ? `${visible.length}/${all.length}` : String(all.length);
+      const label = filtering ? `显示 ${visible.length} 项，共 ${all.length} 项` : `共 ${all.length} 项`;
+      setCount(count, text, s.key + 'c');
+      setCount(tabCount, text, s.key + 't');
+      count.setAttribute('aria-label', label);
+      tabCount.setAttribute('aria-label', label);
+      prevCounts[s.key + 'c'] = prevCounts[s.key + 't'] = text;
+    }
+
+    // 顶部统计
+    const total = state.tasks.length;
+    const done = state.tasks.filter(t => t.status === 'done').length;
+    const doing = state.tasks.filter(t => t.status === 'doing').length;
+    const overdue = state.tasks.filter(t => t.status !== 'done' && t.dueDate && daysFromToday(t.dueDate) < 0).length;
+    const pct = total ? Math.round(done / total * 100) : 0;
+    els.summary.innerHTML = total
+      ? `共 ${total} 项 · 进行中 ${doing} · 已完成 ${done}（${pct}%）${overdue ? ` · <span class="overdue-text">逾期 ${overdue}</span>` : ''}`
+      : '还没有任务，开始添加吧';
+    els.progressBar.style.width = pct + '%';
+    els.progress.setAttribute('aria-valuenow', pct);
+
+    // 筛选提示
+    els.filterResult.classList.toggle('show', filtering);
+    if (filtering) els.filterResultText.textContent = `找到 ${visibleTotal} 项匹配任务`;
+
+    // 高亮刚变动的卡片
+    if (state.flashId) {
+      const el = els.board.querySelector('.card.flash');
+      if (el && el.offsetParent) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      state.flashId = null;
+    }
+  }
+
+  function setTab(key) {
+    state.activeTab = key;
+    for (const s of STATUSES) {
+      const active = s.key === key;
+      columnEls[s.key].col.classList.toggle('is-active', active);
+      $(`#tab-${s.key}`).setAttribute('aria-selected', String(active));
+    }
+  }
+
+  /* ================= 提示消息 ================= */
+  function toast(message, opts = {}) {
+    const { type = 'success', action = null, duration = action ? 5000 : 2600 } = opts;
+    const el = document.createElement('div');
+    el.className = `toast toast-${type}`;
+
+    const icon = document.createElement('span');
+    icon.className = 't-icon';
+    icon.innerHTML = type === 'success' ? ICONS.check : type === 'error' ? ICONS.alert : ICONS.info;
+    const text = document.createElement('span');
+    text.className = 't-text';
+    text.textContent = message;
+    el.append(icon, text);
+
+    let timer;
+    const close = () => {
+      clearTimeout(timer);
+      if (el.classList.contains('leaving')) return;
+      el.classList.add('leaving');
+      setTimeout(() => el.remove(), 200);
+    };
+    if (action) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'toast-action';
+      btn.textContent = action.label;
+      btn.addEventListener('click', () => { close(); action.onClick(); });
+      el.append(btn);
+    }
+    const x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'toast-close';
+    x.setAttribute('aria-label', '关闭提示');
+    x.innerHTML = ICONS.close;
+    x.addEventListener('click', close);
+    el.append(x);
+
+    els.toasts.append(el);
+    while (els.toasts.children.length > 3) els.toasts.firstElementChild.remove();
+
+    timer = setTimeout(close, duration);
+    el.addEventListener('mouseenter', () => clearTimeout(timer));
+    el.addEventListener('mouseleave', () => { timer = setTimeout(close, 1500); });
+  }
+
+  /* ================= 任务操作 ================= */
+  /** 把任务移动到 status 列中 beforeId 之前（beforeId 为空则放到该列末尾） */
+  function moveTask(id, status, beforeId) {
+    const from = state.tasks.findIndex(t => t.id === id);
+    if (from < 0) return;
+    const task = state.tasks[from];
+    const prevStatus = task.status;
+    const prevOrder = state.tasks.map(t => t.id).join('|');
+
+    state.tasks.splice(from, 1);
+    task.status = status;
+    const to = beforeId ? state.tasks.findIndex(t => t.id === beforeId) : -1;
+    if (to < 0) state.tasks.push(task); else state.tasks.splice(to, 0, task);
+
+    const statusChanged = prevStatus !== status;
+    if (!statusChanged && prevOrder === state.tasks.map(t => t.id).join('|')) return; // 无变化
+
+    if (statusChanged) task.updatedAt = Date.now();
+    state.flashId = id;
+    persist();
+    render();
+
+    if (statusChanged) {
+      const msg = status === 'done'
+        ? `太棒了！「${clip(task.title)}」已完成`
+        : `已将「${clip(task.title)}」移至「${STATUS_LABEL[status]}」`;
+      const action = isMobile() && state.activeTab !== status
+        ? { label: '查看', onClick: () => { state.flashId = id; setTab(status); render(); } }
+        : null;
+      toast(msg, { type: 'success', action, duration: action ? 3500 : 2600 });
+    }
+  }
+
+  /** 通过按钮切换状态：放到目标列顶部，便于看到 */
+  function changeStatus(id, status) {
+    const first = state.tasks.find(t => t.status === status && t.id !== id);
+    moveTask(id, status, first ? first.id : null);
+  }
+
+  function insertAtTop(task) {
+    const idx = state.tasks.findIndex(t => t.status === task.status);
+    if (idx < 0) state.tasks.push(task); else state.tasks.splice(idx, 0, task);
+  }
+
+  function confirmDelete(id) {
+    const task = findTask(id);
+    if (!task) return;
+    openConfirm({
+      title: '删除任务？',
+      message: `确定要删除「${task.title}」吗？删除后可在提示中短时间撤销。`,
+      okText: '删除',
+      onOk: () => deleteTask(id),
+    });
+  }
+
+  function deleteTask(id) {
+    const index = state.tasks.findIndex(t => t.id === id);
+    if (index < 0) return;
+    const [task] = state.tasks.splice(index, 1);
+    state.lastDeleted = { task, index };
+    persist();
+    render();
+    toast(`已删除「${clip(task.title)}」`, {
+      type: 'info',
+      duration: 6000,
+      action: { label: '撤销', onClick: undoDelete },
+    });
+  }
+
+  function undoDelete() {
+    const d = state.lastDeleted;
+    if (!d || findTask(d.task.id)) return;
+    state.tasks.splice(Math.min(d.index, state.tasks.length), 0, d.task);
+    state.lastDeleted = null;
+    state.flashId = d.task.id;
+    if (isMobile()) setTab(d.task.status);
+    persist();
+    render();
+    toast(`已恢复「${clip(d.task.title)}」`);
+  }
+
+  function clearFilters() {
+    state.keyword = '';
+    state.priority = 'all';
+    els.search.value = '';
+    syncFilterUI();
+    render();
+  }
+
+  function syncFilterUI() {
+    els.searchWrap.classList.toggle('has-value', els.search.value !== '');
+    for (const chip of $$('.chip', els.priorityFilter)) {
+      chip.setAttribute('aria-pressed', String(chip.dataset.priority === state.priority));
+    }
+  }
+
+  /* ================= 对话框：新建 / 编辑 ================= */
+  let lastFocus = null;
+  let formSnapshot = '';
+
+  const FIELDS = {
+    title: { input: () => els.fTitle, err: '#errTitle' },
+    description: { input: () => els.fDesc, err: '#errDesc' },
+    priority: { input: () => els.fPriority, err: '#errPriority' },
+    dueDate: { input: () => els.fDue, err: '#errDue' },
+  };
+
+  function readForm() {
+    return {
+      rawTitle: els.fTitle.value,
+      title: els.fTitle.value.trim(),
+      description: els.fDesc.value.trim(),
+      priority: (els.form.querySelector('input[name="priority"]:checked') || {}).value || '',
+      dueDate: els.fDue.value,
+      dueBadInput: els.fDue.validity.badInput,
+      status: els.fStatus.value,
+    };
+  }
+  const isDirty = () => JSON.stringify(readForm()) !== formSnapshot;
+
+  function validate(data, original) {
+    const errors = {};
+    if (!data.title) {
+      errors.title = data.rawTitle ? '标题不能只包含空格' : '请输入任务标题';
+    } else if (data.title.length > LIMITS.title) {
+      errors.title = `标题不能超过 ${LIMITS.title} 个字符`;
+    } else {
+      const dup = state.tasks.find(t => t.id !== (original && original.id) && t.status !== 'done' && t.title === data.title);
+      if (dup) errors.title = `已存在同名的未完成任务（${STATUS_LABEL[dup.status]}）`;
+    }
+
+    if (data.description.length > LIMITS.description) {
+      errors.description = `描述不能超过 ${LIMITS.description} 个字符`;
+    }
+
+    if (!PRIORITIES[data.priority]) errors.priority = '请选择优先级';
+
+    if (data.dueBadInput) {
+      errors.dueDate = '请输入完整、有效的日期';
+    } else if (!data.dueDate) {
+      errors.dueDate = '请选择截止日期';
+    } else if (!parseDate(data.dueDate)) {
+      errors.dueDate = '日期格式无效';
+    } else {
+      const year = Number(data.dueDate.slice(0, 4));
+      const changed = !original || original.dueDate !== data.dueDate;
+      if (year < 2000 || year > 2100) {
+        errors.dueDate = '请选择 2000–2100 年之间的日期';
+      } else if (changed && data.status !== 'done' && daysFromToday(data.dueDate) < 0) {
+        errors.dueDate = '截止日期不能早于今天';
+      }
+    }
+    return errors;
+  }
+
+  function setFieldError(key, msg) {
+    const f = FIELDS[key];
+    $(f.err).textContent = msg || '';
+    const input = f.input();
+    if (key === 'priority') input.classList.toggle('is-invalid', !!msg);
+    else if (msg) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+  }
+
+  function showErrors(errors) {
+    Object.keys(FIELDS).forEach(k => setFieldError(k, errors[k]));
+    const first = Object.keys(FIELDS).find(k => errors[k]);
+    if (!first) return false;
+    if (first === 'priority') els.form.querySelector('input[name="priority"]').focus();
+    else FIELDS[first].input().focus();
+    els.dialog.classList.remove('shake');
+    void els.dialog.offsetWidth;
+    els.dialog.classList.add('shake');
+    return true;
+  }
+
+  function updateCounters() {
+    const tl = els.fTitle.value.length, dl = els.fDesc.value.length;
+    els.cTitle.textContent = `${tl}/${LIMITS.title}`;
+    els.cDesc.textContent = `${dl}/${LIMITS.description}`;
+    els.cTitle.classList.toggle('warn', tl >= LIMITS.title * 0.9);
+    els.cDesc.classList.toggle('warn', dl >= LIMITS.description * 0.9);
+  }
+
+  function openTaskDialog(id, status) {
+    const task = id ? findTask(id) : null;
+    if (id && !task) { toast('该任务不存在或已被删除', { type: 'error' }); render(); return; }
+
+    state.editingId = task ? task.id : null;
+    els.dialogTitle.textContent = task ? '编辑任务' : '新建任务';
+    els.submitBtn.textContent = task ? '保存修改' : '创建任务';
+    els.fTitle.value = task ? task.title : '';
+    els.fDesc.value = task ? task.description : '';
+    els.fDue.value = task ? task.dueDate : '';
+    els.fDue.min = task ? '' : dateFromToday(0);
+    els.fStatus.value = task ? task.status : (status || (isMobile() ? state.activeTab : 'todo'));
+    const priority = task ? task.priority : 'medium';
+    $$('input[name="priority"]', els.form).forEach(r => { r.checked = r.value === priority; });
+
+    Object.keys(FIELDS).forEach(k => setFieldError(k, ''));
+    updateCounters();
+    formSnapshot = JSON.stringify(readForm());
+
+    lastFocus = document.activeElement;
+    els.dialog.classList.remove('shake');
+    els.dialog.showModal();
+    els.fTitle.focus();
+    if (task) els.fTitle.select();
+  }
+
+  function submitTaskForm() {
+    const original = state.editingId ? findTask(state.editingId) : null;
+    if (state.editingId && !original) {
+      els.dialog.close();
+      toast('该任务已被删除，无法保存', { type: 'error' });
+      return;
+    }
+    const data = readForm();
+    if (showErrors(validate(data, original))) return;
+
+    if (original) {
+      if (!isDirty()) {
+        els.dialog.close();
+        toast('内容未修改', { type: 'info' });
+        return;
+      }
+      const statusChanged = original.status !== data.status;
+      Object.assign(original, {
+        title: data.title, description: data.description,
+        priority: data.priority, dueDate: data.dueDate, updatedAt: Date.now(),
+      });
+      if (statusChanged) {
+        state.tasks.splice(state.tasks.indexOf(original), 1);
+        original.status = data.status;
+        insertAtTop(original);
+      }
+      state.flashId = original.id;
+      if (isMobile()) setTab(original.status);
+      persist();
+      render();
+      els.dialog.close();
+      notifyIfHidden(original, '已保存修改');
+    } else {
+      const now = Date.now();
+      const task = {
+        id: uid(), title: data.title, description: data.description, priority: data.priority,
+        dueDate: data.dueDate, status: data.status, createdAt: now, updatedAt: now,
+      };
+      insertAtTop(task);
+      state.flashId = task.id;
+      if (isMobile()) setTab(task.status);
+      persist();
+      render();
+      els.dialog.close();
+      notifyIfHidden(task, `已创建任务「${clip(task.title)}」`);
+    }
+  }
+
+  function notifyIfHidden(task, msg) {
+    if (matchesFilter(task)) {
+      toast(msg);
+    } else {
+      toast(`${msg}，但它不符合当前筛选条件`, {
+        type: 'info',
+        action: { label: '清除筛选', onClick: () => { state.flashId = task.id; clearFilters(); } },
+      });
+    }
+  }
+
+  /* ================= 对话框：确认 ================= */
+  let confirmHandler = null;
+  function openConfirm({ title, message, okText = '确定', onOk }) {
+    els.confirmTitle.textContent = title;
+    els.confirmMsg.textContent = message;
+    els.confirmOk.textContent = okText;
+    confirmHandler = onOk;
+    lastFocus = document.activeElement;
+    els.confirm.showModal();
+    els.confirm.querySelector('[data-close]').focus(); // 默认聚焦“取消”，防止误删
+  }
+
+  /* ================= 拖拽 ================= */
+  const placeholder = document.createElement('div');
+  placeholder.className = 'drop-placeholder';
+  let drag = null;
+
+  function getInsertBefore(list, y) {
+    for (const card of $$('.card:not(.dragging)', list)) {
+      const r = card.getBoundingClientRect();
+      if (y < r.top + r.height / 2) return card;
+    }
+    return null;
+  }
+  function setDragOver(col) {
+    for (const s of STATUSES) columnEls[s.key].col.classList.toggle('drag-over', columnEls[s.key].col === col);
+  }
+  function endDrag() {
+    if (drag) drag.el.classList.remove('dragging');
+    placeholder.remove();
+    setDragOver(null);
+    drag = null;
+  }
+
+  function bindDrag() {
+    els.board.addEventListener('dragstart', e => {
+      const card = e.target.closest && e.target.closest('.card');
+      if (!card) return;
+      drag = { id: card.dataset.id, el: card };
+      e.dataTransfer.effectAllowed = 'move';
+      try { e.dataTransfer.setData('text/plain', card.dataset.id); } catch (_) { /* 旧版浏览器 */ }
+      placeholder.style.height = card.offsetHeight + 'px';
+      requestAnimationFrame(() => card.classList.add('dragging'));
+    });
+
+    els.board.addEventListener('dragover', e => {
+      if (!drag) return;
+      const col = e.target.closest('.column');
+      if (!col) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      setDragOver(col);
+      const list = $('[data-list]', col);
+      const before = getInsertBefore(list, e.clientY);
+      if (before) {
+        if (placeholder.nextElementSibling !== before) list.insertBefore(placeholder, before);
+      } else if (list.lastElementChild !== placeholder) {
+        list.appendChild(placeholder);
+      }
+    });
+
+    els.board.addEventListener('dragleave', e => {
+      if (!drag) return;
+      if (!e.relatedTarget || !els.board.contains(e.relatedTarget)) {
+        placeholder.remove();
+        setDragOver(null);
+      }
+    });
+
+    els.board.addEventListener('drop', e => {
+      if (!drag) return;
+      const col = e.target.closest('.column');
+      if (!col) return;
+      e.preventDefault();
+      const list = $('[data-list]', col);
+      let next = placeholder.parentNode === list ? placeholder.nextElementSibling : null;
+      while (next && (!next.classList.contains('card') || next === drag.el)) next = next.nextElementSibling;
+      const id = drag.id;
+      const beforeId = next ? next.dataset.id : null;
+      endDrag();
+      moveTask(id, col.dataset.status, beforeId);
+    });
+
+    els.board.addEventListener('dragend', endDrag);
+  }
+
+  /* ================= 事件绑定 ================= */
+  function bindEvents() {
+    // 看板内的按钮（事件委托）
+    els.board.addEventListener('click', e => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const card = btn.closest('.card');
+      const id = card && card.dataset.id;
+      switch (btn.dataset.action) {
+        case 'add': openTaskDialog(null, btn.dataset.status); break;
+        case 'edit': openTaskDialog(id); break;
+        case 'delete': confirmDelete(id); break;
+        case 'move': changeStatus(id, btn.dataset.to); break;
+        case 'clear-filter': clearFilters(); break;
+      }
+    });
+    els.board.addEventListener('dblclick', e => {
+      if (e.target.closest('button')) return;
+      const card = e.target.closest('.card');
+      if (card) openTaskDialog(card.dataset.id);
+    });
+    els.board.addEventListener('keydown', e => {
+      const card = e.target.classList && e.target.classList.contains('card') ? e.target : null;
+      if (!card) return;
+      if (e.key === 'Enter') { e.preventDefault(); openTaskDialog(card.dataset.id); }
+      else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); confirmDelete(card.dataset.id); }
+    });
+
+    $('[data-action="clear-filter"]', els.filterResult).addEventListener('click', clearFilters);
+
+    els.tabs.addEventListener('click', e => {
+      const tab = e.target.closest('[data-tab]');
+      if (tab) setTab(tab.dataset.tab);
+    });
+
+    els.addBtn.addEventListener('click', () => openTaskDialog());
+    els.fab.addEventListener('click', () => openTaskDialog());
+
+    // 搜索（兼容中文输入法：拼音组合过程中不触发筛选）
+    let composing = false;
+    const onSearch = () => { state.keyword = els.search.value; syncFilterUI(); render(); };
+    els.search.addEventListener('compositionstart', () => { composing = true; });
+    els.search.addEventListener('compositionend', () => { composing = false; onSearch(); });
+    els.search.addEventListener('input', e => { if (!composing && !e.isComposing) onSearch(); });
+    els.search.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && els.search.value) { e.preventDefault(); els.search.value = ''; onSearch(); }
+    });
+    els.clearSearch.addEventListener('click', () => { els.search.value = ''; onSearch(); els.search.focus(); });
+
+    els.priorityFilter.addEventListener('click', e => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      state.priority = chip.dataset.priority;
+      syncFilterUI();
+      render();
+    });
+
+    // 表单
+    els.form.addEventListener('submit', e => { e.preventDefault(); submitTaskForm(); });
+    els.form.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); submitTaskForm(); }
+    });
+    els.fTitle.addEventListener('input', () => { updateCounters(); setFieldError('title', ''); });
+    els.fDesc.addEventListener('input', () => { updateCounters(); setFieldError('description', ''); });
+    els.fPriority.addEventListener('change', () => setFieldError('priority', ''));
+    els.fDue.addEventListener('input', () => setFieldError('dueDate', ''));
+    els.fDue.addEventListener('change', () => setFieldError('dueDate', ''));
+    $$('.quick-dates button', els.form).forEach(b => b.addEventListener('click', () => {
+      els.fDue.value = dateFromToday(Number(b.dataset.days));
+      setFieldError('dueDate', '');
+    }));
+
+    // 对话框通用：关闭按钮、点击遮罩关闭、关闭后恢复焦点
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('[data-close]');
+      if (btn) btn.closest('dialog').close();
+    });
+    for (const dlg of [els.dialog, els.confirm]) {
+      let downOnBackdrop = false;
+      dlg.addEventListener('pointerdown', e => { downOnBackdrop = e.target === dlg; });
+      dlg.addEventListener('click', e => {
+        if (e.target !== dlg || !downOnBackdrop) return;
+        if (dlg === els.dialog && isDirty()) {
+          // 有未保存内容时不因误触遮罩而关闭
+          dlg.classList.remove('shake'); void dlg.offsetWidth; dlg.classList.add('shake');
+          return;
+        }
+        dlg.close();
+      });
+      dlg.addEventListener('close', () => {
+        if (dlg === els.dialog) state.editingId = null;
+        if (dlg === els.confirm) confirmHandler = null;
+        if (lastFocus && lastFocus.isConnected) lastFocus.focus();
+        lastFocus = null;
+      });
+    }
+    els.confirmOk.addEventListener('click', () => {
+      const fn = confirmHandler;
+      confirmHandler = null;
+      els.confirm.close();
+      if (fn) fn();
+    });
+
+    els.resetBtn.addEventListener('click', () => openConfirm({
+      title: '恢复示例数据？',
+      message: '当前所有任务将被替换为 6 条示例任务，此操作无法撤销。',
+      okText: '恢复',
+      onOk: () => {
+        state.tasks = sampleTasks();
+        state.lastDeleted = null;
+        clearFilters();
+        persist();
+        render();
+        toast('已恢复示例数据');
+      },
+    }));
+
+    // 全局快捷键：/ 聚焦搜索，N 新建任务
+    document.addEventListener('keydown', e => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+      const a = document.activeElement;
+      const typing = a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable);
+      if (typing || els.dialog.open || els.confirm.open) return;
+      if (e.key === '/') { e.preventDefault(); els.search.focus(); }
+      else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); openTaskDialog(); }
+    });
+
+    // 多个标签页之间同步
+    window.addEventListener('storage', e => {
+      if (e.key !== STORAGE_KEY || e.newValue === null) return;
+      state.tasks = loadTasks().tasks;
+      if (els.dialog.open && state.editingId && !findTask(state.editingId)) {
+        els.dialog.close();
+        toast('正在编辑的任务已在其他窗口中被删除', { type: 'error' });
+      }
+      render();
+      toast('已同步其他窗口中的更改', { type: 'info' });
+    });
+
+    // 跨过午夜时刷新“今天/逾期”等日期提示
+    let lastDay = dateFromToday(0);
+    setInterval(() => {
+      const d = dateFromToday(0);
+      if (d !== lastDay) { lastDay = d; render(); }
+    }, 60000);
+  }
+
+  /* ================= 启动 ================= */
+  buildLayout();
+  bindDrag();
+  bindEvents();
+  setTab('todo');
+
+  const loaded = loadTasks();
+  state.tasks = loaded.tasks;
+  render();
+
+  if (loaded.status === 'fresh') {
+    persist();
+    toast('欢迎！已为你准备 6 条示例任务，可以随意编辑或删除', { type: 'info', duration: 4500 });
+  } else if (loaded.status === 'corrupt') {
+    persist();
+    toast('本地数据已损坏，原数据已备份，现已载入示例任务', { type: 'error', duration: 6000 });
+  } else if (loaded.status === 'unavailable') {
+    toast('当前浏览器禁用了本地存储，数据将无法在刷新后保留', { type: 'error', duration: 6000 });
+  }
+})();
+</script>
+</body>
+</html>

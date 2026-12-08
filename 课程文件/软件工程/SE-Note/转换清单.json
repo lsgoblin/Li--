@@ -1,0 +1,174 @@
+[
+  {
+    "sources": [
+      "Chapter_01-new (1).pdf",
+      "wu-hao-ze 软件工程\\课件\\Chapter_01-new.pdf"
+    ],
+    "sha256": "17095bd0a8b3b69c5c2cde422c9300274d2dca8223847ad4f1929433eaa5358d",
+    "stem": "第01章-软件的本质",
+    "count": 21,
+    "variant": false
+  },
+  {
+    "sources": [
+      "Chapter_02-new.pdf"
+    ],
+    "sha256": "c8c6f46653d7937da297f1fd2ce2d7f1208fd1de2379c3a138036e3c5653be8e",
+    "stem": "第02章-软件工程",
+    "count": 22,
+    "variant": false
+  },
+  {
+    "sources": [
+      "Chapter_03-new.pdf"
+    ],
+    "sha256": "05bd63855afb7818a0ae96f8074ffa5ed541b3ced1af22c742f58c5a85107cd6",
+    "stem": "第03章-软件过程",
+    "count": 18,
+    "variant": false
+  },
+  {
+    "sources": [
+      "Chapter_04-new.pdf"
+    ],
+    "sha256": "e8d20cb8b68d083a605b60d47b292aa1b438177da49baa18e724b6bcf624546b",
+    "stem": "第04章-过程模型",
+    "count": 37,
+    "variant": false
+  },
+  {
+    "sources": [
+      "Chapter_05-new.pdf"
+    ],
+    "sha256": "a9d6be9d47e1720d81fce7a52f0a99b32ca247f76e73db94b1cb73a4ab5dad90",
+    "stem": "第05章-敏捷开发",
+    "count": 27,
+    "variant": false
+  },
+  {
+    "sources": [
+      "Chapter_07-new.pdf"
+    ],
+    "sha256": "2a6502a3332ba7cfe55ee28005d70327bad06793033700e6e7edeba324a6190d",
+    "stem": "第07章-指导软件工程实践的原则",
+    "count": 24,
+    "variant": false
+  },
+  {
+    "sources": [
+      "wu-hao-ze 软件工程\\课件\\Chapter_02-new.pdf"
+    ],
+    "sha256": "1c88db0ee0146c1b94a17cc01a81fdd3c45278880666b950ade1c287712a0ed4",
+    "stem": "第02章-软件工程-资料包版本",
+    "count": 22,
+    "variant": true
+  },
+  {
+    "sources": [
+      "wu-hao-ze 软件工程\\课件\\Chapter_03-new.pdf"
+    ],
+    "sha256": "e5a449b9aa0ff9832343486e82ccc826215f9b0e1cd9e02c320e3357b30cdb36",
+    "stem": "第03章-软件过程-资料包版本",
+    "count": 18,
+    "variant": true
+  },
+  {
+    "sources": [
+      "wu-hao-ze 软件工程\\课件\\Chapter_04-new.pdf"
+    ],
+    "sha256": "5a699cfeacc5c76aa79d32f50404321f3eb4602686eff88e50193e2d64bd20aa",
+    "stem": "第04章-过程模型-资料包版本",
+    "count": 37,
+    "variant": true
+  },
+  {
+    "sources": [
+      "wu-hao-ze 软件工程\\课件\\Chapter_05-new.pdf"
+    ],
+    "sha256": "a7233d5df47cf0fe720d44abaa52589f2f409152d15da82e45bc3f6f2cbaa3dc",
+    "stem": "第05章-敏捷开发-资料包版本",
+    "count": 25,
+    "variant": true
+  },
+  {
+    "sources": [
+      "wu-hao-ze 软件工程\\课件\\Chapter_07-new.pdf"
+    ],
+    "sha256": "ca6670b11ff6c8c340dad46828be322c443849faf131420d61fdbf3f53ed57c0",
+    "stem": "第07章-指导软件工程实践的原则-资料包版本",
+    "count": 24,
+    "variant": true
+  },
+  {
+    "sources": [
+      "wu-hao-ze 软件工程\\课件\\Chapter_08-new.pdf"
+    ],
+    "sha256": "abe7a205a9aabe7b3bd13d61d700d75f9ed7a134b3e4297c36980c25340e0e92",
+    "stem": "第08章-理解需求",
+    "count": 25,
+    "variant": false
+  },
+  {
+    "sources": [
+      "wu-hao-ze 软件工程\\课件\\Chapter_09-new.pdf"
+    ],
+    "sha256": "8f294e1ad0c02e5727f2e407a4a8a506c04fc1761ca1e4857330409032dc1eea",
+    "stem": "第09章-需求建模：基于场景的方法",
+    "count": 13,
+    "variant": false
+  },
+  {
+    "sources": [
+      "wu-hao-ze 软件工程\\课件\\Chapter_10-new.pdf"
+    ],
+    "sha256": "a4bc83f27b3b0780b83c386a35f6ea893b6671c1652a387fa90bb49c1ed96c31",
+    "stem": "第10章-需求建模：基于类的方法",
+    "count": 33,
+    "variant": false
+  },
+  {
+    "sources": [
+      "wu-hao-ze 软件工程\\课件\\Chapter_11-new.pdf"
+    ],
+    "sha256": "93fc70b8348beff622702da66aec129cad6044dc9284ac6545591c9d06152851",
+    "stem": "第11章-需求建模：行为、模式与Web和移动应用",
+    "count": 34,
+    "variant": false
+  },
+  {
+    "sources": [
+      "wu-hao-ze 软件工程\\课件\\Chapter_12-new.pdf"
+    ],
+    "sha256": "3239dfe034d91bbf1f30b9de8b4367e238fae941cf1bf0514e1bd79a251f31d2",
+    "stem": "第12章-设计概念",
+    "count": 52,
+    "variant": false
+  },
+  {
+    "sources": [
+      "wu-hao-ze 软件工程\\课件\\Chapter_13-new.pdf"
+    ],
+    "sha256": "6108b51c15aeb8a20be66aa9246dd56670432cdd0418364b4bac7e5b116d23eb",
+    "stem": "第13章-体系结构设计",
+    "count": 46,
+    "variant": false
+  },
+  {
+    "sources": [
+      "wu-hao-ze 软件工程\\课件\\Chapter_14-new.pdf"
+    ],
+    "sha256": "3559b4ad7c1d6f9c767f61b0b36748adcd4f41e165844d1b5a2b3bd1e57ae5ee",
+    "stem": "第14章-构件级设计",
+    "count": 42,
+    "variant": false
+  },
+  {
+    "sources": [
+      "wu-hao-ze 软件工程\\课件\\scrum.pdf"
+    ],
+    "sha256": "386c3a0132217c953b97f63956abd559178f7405db07984ae3a077cbbe76cb3c",
+    "stem": "附录-Scrum",
+    "count": 6,
+    "variant": false
+  }
+]

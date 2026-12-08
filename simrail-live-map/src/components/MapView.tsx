@@ -1,0 +1,397 @@
+'use client';
+
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
+import { AnimatePresence, motion } from 'framer-motion';
+
+import { ServerGate } from '@/components/ServerGate';
+import { SettingsMenu } from '@/components/SettingsMenu';
+import { TrainSearch } from '@/components/TrainSearch';
+import { ErrorBanner, LayersMenu, StatsBar, type LayerState } from '@/components/MapChrome';
+import { TrainSheet } from '@/components/panels/TrainSheet';
+import { StationSheet } from '@/components/panels/StationSheet';
+import { Button } from '@/components/ui/button';
+import { TooltipProvider } from '@/components/ui/primitives';
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+
+import { useGameTime, useServers, useStations, useSteamProfiles, useTrains } from '@/lib/simrail/hooks';
+import { distanceMeters } from '@/lib/simrail/geo';
+import { SERVER_CODE_PATTERN } from '@/lib/simrail/endpoints';
+import type { LatLng, Station, Train } from '@/lib/simrail/types';
+import { useT } from '@/lib/i18n';
+import { useTheme } from '@/lib/theme';
+
+/**
+ * Leaflet reads `window` during module evaluation, so the map must never be
+ * part of the server bundle.
+ */
+const LiveMap = dynamic(() => import('@/components/map/LiveMap'), {
+  ssr: false,
+  loading: () => <MapSkeleton />,
+});
+
+const STORAGE_KEY = 'simrail-map:server';
+const NEARBY_RADIUS_M = 10_000;
+
+interface MapViewProps {
+  /** Server code from a `/[server]` deep link, e.g. `"pl3"` from `/pl3`. */
+  initialServer?: string;
+}
+
+function validServerCode(value: string | undefined): string | null {
+  if (!value) return null;
+  const lower = value.toLowerCase();
+  return SERVER_CODE_PATTERN.test(lower) ? lower : null;
+}
+
+export function MapView({ initialServer }: MapViewProps = {}) {
+  const t = useT();
+  const { mapStyle, accent } = useTheme();
+
+  const initialCode = useMemo(() => validServerCode(initialServer), [initialServer]);
+  const [serverCode, setServerCode] = useState<string | null>(initialCode);
+  const [gateOpen, setGateOpen] = useState(!initialCode);
+  const [selectedTrainId, setSelectedTrainId] = useState<string | null>(null);
+  const [selectedStationId, setSelectedStationId] = useState<string | null>(null);
+  const [followTrainId, setFollowTrainId] = useState<string | null>(null);
+  const [focusTarget, setFocusTarget] = useState<LatLng | null>(null);
+  const [layers, setLayers] = useState<LayerState>({
+    stations: true,
+    bots: true,
+    nonPlayableStations: true,
+    remoteStations: true,
+    railwaySignals: true,
+    railwaySpeed: true,
+  });
+
+  const { servers, isLoading: serversLoading, error: serversError } = useServers();
+  const { trains, error: trainsError } = useTrains(serverCode);
+  const { stations } = useStations(serverCode);
+  const { getGameTime } = useGameTime(serverCode);
+
+  // A `/[server]` link is trusted only as far as its shape — a stale bookmark
+  // or typo'd code falls back to the picker once the live list says it isn't
+  // real, rather than sitting on a server that will never return data.
+  useEffect(() => {
+    if (!initialCode || servers.length === 0) return;
+    if (!servers.some((s) => s.code === initialCode && s.isActive)) {
+      setServerCode(null);
+      setGateOpen(true);
+      window.history.replaceState(null, '', '/');
+    }
+  }, [initialCode, servers]);
+
+  // Restore the previous server without showing the gate again.
+  useEffect(() => {
+    if (serverCode || servers.length === 0) return;
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (stored && servers.some((s) => s.code === stored && s.isActive)) {
+      setServerCode(stored);
+      setGateOpen(false);
+      window.history.replaceState(null, '', `/${stored}`);
+    }
+  }, [servers, serverCode]);
+
+  const handleServerChange = useCallback((code: string) => {
+    setServerCode(code);
+    setGateOpen(false);
+    setSelectedTrainId(null);
+    setSelectedStationId(null);
+    setFollowTrainId(null);
+    window.localStorage.setItem(STORAGE_KEY, code);
+    // A plain history update, not a Next.js navigation — this keeps the URL
+    // shareable/bookmarkable per server without remounting the whole map
+    // (and losing layer toggles, the open panel, etc.) on every switch.
+    window.history.replaceState(null, '', `/${code}`);
+  }, []);
+
+  // Resolve every visible human at once — one batched request covers all the
+  // markers and both panels.
+  const rawSteamIds = useMemo(
+    () => [
+      ...trains.filter((tr) => tr.isPlayer).map((tr) => tr.driverSteamId),
+      ...stations.map((s) => s.dispatcherSteamId),
+    ],
+    [trains, stations],
+  );
+
+  // `trains`/`stations` get a new array reference every ~3s position poll,
+  // but the actual roster of drivers/dispatchers changes far less often.
+  // Without stabilising the reference here, `useSteamProfiles`'s SWR key
+  // changed on every poll too, re-fetching the full (up to 100-id) Steam
+  // batch every few seconds instead of once an hour — the likely cause of
+  // driver/dispatcher profiles getting stuck unresolved under real load.
+  const steamIdsKeyRef = useRef<string>('');
+  const steamIdsRef = useRef<(string | null | undefined)[]>([]);
+  const steamIdsKey = [...new Set(rawSteamIds.filter(Boolean))].sort().join(',');
+  if (steamIdsKey !== steamIdsKeyRef.current) {
+    steamIdsKeyRef.current = steamIdsKey;
+    steamIdsRef.current = rawSteamIds;
+  }
+  const { profiles } = useSteamProfiles(steamIdsRef.current);
+
+  // Selections are held by id, not by object, so the panels keep re-reading
+  // fresh data as the poll updates rather than freezing on a stale snapshot.
+  const selectedTrain = useMemo(
+    () => trains.find((tr) => tr.id === selectedTrainId) ?? null,
+    [trains, selectedTrainId],
+  );
+
+  const selectedStation = useMemo(
+    () => stations.find((s) => s.id === selectedStationId) ?? null,
+    [stations, selectedStationId],
+  );
+
+  const followedTrain = useMemo(
+    () => trains.find((tr) => tr.id === followTrainId) ?? null,
+    [trains, followTrainId],
+  );
+
+  const nearbyTrains = useMemo(() => {
+    if (!selectedStation) return [];
+    return trains
+      .map((train) => ({
+        train,
+        distance: distanceMeters(selectedStation.position, train.position),
+      }))
+      .filter(({ distance }) => distance <= NEARBY_RADIUS_M)
+      .sort((a, b) => a.distance - b.distance)
+      .slice(0, 12)
+      .map(({ train }) => train);
+  }, [selectedStation, trains]);
+
+  const stats = useMemo(
+    () => ({
+      players: trains.filter((tr) => tr.isPlayer).length,
+      bots: trains.filter((tr) => !tr.isPlayer).length,
+      playerStations: stations.filter((s) => s.isPlayerDispatched).length,
+      totalStations: stations.length,
+    }),
+    [trains, stations],
+  );
+
+  /** Clicking a train follows it straight away — that is the common intent. */
+  const handleSelectTrain = useCallback((train: Train) => {
+    setSelectedStationId(null);
+    setSelectedTrainId(train.id);
+    setFollowTrainId(train.id);
+    // Selecting something zoomed way out at the network view left it as a
+    // tiny dot with no visible context — fly in (never out) the same way the
+    // panel's own "centre" button does, so a click is enough on its own.
+    setFocusTarget({ ...train.position });
+  }, []);
+
+  const handleSelectStation = useCallback((station: Station) => {
+    setSelectedTrainId(null);
+    setFollowTrainId(null);
+    setSelectedStationId(station.id);
+    setFocusTarget({ ...station.position });
+  }, []);
+
+  const handleToggleFollow = useCallback((train: Train) => {
+    setFollowTrainId((current) => (current === train.id ? null : train.id));
+  }, []);
+
+  const closeTrainSheet = useCallback(() => {
+    setSelectedTrainId(null);
+    setFollowTrainId(null);
+  }, []);
+
+  if (gateOpen || !serverCode) {
+    return (
+      <ServerGate
+        servers={servers}
+        isLoading={serversLoading}
+        onSelect={handleServerChange}
+        accent={accent}
+      />
+    );
+  }
+
+  const activeServers = servers.filter((s) => s.isActive);
+  const panelOpen = Boolean(selectedTrain) || Boolean(selectedStation);
+
+  return (
+    <TooltipProvider>
+      {/* A flex row, not stacked overlays: the panel is a real sibling of the
+          map area, so opening it shrinks the map (and everything anchored to
+          it) instead of covering it with a backdrop. */}
+      <div className="flex h-dvh w-full overflow-hidden bg-background">
+        <div className="relative min-w-0 flex-1">
+          <div className="absolute inset-0">
+            <LiveMap
+              trains={trains}
+              stations={stations}
+              profiles={profiles}
+              selectedTrainId={selectedTrainId}
+              selectedStationId={selectedStationId}
+              showStations={layers.stations}
+              showBots={layers.bots}
+              showNonPlayableStations={layers.nonPlayableStations}
+              showRemoteStations={layers.remoteStations}
+              showRailwaySignals={layers.railwaySignals}
+              showRailwaySpeed={layers.railwaySpeed}
+              mapStyle={mapStyle}
+              accent={accent}
+              focusTarget={focusTarget}
+              followTarget={followedTrain?.position ?? null}
+              onSelectTrain={handleSelectTrain}
+              onSelectStation={handleSelectStation}
+            />
+          </div>
+
+          {/* `pointer-events-none` on the rail so the map stays draggable
+              between the floating controls. */}
+          <motion.header
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute inset-x-0 top-0 z-[1000] flex flex-wrap items-center gap-2 p-3 sm:p-4"
+          >
+            {/* Brand mark — its own framed badge, separate from the server
+                switcher rather than living inside its trigger. */}
+            <span className="glass pointer-events-auto grid h-[38px] w-[38px] shrink-0 place-items-center rounded-xl p-1.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.png" alt="" className="h-full w-full rounded-md object-contain" />
+            </span>
+
+            {/* Switches server in place — no trip back to the full gate, per
+                the map staying up the whole time. */}
+            <Select value={serverCode} onValueChange={handleServerChange}>
+              <SelectTrigger className="glass pointer-events-auto h-[38px] w-auto gap-2 rounded-xl border-none px-3 [&>svg]:ml-1">
+                <span className="text-sm font-semibold tracking-tight">
+                  {/* Children override Radix's default of mirroring the
+                      selected SelectItem's full "CODE — Name [tag]" text —
+                      that's too wide for the header chip, especially on a
+                      phone screen. */}
+                  <SelectValue placeholder={serverCode.toUpperCase()}>
+                    {serverCode.toUpperCase()}
+                  </SelectValue>
+                </span>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  <SelectLabel>{t.header.changeServer}</SelectLabel>
+                  {activeServers.map((server) => (
+                    <SelectItem key={server.code} value={server.code}>
+                      {server.code.toUpperCase()} — {server.name}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+
+            <div className="pointer-events-auto">
+              <TrainSearch trains={trains} profiles={profiles} onSelect={handleSelectTrain} />
+            </div>
+
+            <div className="pointer-events-auto ml-auto flex items-center gap-2">
+              {/* The stat row's four labelled counters don't fit next to the
+                  server switcher on a phone-width screen — it stays available
+                  from tablet width up, where there's room without clipping. */}
+              <div className="hidden sm:block">
+                <StatsBar
+                  playerTrains={stats.players}
+                  botTrains={stats.bots}
+                  playerStations={stats.playerStations}
+                  totalStations={stats.totalStations}
+                  getGameTime={getGameTime}
+                />
+              </div>
+              <LayersMenu layers={layers} onChange={setLayers} />
+              <SettingsMenu />
+            </div>
+          </motion.header>
+
+          <div className="pointer-events-none absolute inset-x-0 top-20 z-[1000] flex justify-center">
+            <ErrorBanner error={serversError ?? trainsError} />
+          </div>
+
+          {/* Follow indicator, so the locked camera is never a mystery. */}
+          <AnimatePresence>
+            {followedTrain && (
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 12 }}
+                className="absolute bottom-4 left-1/2 z-[1000] -translate-x-1/2"
+              >
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  className="glass gap-2 rounded-full px-3 text-xs shadow-lg"
+                  onClick={() => setFollowTrainId(null)}
+                >
+                  <span
+                    className="h-1.5 w-1.5 animate-pulse rounded-full"
+                    style={{ background: accent }}
+                  />
+                  {t.train.following} {followedTrain.number}
+                  <span className="text-muted-foreground">·</span>
+                  <span className="text-muted-foreground">{followedTrain.velocity} km/h</span>
+                </Button>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+        </div>
+
+        <TrainSheet
+          train={selectedTrain}
+          serverCode={serverCode}
+          driver={selectedTrain?.driverSteamId ? profiles.get(selectedTrain.driverSteamId) : undefined}
+          isFollowing={followTrainId !== null && followTrainId === selectedTrainId}
+          getGameTime={getGameTime}
+          onClose={closeTrainSheet}
+          onFocus={(train) => setFocusTarget({ ...train.position })}
+          onToggleFollow={handleToggleFollow}
+        />
+
+        <StationSheet
+          station={selectedStation}
+          dispatcher={
+            selectedStation?.dispatcherSteamId
+              ? profiles.get(selectedStation.dispatcherSteamId)
+              : undefined
+          }
+          nearbyTrains={nearbyTrains}
+          onClose={() => setSelectedStationId(null)}
+          onFocus={(station) => setFocusTarget({ ...station.position })}
+          onSelectTrain={handleSelectTrain}
+        />
+
+        {/* Small tab to get back to the full server gate, since the header
+            dropdown now handles quick in-place switching. */}
+        {!panelOpen && (
+          <button
+            type="button"
+            onClick={() => setGateOpen(true)}
+            className="absolute bottom-4 right-4 z-[999] text-[10px] text-muted-foreground/50 transition-colors hover:text-muted-foreground"
+          >
+            {t.gate.enter}
+          </button>
+        )}
+      </div>
+    </TooltipProvider>
+  );
+}
+
+function MapSkeleton() {
+  return (
+    <div className="relative grid h-full w-full place-items-center bg-background">
+      <div className="grid-fade absolute inset-0" />
+      <div className="relative flex flex-col items-center gap-3">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-border border-t-foreground" />
+        <p className="text-xs text-muted-foreground">Loading…</p>
+      </div>
+    </div>
+  );
+}

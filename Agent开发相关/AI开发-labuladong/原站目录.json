@@ -1,0 +1,357 @@
+[
+  {
+    "title": "本章导读",
+    "articles": [
+      {
+        "title": "本章导读",
+        "url": "https://labuladong.online/zh/ai-coding/ai-guide/"
+      }
+    ]
+  },
+  {
+    "title": "核心概念串讲",
+    "articles": [
+      {
+        "title": "LLM 和 Agent 的核心术语和原理",
+        "url": "https://labuladong.online/zh/ai-coding/basics/llm-and-agent/"
+      },
+      {
+        "title": "如何调用 LLM 接口",
+        "url": "https://labuladong.online/zh/ai-coding/basics/api-and-apikey/"
+      },
+      {
+        "title": "上下文是什么？token 怎么计费？",
+        "url": "https://labuladong.online/zh/ai-coding/basics/messages-and-tokens/"
+      }
+    ]
+  },
+  {
+    "title": "AI 工具使用技巧",
+    "articles": [
+      {
+        "title": "用 Codex 还是 Claude Code？",
+        "url": "https://labuladong.online/zh/ai-coding/basics/tools-landscape/"
+      },
+      {
+        "title": "安装使用 Claude Code",
+        "url": "https://labuladong.online/zh/ai-coding/claude-code/install-and-use/"
+      },
+      {
+        "title": "安装使用 Codex",
+        "url": "https://labuladong.online/zh/ai-coding/codex/install-and-use/"
+      },
+      {
+        "title": "安装使用 OpenClaw",
+        "url": "https://labuladong.online/zh/ai-coding/openclaw/install-and-use/"
+      },
+      {
+        "title": "AI 编程的基本常识",
+        "url": "https://labuladong.online/zh/ai-coding/basics/ai-tips/"
+      },
+      {
+        "title": "Claude Code 的常用技巧",
+        "url": "https://labuladong.online/zh/ai-coding/claude-code/useful-tips/"
+      },
+      {
+        "title": "你的聊天记录存在哪",
+        "url": "https://labuladong.online/zh/ai-coding/claude-code/session-storage/"
+      },
+      {
+        "title": "用 Hooks 给 Claude Code 加规矩",
+        "url": "https://labuladong.online/zh/ai-coding/claude-code/hooks/"
+      },
+      {
+        "title": "/goal 命令：给 Agent 设定目标",
+        "url": "https://labuladong.online/zh/ai-coding/claude-code/goal-command/"
+      },
+      {
+        "title": "Sub Agent：上下文管理的艺术",
+        "url": "https://labuladong.online/zh/ai-coding/basics/sub-agent/"
+      },
+      {
+        "title": "Fork Agent：共享上下文的艺术",
+        "url": "https://labuladong.online/zh/ai-coding/basics/fork-agent/"
+      },
+      {
+        "title": "用 Skills 定制你的 AI 工作流",
+        "url": "https://labuladong.online/zh/ai-coding/claude-code/skills/"
+      }
+    ]
+  },
+  {
+    "title": "LLM 开发基础",
+    "articles": [
+      {
+        "title": "LLM 是怎么预测下一个 token 的",
+        "url": "https://labuladong.online/zh/ai-coding/basics/llm-token-prediction/"
+      },
+      {
+        "title": "用 Ollama 在本地运行大模型",
+        "url": "https://labuladong.online/zh/ai-coding/basics/local-llm-ollama/"
+      },
+      {
+        "title": "看懂 Hugging Face 和模型文件",
+        "url": "https://labuladong.online/zh/ai-coding/basics/hugging-face-model-files/"
+      },
+      {
+        "title": "Tensor 的常用操作",
+        "url": "https://labuladong.online/zh/ai-coding/basics/pytorch-basics/"
+      },
+      {
+        "title": "动手跑通 LLM 推理的全流程",
+        "url": "https://labuladong.online/zh/ai-coding/llm/inference-process/"
+      },
+      {
+        "title": "动手用 LoRA 微调模型",
+        "url": "https://labuladong.online/zh/ai-coding/llm/lora-fine-tuning/"
+      }
+    ]
+  },
+  {
+    "title": "ML & LLM 算法",
+    "articles": [
+      {
+        "title": "机器学习的基本概念",
+        "url": "https://labuladong.online/zh/ai-coding/machine-learning/ml-basics/"
+      },
+      {
+        "title": "什么是拟合",
+        "url": "https://labuladong.online/zh/ai-coding/machine-learning/ml-fitting/"
+      },
+      {
+        "title": "最小二乘法",
+        "url": "https://labuladong.online/zh/ai-coding/machine-learning/ml-least-squares/"
+      },
+      {
+        "title": "梯度下降",
+        "url": "https://labuladong.online/zh/ai-coding/machine-learning/ml-gradient-descent/"
+      },
+      {
+        "title": "局部最优与全局最优",
+        "url": "https://labuladong.online/zh/ai-coding/machine-learning/ml-local-global-optima/"
+      },
+      {
+        "title": "过拟合与泛化",
+        "url": "https://labuladong.online/zh/ai-coding/machine-learning/ml-overfitting/"
+      },
+      {
+        "title": "二分类问题：逻辑回归",
+        "url": "https://labuladong.online/zh/ai-coding/machine-learning/ml-logistic-regression/"
+      },
+      {
+        "title": "实战：逻辑回归识别涂鸦",
+        "url": "https://labuladong.online/zh/ai-coding/machine-learning/ml-logistic-regression-doodles/"
+      },
+      {
+        "title": "分类模型的评估",
+        "url": "https://labuladong.online/zh/ai-coding/machine-learning/ml-classification-metrics/"
+      },
+      {
+        "title": "多分类问题：Softmax 回归",
+        "url": "https://labuladong.online/zh/ai-coding/machine-learning/ml-softmax/"
+      },
+      {
+        "title": "K 近邻算法",
+        "url": "https://labuladong.online/zh/ai-coding/machine-learning/ml-knn/"
+      },
+      {
+        "title": "实战：KNN 识别手写数字",
+        "url": "https://labuladong.online/zh/ai-coding/machine-learning/ml-knn-digits/"
+      },
+      {
+        "title": "K-Means 聚类",
+        "url": "https://labuladong.online/zh/ai-coding/machine-learning/ml-kmeans/"
+      },
+      {
+        "title": "实战：K-Means 颜色量化",
+        "url": "https://labuladong.online/zh/ai-coding/machine-learning/ml-kmeans-color-quantization/"
+      },
+      {
+        "title": "模拟退火算法",
+        "url": "https://labuladong.online/zh/ai-coding/machine-learning/ml-simulated-annealing/"
+      }
+    ]
+  },
+  {
+    "title": "Agent 开发基础",
+    "articles": [
+      {
+        "title": "动手实现一个 AI 聊天机器人",
+        "url": "https://labuladong.online/zh/ai-coding/basics/ai-chatbot/"
+      },
+      {
+        "title": "动手实现一个 RAG 问答机器人",
+        "url": "https://labuladong.online/zh/ai-coding/basics/rag-qa-bot/"
+      },
+      {
+        "title": "RAG 原理和使用场景",
+        "url": "https://labuladong.online/zh/ai-coding/basics/rag-principles/"
+      },
+      {
+        "title": "动手实现一个 Coding Agent",
+        "url": "https://labuladong.online/zh/ai-coding/basics/coding-agent/"
+      },
+      {
+        "title": "用 Agent SDK 简化开发",
+        "url": "https://labuladong.online/zh/ai-coding/basics/agent-sdk/"
+      },
+      {
+        "title": "其他主流 Agent SDK 对比",
+        "url": "https://labuladong.online/zh/ai-coding/basics/agent-sdk-comparison/"
+      },
+      {
+        "title": "给 Agent 加上可观测性",
+        "url": "https://labuladong.online/zh/ai-coding/basics/agent-observability/"
+      },
+      {
+        "title": "详解 LLM API 的流式响应模式",
+        "url": "https://labuladong.online/zh/ai-coding/basics/streaming-response/"
+      },
+      {
+        "title": "Workflow vs Agent",
+        "url": "https://labuladong.online/zh/ai-coding/basics/workflow-vs-agent/"
+      },
+      {
+        "title": "动手开发 MCP 工具",
+        "url": "https://labuladong.online/zh/ai-coding/basics/mcp-tool/"
+      },
+      {
+        "title": "拆解 MCP 通信协议",
+        "url": "https://labuladong.online/zh/ai-coding/basics/mcp-protocol/"
+      },
+      {
+        "title": "Claude Code 抓包分析工具",
+        "url": "https://labuladong.online/zh/ai-coding/claude-code/http-analyzer/"
+      },
+      {
+        "title": "给 Claude Code 发一句 Hi 会发生什么",
+        "url": "https://labuladong.online/zh/ai-coding/claude-code/hi-request/"
+      },
+      {
+        "title": "System Prompt 应该怎么写",
+        "url": "https://labuladong.online/zh/ai-coding/claude-code/system-prompt/"
+      },
+      {
+        "title": "如何实现上下文压缩",
+        "url": "https://labuladong.online/zh/ai-coding/claude-code/context-compaction/"
+      },
+      {
+        "title": "Claude Code 自动记忆系统",
+        "url": "https://labuladong.online/zh/ai-coding/claude-code/auto-memory/"
+      },
+      {
+        "title": "Codex 自动记忆系统",
+        "url": "https://labuladong.online/zh/ai-coding/codex/auto-memory/"
+      },
+      {
+        "title": "mem0 记忆库的实现思路",
+        "url": "https://labuladong.online/zh/ai-coding/basics/mem0-memory/"
+      },
+      {
+        "title": "Zep 记忆系统的实现思路",
+        "url": "https://labuladong.online/zh/ai-coding/basics/zep-memory/"
+      },
+      {
+        "title": "权限检查是怎么实现的",
+        "url": "https://labuladong.online/zh/ai-coding/claude-code/permission-check/"
+      },
+      {
+        "title": "Plan Mode 是怎么实现的",
+        "url": "https://labuladong.online/zh/ai-coding/claude-code/plan-mode/"
+      },
+      {
+        "title": "文件读写是怎么实现的",
+        "url": "https://labuladong.online/zh/ai-coding/claude-code/file-read-write/"
+      },
+      {
+        "title": "Harness Engineering 是什么",
+        "url": "https://labuladong.online/zh/ai-coding/basics/harness-engineering/"
+      }
+    ]
+  },
+  {
+    "title": "实现 Claude Code",
+    "articles": [
+      {
+        "title": "Coding Agent 的命令系统",
+        "url": "https://labuladong.online/zh/ai-coding/coding-agent/cli/"
+      },
+      {
+        "title": "Agent 循环的逐步输出",
+        "url": "https://labuladong.online/zh/ai-coding/coding-agent/realtime-output/"
+      },
+      {
+        "title": "Agent 的错误处理与重试",
+        "url": "https://labuladong.online/zh/ai-coding/coding-agent/error-handling/"
+      },
+      {
+        "title": "持久化聊天记录",
+        "url": "https://labuladong.online/zh/ai-coding/coding-agent/resume/"
+      },
+      {
+        "title": "工具调用的权限检查",
+        "url": "https://labuladong.online/zh/ai-coding/coding-agent/permission/"
+      },
+      {
+        "title": "auto 模式自动进行权限审批",
+        "url": "https://labuladong.online/zh/ai-coding/coding-agent/auto-mode/"
+      },
+      {
+        "title": "可靠的文件编辑工具",
+        "url": "https://labuladong.online/zh/ai-coding/coding-agent/file-edit/"
+      },
+      {
+        "title": "用 @ 引用文件",
+        "url": "https://labuladong.online/zh/ai-coding/coding-agent/file-mention/"
+      },
+      {
+        "title": "更灵活的上下文注入机制",
+        "url": "https://labuladong.online/zh/ai-coding/coding-agent/context-injection/"
+      },
+      {
+        "title": "让 Agent 主动向你提问",
+        "url": "https://labuladong.online/zh/ai-coding/coding-agent/ask-user-question/"
+      },
+      {
+        "title": "让 Agent 跟踪多步任务",
+        "url": "https://labuladong.online/zh/ai-coding/coding-agent/task-management/"
+      },
+      {
+        "title": "给 Agent 加上长期记忆",
+        "url": "https://labuladong.online/zh/ai-coding/coding-agent/memory/"
+      },
+      {
+        "title": "支持 rewind 回退对话和代码",
+        "url": "https://labuladong.online/zh/ai-coding/coding-agent/rewind/"
+      },
+      {
+        "title": "支持 compact 压缩上下文",
+        "url": "https://labuladong.online/zh/ai-coding/coding-agent/compact/"
+      },
+      {
+        "title": "给 Agent 注册 MCP server",
+        "url": "https://labuladong.online/zh/ai-coding/coding-agent/mcp/"
+      },
+      {
+        "title": "让 Agent 在后台运行命令",
+        "url": "https://labuladong.online/zh/ai-coding/coding-agent/background/"
+      },
+      {
+        "title": "实现 Sub Agent 机制",
+        "url": "https://labuladong.online/zh/ai-coding/coding-agent/subagent/"
+      },
+      {
+        "title": "让 Agent 监听外部事件",
+        "url": "https://labuladong.online/zh/ai-coding/coding-agent/monitor/"
+      },
+      {
+        "title": "支持图片输入",
+        "url": "https://labuladong.online/zh/ai-coding/coding-agent/image/"
+      },
+      {
+        "title": "渐进式加载 Skills",
+        "url": "https://labuladong.online/zh/ai-coding/coding-agent/skill/"
+      }
+    ]
+  }
+]

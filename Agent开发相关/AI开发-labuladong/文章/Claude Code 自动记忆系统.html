@@ -1,0 +1,286 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude Code 自动记忆系统 · 原文存档</title><link rel="stylesheet" href="../原文/存档样式.css"></head><body><aside class="leftbar"><a href="../index.html">← 本地目录</a><div class="group">本章导读</div><a href="../原文/本章导读/本章导读.html">本章导读</a><div class="group">核心概念串讲</div><a href="../原文/核心概念串讲/LLM 和 Agent 的核心术语和原理.html">LLM 和 Agent 的核心术语和原理</a><a href="../原文/核心概念串讲/如何调用 LLM 接口.html">如何调用 LLM 接口</a><a href="../原文/核心概念串讲/上下文是什么？token 怎么计费？.html">上下文是什么？token 怎么计费？</a><div class="group">AI 工具使用技巧</div><a href="../原文/AI 工具使用技巧/用 Codex 还是 Claude Code？.html">用 Codex 还是 Claude Code？</a><a href="../原文/AI 工具使用技巧/安装使用 Claude Code.html">安装使用 Claude Code</a><a href="../原文/AI 工具使用技巧/安装使用 Codex.html">安装使用 Codex</a><a href="../原文/AI 工具使用技巧/安装使用 OpenClaw.html">安装使用 OpenClaw</a><a href="../原文/AI 工具使用技巧/AI 编程的基本常识.html">AI 编程的基本常识</a><a href="../原文/AI 工具使用技巧/Claude Code 的常用技巧.html">Claude Code 的常用技巧</a><a href="../原文/AI 工具使用技巧/你的聊天记录存在哪.html">你的聊天记录存在哪</a><a href="../文章/用 Hooks 给 Claude Code 加规矩.html">用 Hooks 给 Claude Code 加规矩</a><a href="../文章/_goal 命令：给 Agent 设定目标.html">/goal 命令：给 Agent 设定目标</a><a href="../文章/Sub Agent：上下文管理的艺术.html">Sub Agent：上下文管理的艺术</a><a href="../文章/Fork Agent：共享上下文的艺术.html">Fork Agent：共享上下文的艺术</a><a href="../文章/用 Skills 定制你的 AI 工作流.html">用 Skills 定制你的 AI 工作流</a><div class="group">LLM 开发基础</div><a href="../原文/LLM 开发基础/LLM 是怎么预测下一个 token 的.html">LLM 是怎么预测下一个 token 的</a><a href="../原文/LLM 开发基础/用 Ollama 在本地运行大模型.html">用 Ollama 在本地运行大模型</a><a href="../原文/LLM 开发基础/看懂 Hugging Face 和模型文件.html">看懂 Hugging Face 和模型文件</a><a href="../原文/LLM 开发基础/Tensor 的常用操作.html">Tensor 的常用操作</a><a href="../文章/动手跑通 LLM 推理的全流程.html">动手跑通 LLM 推理的全流程</a><a href="../文章/动手用 LoRA 微调模型.html">动手用 LoRA 微调模型</a><div class="group">ML &amp; LLM 算法</div><a href="../原文/ML &amp; LLM 算法/机器学习的基本概念.html">机器学习的基本概念</a><a href="../原文/ML &amp; LLM 算法/什么是拟合.html">什么是拟合</a><a href="../文章/最小二乘法.html">最小二乘法</a><a href="../文章/梯度下降.html">梯度下降</a><a href="../文章/局部最优与全局最优.html">局部最优与全局最优</a><a href="../文章/过拟合与泛化.html">过拟合与泛化</a><a href="../文章/二分类问题：逻辑回归.html">二分类问题：逻辑回归</a><a href="../文章/实战：逻辑回归识别涂鸦.html">实战：逻辑回归识别涂鸦</a><a href="../文章/分类模型的评估.html">分类模型的评估</a><a href="../文章/多分类问题：Softmax 回归.html">多分类问题：Softmax 回归</a><a href="../文章/K 近邻算法.html">K 近邻算法</a><a href="../文章/实战：KNN 识别手写数字.html">实战：KNN 识别手写数字</a><a href="../文章/K-Means 聚类.html">K-Means 聚类</a><a href="../文章/实战：K-Means 颜色量化.html">实战：K-Means 颜色量化</a><a href="../文章/模拟退火算法.html">模拟退火算法</a><div class="group">Agent 开发基础</div><a href="../文章/动手实现一个 AI 聊天机器人.html">动手实现一个 AI 聊天机器人</a><a href="../文章/动手实现一个 RAG 问答机器人.html">动手实现一个 RAG 问答机器人</a><a href="../文章/RAG 原理和使用场景.html">RAG 原理和使用场景</a><a href="../文章/动手实现一个 Coding Agent.html">动手实现一个 Coding Agent</a><a href="../文章/用 Agent SDK 简化开发.html">用 Agent SDK 简化开发</a><a href="../文章/其他主流 Agent SDK 对比.html">其他主流 Agent SDK 对比</a><a href="../文章/给 Agent 加上可观测性.html">给 Agent 加上可观测性</a><a href="../文章/详解 LLM API 的流式响应模式.html">详解 LLM API 的流式响应模式</a><a href="../文章/Workflow vs Agent.html">Workflow vs Agent</a><a href="../文章/动手开发 MCP 工具.html">动手开发 MCP 工具</a><a href="../文章/拆解 MCP 通信协议.html">拆解 MCP 通信协议</a><a href="../文章/Claude Code 抓包分析工具.html">Claude Code 抓包分析工具</a><a href="../文章/给 Claude Code 发一句 Hi 会发生什么.html">给 Claude Code 发一句 Hi 会发生什么</a><a href="../文章/System Prompt 应该怎么写.html">System Prompt 应该怎么写</a><a href="../文章/如何实现上下文压缩.html">如何实现上下文压缩</a><a class="current" aria-current="page" href="../文章/Claude Code 自动记忆系统.html">Claude Code 自动记忆系统</a><a href="../文章/Codex 自动记忆系统.html">Codex 自动记忆系统</a><a href="../文章/mem0 记忆库的实现思路.html">mem0 记忆库的实现思路</a><a href="../文章/Zep 记忆系统的实现思路.html">Zep 记忆系统的实现思路</a><a href="../文章/权限检查是怎么实现的.html">权限检查是怎么实现的</a><a href="../文章/Plan Mode 是怎么实现的.html">Plan Mode 是怎么实现的</a><a href="../文章/文件读写是怎么实现的.html">文件读写是怎么实现的</a><a href="../文章/Harness Engineering 是什么.html">Harness Engineering 是什么</a><div class="group">实现 Claude Code</div><a href="../文章/Coding Agent 的命令系统.html">Coding Agent 的命令系统</a><a href="../文章/Agent 循环的逐步输出.html">Agent 循环的逐步输出</a><a href="../文章/Agent 的错误处理与重试.html">Agent 的错误处理与重试</a><a href="../文章/持久化聊天记录.html">持久化聊天记录</a><a href="../文章/工具调用的权限检查.html">工具调用的权限检查</a><a href="../文章/auto 模式自动进行权限审批.html">auto 模式自动进行权限审批</a><a href="../文章/可靠的文件编辑工具.html">可靠的文件编辑工具</a><a href="../文章/用 @ 引用文件.html">用 @ 引用文件</a><a href="../文章/更灵活的上下文注入机制.html">更灵活的上下文注入机制</a><a href="../文章/让 Agent 主动向你提问.html">让 Agent 主动向你提问</a><a href="../文章/让 Agent 跟踪多步任务.html">让 Agent 跟踪多步任务</a><a href="../文章/给 Agent 加上长期记忆.html">给 Agent 加上长期记忆</a><a href="../文章/支持 rewind 回退对话和代码.html">支持 rewind 回退对话和代码</a><a href="../文章/支持 compact 压缩上下文.html">支持 compact 压缩上下文</a><a href="../文章/给 Agent 注册 MCP server.html">给 Agent 注册 MCP server</a><a href="../文章/让 Agent 在后台运行命令.html">让 Agent 在后台运行命令</a><a href="../文章/实现 Sub Agent 机制.html">实现 Sub Agent 机制</a><a href="../文章/让 Agent 监听外部事件.html">让 Agent 监听外部事件</a><a href="../文章/支持图片输入.html">支持图片输入</a><a href="../文章/渐进式加载 Skills.html">渐进式加载 Skills</a><div class="group">当前页面的章节</div><div id="left-sections"></div></aside><main><div class="source">原文存档 · <a href="https://labuladong.online/zh/ai-coding/claude-code/auto-memory/">查看原站</a></div><div class="algo-content prose max-w-[960px] mx-auto" data-docsearch-content="true"><div class="space-y-2 mb-8 pb-6 border-b border-border"><h1 class="algo-page-title scroll-m-20 tracking-tight">Claude Code 自动记忆系统</h1></div><div class="prose dark:prose-invert max-w-none"><div class="bg-purple-50 dark:bg-purple-950/40 text-purple-800 dark:text-purple-200 rounded-lg p-4 my-3"><div class="flex items-center gap-2 font-semibold mb-2 text-purple-900 dark:text-purple-100"><span class="text-purple-500 dark:text-purple-400"><svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"></path></svg></span>一句话总结</div><div class="prose prose-sm max-w-none [&amp;&gt;*:last-child]:mb-0"><p>Claude Code 会把你的偏好和项目经验记在 markdown 文件里，下次开新会话时自动放进上下文，所以用得越久，它越了解你的项目和习惯。</p></div></div>
+<p>用 Claude Code 在一个项目里干活时间长了，会发现一个有意思的现象：</p>
+<p>早期我得手把手告诉它「部署前要用 xxx 命令跑测试，然后用 xxx 命令部署，部署完之后用 xxx 命令查看日志」。但用了几周之后，我只要说一句「部署到线上」，它自己就知道完整的部署流程，连监控的命令都不用我提。</p>
+<p>这并不是模型变聪明了，而是 <strong>Claude Code 实现了一套记忆系统维护开发经验和用户的偏好</strong>。</p>
+<p>它会默默记录你的开发偏好、遇到过的问题，下次会话启动时这些东西就被自动注入回上下文，所以模型就拥有了长期的、持续更新的记忆。</p>
+<p><strong>不要小看这个能力，这种持久化记忆是成熟 AI 产品的关键能力，是用户忠诚度的核心</strong>。</p>
+<p>一个工具用熟了之后，它越来越懂你，你换个工具就得从头再教一遍：偏好、惯用命令、项目部署方式、遇到过的问题，全得重新讲。用户迁移到其他工具要付出较高的代价，用户粘性自然就高了。</p>
+<p>本文就拆解 Claude Code 看它是怎么实现的，挑出 5 条最值得借鉴的工程做法逐个讲，你以后自己写 Agent 时可以参考。</p>
+<h2 id="整体机制概览"><a aria-hidden="true" class="anchor-link" href="#整体机制概览" tabindex="-1"><span class="anchor-icon">¶</span></a>整体机制概览</h2>
+<p>讲细节之前先说清楚 auto memory 到底是什么。它不是一个特殊的工具，你不会看到类似 <code>memory_save</code> 这样的工具。</p>
+<p>它是一套机制，本质上就是两件事：<strong>写入记忆</strong>和<strong>读取记忆</strong>。这两件事听起来简单，细节上却很有讲究。</p>
+<p>比如什么内容适合作为记忆跨会话保留？记太多会浪费 token，记少了记忆系统就形同虚设了。</p>
+<p>还有，记忆怎么保存，以什么结构保存？什么时候读取记忆？记忆内容怎么注入到上下文？这些都需要仔细考虑。</p>
+<p>下面我们来看看 Claude Code 是怎么做的。</p>
+<div data-vip-content="true"><div class="mdx-content" data-mdx-ready="true"><h3 id="记忆存在哪"><a aria-hidden="true" class="anchor-link" href="#记忆存在哪" tabindex="-1"><span class="anchor-icon">¶</span></a>记忆存在哪</h3>
+<p>如何存储记忆内容，第一反应可能是用数据库？其实都不需要。Claude Code 的存储方案极其朴素，<strong>每条记忆就是一个 markdown 文件</strong>，存在本地用户目录里。</p>
+<p>举个例子，假设你的工作目录是：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>/Users/alice/code/awesome-app</span></span></code></pre></div></div>
+<p>那么 Claude Code 对应的 memory 目录就是：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>~/.claude/projects/-Users-alice-code-awesome-app/memory/</span></span></code></pre></div></div>
+<div class="bg-purple-50 dark:bg-purple-950/40 text-purple-800 dark:text-purple-200 rounded-lg p-4 my-3"><div class="flex items-center gap-2 font-semibold mb-2 text-purple-900 dark:text-purple-100"><span class="text-purple-500 dark:text-purple-400"><svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"></path></svg></span>重要</div><div class="prose prose-sm max-w-none [&amp;&gt;*:last-child]:mb-0"><p>Claude Code 基于项目绝对路径生成记忆目录的路径，虽然简单实用，但有个问题：</p><p><strong>如果你修改了项目路径上任意目录的名字，或者移动了项目目录，Claude Code 会把它当成一个没有任何记忆的新项目</strong>。只能手动修改 <code>~/.claude/projects/</code> 下的记忆目录名，才能找回记忆。</p></div></div>
+<p>走进这个目录看一下，里面长这样：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>~/.claude/projects/-Users-alice-code-awesome-app/memory/</span></span>
+<span class="line"><span>├── MEMORY.md</span></span>
+<span class="line"><span>├── user_role.md</span></span>
+<span class="line"><span>├── feedback_run_tests.md</span></span>
+<span class="line"><span>├── reference_deploy_dashboard.md</span></span>
+<span class="line"><span>└── project_login_refactor.md</span></span></code></pre></div></div>
+<p>目录里 <code>MEMORY.md</code> 比较特殊，它不是记忆本体，而是一份扁平的索引清单，每一行指向一个真正的记忆文件。它大概长这样：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span># Project Memory</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>## 开发流程</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>- [改完代码要跑测试](feedback_run_tests.md) — 修改后运行 `npm run test`，新功能同步加测试</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>## 用户身份</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>- [编程初学者](user_role.md) — 用户是编程初学者，解释技术概念要从基础讲起</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>## 项目背景</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>- [登录功能重构](project_login_refactor.md) — 因为要使用新的技术栈，所以需要重构登录功能</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>## 外部资源</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>- [部署监控页面](reference_deploy_dashboard.md) — 在 Grafana 上看服务状态</span></span></code></pre></div></div>
+<p>每行格式固定为 标题和链接 + 一句话描述，按主题用 <code>##</code> 分组。</p>
+<p>模型每轮对话都能看到这份索引，所以它一上来就知道「自己手头有哪些主题的记忆」，需要细节的话再去翻对应文件。</p>
+<p><code>MEMORY.md</code> 索引指向的每个 <code>.md</code> 记忆文件由两部分组成：顶部用 YAML frontmatter 标元信息（<code>name</code> / <code>description</code> / <code>type</code>），下面是 markdown 正文，写记忆本体。</p>
+<p>比如目录例子里的 <code>user_role.md</code> 可能长这样：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>---</span></span>
+<span class="line"><span>name: 编程初学者</span></span>
+<span class="line"><span>description: 用户是编程初学者，解释技术概念要从基础讲起</span></span>
+<span class="line"><span>type: user</span></span>
+<span class="line"><span>---</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>用户刚开始学编程，对很多基础概念还不熟悉。回答时多举具体例子，少用术语，必要时把代码逐行注释清楚，不要直接甩一段复杂代码过去。</span></span></code></pre></div></div>
+<p>frontmatter 里只有 3 个字段：</p>
+<ul>
+<li><code>name</code>：记忆标题，写到 MEMORY.md 索引里给人看的</li>
+<li><code>description</code>：一句话摘要，召回记忆时会看这一行决定要不要把正文注入上下文</li>
+<li><code>type</code>：4 种值之一（user / feedback / project / reference），决定这条记忆属于哪一类</li>
+</ul>
+<p>正文格式没硬性要求，写成普通 markdown 就行。不过 feedback 和 project 类型的记忆有一套约定的正文结构，下面会专门讲。</p>
+<h3 id="写入记忆"><a aria-hidden="true" class="anchor-link" href="#写入记忆" tabindex="-1"><span class="anchor-icon">¶</span></a>写入记忆</h3>
+<p>Claude Code 什么时候会写入记忆文件？<strong>完全靠 system prompt 注入的一段指令来驱动</strong>。</p>
+<p>每次启动 Claude Code 时，系统都会把这段指令拼到 system prompt 里，告诉模型有哪个目录可以读写、什么时候该往里写。</p>
+<p>Prompt 的内容大致长这样：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span># auto memory</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>You have a persistent, file-based memory system at `/.../memory/`.</span></span>
+<span class="line"><span>This directory already exists — write to it directly with the Write</span></span>
+<span class="line"><span>tool (do not run mkdir or check for its existence).</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>You should build up this memory system over time so that future</span></span>
+<span class="line"><span>conversations can have a complete picture of who the user is, how</span></span>
+<span class="line"><span>they'd like to collaborate with you, what behaviors to avoid or</span></span>
+<span class="line"><span>repeat, and the context behind the work the user gives you.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>## Types of memory</span></span>
+<span class="line"><span>&lt;types&gt;</span></span>
+<span class="line"><span>  &lt;type&gt;</span></span>
+<span class="line"><span>    &lt;name&gt;user&lt;/name&gt;</span></span>
+<span class="line"><span>    &lt;description&gt;Contain information about the user's role, goals,</span></span>
+<span class="line"><span>      responsibilities, and knowledge...&lt;/description&gt;</span></span>
+<span class="line"><span>    &lt;when_to_save&gt;When you learn any details about the user's role,</span></span>
+<span class="line"><span>      preferences, responsibilities, or knowledge&lt;/when_to_save&gt;</span></span>
+<span class="line"><span>    &lt;how_to_use&gt;...&lt;/how_to_use&gt;</span></span>
+<span class="line"><span>    &lt;examples&gt;...&lt;/examples&gt;</span></span>
+<span class="line"><span>  &lt;/type&gt;</span></span>
+<span class="line"><span>  &lt;type&gt;&lt;name&gt;feedback&lt;/name&gt; ...&lt;/type&gt;</span></span>
+<span class="line"><span>  &lt;type&gt;&lt;name&gt;project&lt;/name&gt; ...&lt;/type&gt;</span></span>
+<span class="line"><span>  &lt;type&gt;&lt;name&gt;reference&lt;/name&gt; ...&lt;/type&gt;</span></span>
+<span class="line"><span>&lt;/types&gt;</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>## What NOT to save in memory</span></span>
+<span class="line"><span>- Code patterns, conventions, architecture, file paths, or project</span></span>
+<span class="line"><span>  structure — these can be derived by reading the current project state.</span></span>
+<span class="line"><span>- Git history, recent changes — `git log` / `git blame` are authoritative.</span></span>
+<span class="line"><span>- Debugging solutions or fix recipes — the fix is in the code.</span></span>
+<span class="line"><span>- Anything already documented in CLAUDE.md files.</span></span>
+<span class="line"><span>- Ephemeral task details: in-progress work, temporary state...</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>## How to save memories</span></span>
+<span class="line"><span>**Step 1** — write the memory to its own file (e.g., `user_role.md`,</span></span>
+<span class="line"><span>`feedback_testing.md`) using this frontmatter format:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>  ---</span></span>
+<span class="line"><span>  name: {{memory name}}</span></span>
+<span class="line"><span>  description: {{one-line description — be specific}}</span></span>
+<span class="line"><span>  type: {{user, feedback, project, reference}}</span></span>
+<span class="line"><span>  ---</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>  {{memory content — for feedback/project types, structure as:</span></span>
+<span class="line"><span>  rule/fact, then **Why:** and **How to apply:** lines}}</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>**Step 2** — add a pointer to that file in `MEMORY.md` (an index,</span></span>
+<span class="line"><span>not a memory): `- [Title](file.md) — one-line hook`</span></span></code></pre></div></div>
+<p>这段指令把模型该做的事写得很细：</p>
+<ul>
+<li>记忆目录在哪、目录已建好（不必 ls 或 mkdir 确认，这是为了避免模型把回合数浪费在反复确认目录上）</li>
+<li>记忆只能是 4 种固定类型（<code>user</code> / <code>feedback</code> / <code>project</code> / <code>reference</code>），每种类型都附了 <code>when_to_save</code>、<code>how_to_use</code>、<code>examples</code> 三块说明</li>
+<li>显式列出什么不该记：代码风格、架构、git 历史这些读源码就能知道的内容不要存</li>
+<li>每条记忆写成独立的 markdown 文件，同时还要在 <code>MEMORY.md</code> 索引里加一行</li>
+</ul>
+<p>模型在对话过程中如果触发了上面任何一个 <code>when_to_save</code> 条件（比如你纠正了它一个错误习惯、或者透露了某个项目背景），就直接用平时改代码的 Write 工具把 markdown 写到目录里。</p>
+<p>当然，有时候模型可能会忘记记录，Claude Code 还有一个兜底的后台复查机制，后面会讲。</p>
+<h3 id="读取记忆"><a aria-hidden="true" class="anchor-link" href="#读取记忆" tabindex="-1"><span class="anchor-icon">¶</span></a>读取记忆</h3>
+<p>读取分两层：</p>
+<p><strong>第一层是 <code>MEMORY.md</code> 索引</strong>。<code>MEMORY.md</code> 是一份「全局目录」，每条记忆只占一行：标题 + 一句摘要。</p>
+<p>这个索引会拼接到上面那段 system prompt 的末尾，每轮对话都全量注入，让模型先有个「自己有哪些主题的记忆」的全局印象，但还看不到具体内容。</p>
+<p><strong>第二层是记忆原文的按需召回</strong>。每次你发新消息时，系统会扫一遍 memory 目录，把每个文件的 frontmatter 摘要凑成清单，<strong>单独起一个线程请求大模型</strong>，把清单和你当前的问题丢过去，让模型挑出最多 5 个最相关的文件名，输出格式锁成 JSON 避免模型胡说。</p>
+<p>挑中的记忆随后被读出来，作为附加消息插到你的真实消息前面。</p>
+<p>注意挑选这一步只看 frontmatter 不读全文，开销很小。分两层的好处是省 token，记忆积累多了也不会每轮都全量注入。</p>
+<p>被注入后模型实际看到的 messages 数组大概长这样：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  # ... 历史消息 ...</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  # ↓ 召回的记忆 1：被包成一条独立的 user message</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    role: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'user'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    isMeta: true,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    content:</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">      '&lt;system-reminder&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">\n</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> +</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">      'Memory (saved 3 days ago): /path/feedback_run_tests.md:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">\n\n</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> +</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">      '---</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">\n</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> +</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">      'name: 改完代码要跑测试</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">\n</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> +</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">      'description: 修改代码后需要跑 npm run test:run</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">\n</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> +</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">      'type: feedback</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">\n</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> +</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">      '---</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">\n\n</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> +</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">      '修改代码后必须运行 `npm run test:run` 验证...</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">\n</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> +</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">      '&lt;/system-reminder&gt;'</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  # ↓ 召回的记忆 2</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    role: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'user'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    isMeta: true,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    content: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'&lt;system-reminder&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">\n</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">Memory (saved 2 days ago): ...&lt;/system-reminder&gt;'</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  # ↓ 这才是你真正输入的那条</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  { role: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'user'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, content: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'部署到线上'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]</span></span></code></pre></div></div>
+<p>几个关键点解释一下：</p>
+<ul>
+<li>每条召回的记忆是一条独立 user message，插在用户实际输入的消息前面。</li>
+<li><code>&lt;system-reminder&gt;</code> 标签是给模型读的：让模型在文本层面识别「这段是系统注入的提示，不是用户当下的指令」，避免把记忆内容当作用户要它执行的话</li>
+<li><code>Memory (saved 3 days ago): &lt;path&gt;:</code> 是记忆消息的开头，带相对时间提示模型这条记忆有多旧，方便它判断要不要先验证再使用</li>
+</ul>
+<p>所以你跟 Agent 说「部署到线上」时，过去积累的部署偏好、遇到过的问题全都自动出现在它的上下文里，看起来就像它「记得」一样。</p>
+<p><strong>从工程视角看，记忆不过是一组本地 markdown 文件，加上一套「模型自动判断要记什么、用户提问时自动注入相关记忆」的机制</strong>。</p>
+<div class="bg-gray-100 dark:bg-gray-800/50 text-gray-700 dark:text-gray-300 rounded-lg p-4 my-3"><div class="flex items-center gap-2 font-semibold mb-2 text-gray-800 dark:text-gray-200"><span class="text-gray-500 dark:text-gray-400"><svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" fill-rule="evenodd"></path></svg></span>提示</div><div class="prose prose-sm max-w-none [&amp;&gt;*:last-child]:mb-0"><p>仅仅就是自动把记忆内容注入上下文，就能让用户感觉 Agent 越用越好用，是不是很简单？</p><p>所以 <span class="inline-flex items-baseline"><a href="https://labuladong.online/zh/ai-coding/basics/llm-and-agent/">LLM 和 Agent 的核心原理</a></span> 里说了，Agent 没啥神秘的，无非就是在 LLM 的上下文里做文章。</p></div></div>
+<p>理解了这个大致原理，剩下的全是工程细节：哪些内容值得记、写入怎么保证不漏不重、过期记忆怎么标记、积累多了怎么合并。</p>
+<p>下面就一个一个展开看看 Claude Code 是如何处理的。</p>
+<h2 id="哪些东西该记哪些不该记"><a aria-hidden="true" class="anchor-link" href="#哪些东西该记哪些不该记" tabindex="-1"><span class="anchor-icon">¶</span></a>哪些东西该记，哪些不该记</h2>
+<p>存储位置和目录结构上面概览说过了，这一节专门讲下记忆该记什么、不该记什么，这是整套系统最值得借鉴的设计。</p>
+<p>Claude Code 把记忆归为 4 类，也就是 md 文件中的 <code>type</code> 字段：</p>
+<ul>
+<li><strong>user</strong>：用户身份、目标、偏好、知识背景（比如用户是编程初学者，刚上手 Python 项目）</li>
+<li><strong>feedback</strong>：用户对工作方式的纠正或确认（比如代码注释要用中文编写）</li>
+<li><strong>project</strong>：项目当前在做什么、为什么做（比如最近在开发一个什么新功能，或者在解决一个什么 bug）</li>
+<li><strong>reference</strong>：外部系统的引用（比如「项目 API 文档在 <code>https://api.example.com/docs</code>」、「Bug 列表在 GitHub Issues 上」）</li>
+</ul>
+<p>feedback 和 project 类型的正文还规定了固定结构：「规则/事实 + <strong>Why:</strong> + <strong>How to apply:</strong>」三段。这个结构是 system prompt 里专门约束的，比如 feedback 类型对应的指令是这样写的：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>&lt;body_structure&gt;Lead with the rule itself, then a **Why:** line</span></span>
+<span class="line"><span>(the reason the user gave — often a past incident or strong</span></span>
+<span class="line"><span>preference) and a **How to apply:** line (when/where this guidance</span></span>
+<span class="line"><span>kicks in). Knowing *why* lets you judge edge cases instead of</span></span>
+<span class="line"><span>blindly following the rule.&lt;/body_structure&gt;</span></span></code></pre></div></div>
+<p>按这个要求写出来，一条 feedback 记忆就长这样：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>---</span></span>
+<span class="line"><span>name: 改完代码要跑测试</span></span>
+<span class="line"><span>description: 修改代码后需要跑 `npm run test`，新功能要同步加测试</span></span>
+<span class="line"><span>type: feedback</span></span>
+<span class="line"><span>---</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>修改代码后必须运行 `npm run test` 验证，新增功能要同步补充测试用例。</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>**Why:** 用户在 PR review 里强调过这一点，原因是有一次背景 agent 改完直接交付，结果 CI 失败了。</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>**How to apply:** `src/` 下任何 `.ts` 文件被改动后，都要跑一次测试。</span></span></code></pre></div></div>
+<p><code>Why:</code> 这一行的设计意图很关键：记下「为什么」才能在边界 case 里判断这条规则该不该应用，而不是死板照搬。</p>
+<p>比如「代码注释用中文写」配上 Why「用户自己的母语是中文，个人项目没必要用英文」。下次模型要给一段开源项目的代码加注释时，根据 Why 能判断出「这次面向的是国际读者，应该用英文」，而不是盲目套规则。</p>
+<p>这 4 种类型有一个共同特点：<strong>都是从代码、git log、CLAUDE.md 推导不出来的东西</strong>。</p>
+<p>代码风格、架构、git 历史这些用 grep / git log / 读 CLAUDE.md 就能拿到，存到 memory 反而是噪音，挤占召回名额。</p>
+<p>在 System Prompt 里还专门强调了一句：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>These exclusions apply even when the user explicitly asks to</span></span>
+<span class="line"><span>save. If they ask you to save a PR list or activity summary,</span></span>
+<span class="line"><span>ask what was *surprising* or *non-obvious* about it — that is</span></span>
+<span class="line"><span>the part worth keeping.</span></span></code></pre></div></div>
+<p>即使用户主动要求「把这次的 PR 列表记一下」「把今天的活动总结记一下」，模型也不能照单全收，而是要反问「这里面有什么是意外的、非显然的」，只把那部分记到 memory 里面。</p>
+<p>因为 memory 不是日志、不是「记录发生了什么」，而是「记录可以指导未来行为的、不能从其他地方推断出来的事实」。</p>
+<p>PR 列表、活动总结本身在 git log、issue 列表里已经能查到，再塞进 memory 就是浪费，把真正有用的偏好和经验淹没。这条边界一旦守不住，memory 就会变成无用信息的垃圾场。</p>
+<h2 id="前台写入和后台复查"><a aria-hidden="true" class="anchor-link" href="#前台写入和后台复查" tabindex="-1"><span class="anchor-icon">¶</span></a>前台写入和后台复查</h2>
+<p>接下来的问题是：什么时候写记忆？谁来写？</p>
+<p>最容易想到的方案是给主对话装一个工具，让模型自己判断「这值得记」然后调工具。问题是模型不一定会主动调，你和它聊得起劲，它顾不上停下来记笔记。</p>
+<p>Claude Code 的方案是开两条通道并行写：<strong>一是在主对话直接写 memory，二是后台 agent 复查这一轮有没有漏记的</strong>。</p>
+<p>在和用户交互的主对话中，有 system prompt 引导，模型在他觉得有必要或者用户明确要求「把 XXX 记一下」的时候，会主动写入 memory。</p>
+<p>但完全靠主模型自觉肯定不够保险，万一它聊嗨了忘了记呢？于是有了第二条通道。</p>
+<p>每轮对话结束后，Claude Code 会启动一个后台 agent 去复查这一轮有没有该记的内容。</p>
+<p>这个后台 agent 走的是 <span class="inline-flex items-baseline"><a href="https://labuladong.online/zh/ai-coding/basics/fork-agent/">Fork Agent</a></span> 机制：把主对话的 messages 数组完整复刻一份当起点，末尾追加一条「抽取记忆」的指令跑一次。</p>
+<p>这样做的好处是能共享主对话的 <span class="inline-flex items-baseline"><a href="https://labuladong.online/zh/ai-coding/basics/messages-and-tokens/">prompt cache</a></span>，把复查任务的成本压到接近零。</p>
+<p>后台 agent 是在后台静默执行的，它只负责把记忆文件保存起来，不会影响当前用户的对话，所以从用户视角看，完全无感。</p>
+<h2 id="用相对时间描述记忆的新鲜度"><a aria-hidden="true" class="anchor-link" href="#用相对时间描述记忆的新鲜度" tabindex="-1"><span class="anchor-icon">¶</span></a>用相对时间描述记忆的新鲜度</h2>
+<p>记忆积累久了一定会过期，如果把已经过期的、不准确的记忆内容注入到模型上下文，可能会误导模型做出错误的决策。</p>
+<p>你 3 个月前告诉 Claude Code「我们用 webpack 打包」，后来切到 vite 了，但 memory 里那条还在。模型怎么知道这条已经不可信？</p>
+<p>最直接的办法是给每条记忆加时间戳。但 Claude Code 没用类似 <code>2026-03-23</code> 这种结构化时间，注入进 prompt 时用的是自然语言：</p>
+<p>刚写的记忆显示成 <code>today</code>，昨天写的显示成 <code>yesterday</code>，更久之前就显示成类似 <code>47 days ago</code> 这种相对天数。</p>
+<p>为什么这样做？<strong>因为模型对日期算术不敏感，看到 <code>2026-03-23</code> 它不会自动觉得「这是几个月前的」，但看到 <code>47 days ago</code> 就更容易判断这条记忆已经比较旧了</strong>。</p>
+<p>而且超过 1 天的记忆在注入时还会带一段额外警告：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>This memory is ${d} days old. Memories are point-in-time observations, not live state — claims about code behavior or file:line citations may be outdated. Verify against current code before asserting as fact.</span></span></code></pre></div></div>
+<p><code>${d}</code> 是实际天数，注入时会被替换成具体数字。大致意思是：「这条记忆已经 N 天了，不是实时状态，里面对代码行为、对文件行号的引用可能已经过期。在把它当事实陈述出去之前，先核对一下当前代码。」</p>
+<p>system prompt 里还专门叮嘱模型：记忆里提到的文件路径要先检查是否存在，函数名要先 grep，别拿 memory 里的旧信息直接当事实回答用户：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>## Before recommending from memory</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>A memory that names a specific function, file, or flag is a claim</span></span>
+<span class="line"><span>that it existed *when the memory was written*. It may have been</span></span>
+<span class="line"><span>renamed, removed, or never merged. Before recommending it:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>- If the memory names a file path: check the file exists.</span></span>
+<span class="line"><span>- If the memory names a function or flag: grep for it.</span></span>
+<span class="line"><span>- If the user is about to act on your recommendation (not just</span></span>
+<span class="line"><span>  asking about history), verify first.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>"The memory says X exists" is not the same as "X exists now."</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>A memory that summarizes repo state (activity logs, architecture</span></span>
+<span class="line"><span>snapshots) is frozen in time. If the user asks about *recent* or</span></span>
+<span class="line"><span>*current* state, prefer `git log` or reading the code over recalling</span></span>
+<span class="line"><span>the snapshot.</span></span></code></pre></div></div>
+<p>这段比新鲜度警告更具体：直接告诉模型「记忆里提到 X 不等于 X 现在还存在」，并把验证动作拆成两条可执行的指令，文件路径要 check、函数名要 grep。</p>
+<h2 id="后台定期合并防止记忆碎片化"><a aria-hidden="true" class="anchor-link" href="#后台定期合并防止记忆碎片化" tabindex="-1"><span class="anchor-icon">¶</span></a>后台定期合并，防止记忆碎片化</h2>
+<p>最后一个问题是记忆膨胀，主要有两种表现。</p>
+<p><strong>一是 MEMORY.md 索引会越来越长</strong>。索引每轮都全量注入，一旦失控 token 浪费很大，所以它有硬上限 200 行 + 25KB，超过任一限制就自动截断并附一段警告：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>WARNING: MEMORY.md is 280 lines (limit: 200). Only part of it was loaded. Keep index entries to one line under ~200 chars; move detail into topic files.</span></span></code></pre></div></div>
+<p>这段警告每轮都跟 <code>MEMORY.md</code> 一起注入回模型上下文，模型看到索引超限就会在后续合并任务里把超长内容下沉到 topic 文件。</p>
+<p><strong>二是随手记会自然碎片化</strong>。A 会话写了一条「跟我说话用中文」，B 会话写了一条「代码注释也用中文」，C 会话又写了一条「commit 信息也用中文」。三条说的是同一件事（这个用户什么都希望用中文），但散在不同文件里。</p>
+<p>时间长了 <code>MEMORY.md</code> 撑不下，topic 文件也越来越多。Claude Code 用一个定期合并机制处理这两个问题，这个机制有个生动的名字叫 <strong>autoDream</strong>，意思是趁你不忙时让 agent 自己回顾、整理记忆，和人睡觉时大脑整理记忆是一回事。</p>
+<p>autoDream 合并记忆主要分 4 个阶段：</p>
+<ol>
+<li><strong>盘点</strong>：<code>ls</code> 当前 memory 目录，读 <code>MEMORY.md</code>，扫一眼现有 topic 文件，先搞清楚有啥</li>
+<li><strong>收集</strong>：看看哪些已有记忆和当前代码状态矛盾，必要时可以去翻会话历史文件，确定哪些记忆需要优化</li>
+<li><strong>合并</strong>：把同主题的多个文件合并、把相对日期改成绝对日期、删掉已经过期的记忆</li>
+<li><strong>修剪</strong>：让 <code>MEMORY.md</code> 保持在 200 行 + ~25KB 的目标内</li>
+</ol>
+<p>第 3 阶段里特别值得拎出来说的是「相对日期改绝对日期」：你写记忆时随手写「一周后准备做 XXX」，过几天这个「一周后」就完全不知道是哪天了。所以合并阶段要把这种自然语言描述的时间改成绝对日期，避免歧义。</p>
+<h2 id="总结"><a aria-hidden="true" class="anchor-link" href="#总结" tabindex="-1"><span class="anchor-icon">¶</span></a>总结</h2>
+<p>回到开头那个体验：为什么我用熟了 Claude Code，跟它说一句「部署到线上」它就懂？</p>
+<p>因为 Claude Code 在背后干了几件事：</p>
+<ul>
+<li>
+<p>用 markdown 文件维护了一套轻量的记忆系统，并结合 system prompt 和双通道写入机制自动记录有价值的记忆。</p>
+</li>
+<li>
+<p><code>MEMORY.md</code> 全文注入 System Prompt 做记忆索引，同时每次用户对话时会自动注入相关的记忆内容，让模型在对话中随时获取记忆内容。</p>
+</li>
+<li>
+<p>记录记忆的记录时间，提醒模型记忆的时效性。同时定期在后台清理、优化记忆文件，防止记忆碎片化。</p>
+</li>
+</ul>
+<p>每条单看都不复杂，加在一起就是工业级 Agent 该有的长期记忆。</p>
+<p>Claude Code 的这套实现只是一个版本，现在主流 agent 几乎都自带长期记忆系统，存储位置、写入时机、召回策略各家都不一样，下一篇我会拆 Codex 是怎么做的，看它和 Claude Code 在哪些工程取舍上分了岔。</p>
+<p>往更远看，agent 的记忆正在被「下沉」成一层独立的基础设施。</p>
+<p>GitHub 上 <a href="https://github.com/mem0ai/mem0" rel="noopener" target="_blank">mem0<svg aria-hidden="true" class="lucide lucide-external-link inline-block h-3 w-3 ml-0.5 -translate-y-px opacity-60" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></a>（5.5w+ stars，定位就是 Universal memory layer for AI Agents）和 <a href="https://github.com/letta-ai/letta" rel="noopener" target="_blank">Letta<svg aria-hidden="true" class="lucide lucide-external-link inline-block h-3 w-3 ml-0.5 -translate-y-px opacity-60" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></a>（2.2w+ stars）这类项目都在做同一件事：把记忆从「某个工具的内部能力」剥离成「跨工具的共享层」。一份属于用户自己的记忆，应该能被任何 agent 读写，而不是被锁在单一工具里。</p>
+<p>如果这件事做成了，AI 工具的竞争就不再围着「我能不能记住用户」转，而是回到「谁能更好地利用这份共享记忆」上。</p></div></div></div><div data-article-end="true"></div></div></main></body></html>

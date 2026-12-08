@@ -1,0 +1,12 @@
+com\example\shopping\controller\GlobalExceptionHandler.class
+com\example\shopping\controller\OrderController.class
+com\example\shopping\entity\Order.class
+com\example\shopping\aspect\AuthorizationAspect.class
+com\example\shopping\controller\ProductController.class
+com\example\shopping\service\ProductService.class
+com\example\shopping\entity\Product.class
+com\example\shopping\service\OrderService.class
+com\example\shopping\aspect\ValidationAspect.class
+com\example\shopping\aspect\PerformanceAspect.class
+com\example\shopping\ShoppingApplication.class
+com\example\shopping\aspect\LoggingAspect.class

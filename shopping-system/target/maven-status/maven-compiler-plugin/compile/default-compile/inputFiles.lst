@@ -1,0 +1,12 @@
+D:\大三上\shopping-system\src\main\java\com\example\shopping\aspect\AuthorizationAspect.java
+D:\大三上\shopping-system\src\main\java\com\example\shopping\aspect\LoggingAspect.java
+D:\大三上\shopping-system\src\main\java\com\example\shopping\aspect\PerformanceAspect.java
+D:\大三上\shopping-system\src\main\java\com\example\shopping\aspect\ValidationAspect.java
+D:\大三上\shopping-system\src\main\java\com\example\shopping\controller\GlobalExceptionHandler.java
+D:\大三上\shopping-system\src\main\java\com\example\shopping\controller\OrderController.java
+D:\大三上\shopping-system\src\main\java\com\example\shopping\controller\ProductController.java
+D:\大三上\shopping-system\src\main\java\com\example\shopping\entity\Order.java
+D:\大三上\shopping-system\src\main\java\com\example\shopping\entity\Product.java
+D:\大三上\shopping-system\src\main\java\com\example\shopping\service\OrderService.java
+D:\大三上\shopping-system\src\main\java\com\example\shopping\service\ProductService.java
+D:\大三上\shopping-system\src\main\java\com\example\shopping\ShoppingApplication.java

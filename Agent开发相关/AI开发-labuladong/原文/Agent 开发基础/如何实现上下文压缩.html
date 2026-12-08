@@ -1,0 +1,213 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>如何实现上下文压缩 · 原文存档</title><link rel="stylesheet" href="../存档样式.css"></head><body><aside><a class="home" href="../../index.html">← 本地目录</a><h2>本章导读</h2><a href="../本章导读/本章导读.html">本章导读</a><h2>核心概念串讲</h2><a href="../核心概念串讲/LLM 和 Agent 的核心术语和原理.html">LLM 和 Agent 的核心术语和原理</a><a href="../核心概念串讲/如何调用 LLM 接口.html">如何调用 LLM 接口</a><a href="../核心概念串讲/上下文是什么？token 怎么计费？.html">上下文是什么？token 怎么计费？</a><h2>AI 工具使用技巧</h2><a href="../AI 工具使用技巧/用 Codex 还是 Claude Code？.html">用 Codex 还是 Claude Code？</a><a href="../AI 工具使用技巧/安装使用 Claude Code.html">安装使用 Claude Code</a><a href="../AI 工具使用技巧/安装使用 Codex.html">安装使用 Codex</a><a href="../AI 工具使用技巧/安装使用 OpenClaw.html">安装使用 OpenClaw</a><a href="../AI 工具使用技巧/AI 编程的基本常识.html">AI 编程的基本常识</a><a href="../AI 工具使用技巧/Claude Code 的常用技巧.html">Claude Code 的常用技巧</a><a href="../AI 工具使用技巧/你的聊天记录存在哪.html">你的聊天记录存在哪</a><a href="../AI 工具使用技巧/用 Hooks 给 Claude Code 加规矩.html">用 Hooks 给 Claude Code 加规矩</a><a href="../AI 工具使用技巧/_goal 命令：给 Agent 设定目标.html">/goal 命令：给 Agent 设定目标</a><a href="../AI 工具使用技巧/Sub Agent：上下文管理的艺术.html">Sub Agent：上下文管理的艺术</a><a href="../AI 工具使用技巧/Fork Agent：共享上下文的艺术.html">Fork Agent：共享上下文的艺术</a><a href="../AI 工具使用技巧/用 Skills 定制你的 AI 工作流.html">用 Skills 定制你的 AI 工作流</a><h2>LLM 开发基础</h2><a href="../LLM 开发基础/LLM 是怎么预测下一个 token 的.html">LLM 是怎么预测下一个 token 的</a><a href="../LLM 开发基础/用 Ollama 在本地运行大模型.html">用 Ollama 在本地运行大模型</a><a href="../LLM 开发基础/看懂 Hugging Face 和模型文件.html">看懂 Hugging Face 和模型文件</a><a href="../LLM 开发基础/Tensor 的常用操作.html">Tensor 的常用操作</a><a href="../LLM 开发基础/动手跑通 LLM 推理的全流程.html">动手跑通 LLM 推理的全流程</a><a href="../LLM 开发基础/动手用 LoRA 微调模型.html">动手用 LoRA 微调模型</a><h2>ML &amp; LLM 算法</h2><a href="../ML &amp; LLM 算法/机器学习的基本概念.html">机器学习的基本概念</a><a href="../ML &amp; LLM 算法/什么是拟合.html">什么是拟合</a><a href="../ML &amp; LLM 算法/最小二乘法.html">最小二乘法</a><a href="../ML &amp; LLM 算法/梯度下降.html">梯度下降</a><a href="../ML &amp; LLM 算法/局部最优与全局最优.html">局部最优与全局最优</a><a href="../ML &amp; LLM 算法/过拟合与泛化.html">过拟合与泛化</a><a href="../ML &amp; LLM 算法/二分类问题：逻辑回归.html">二分类问题：逻辑回归</a><a href="../ML &amp; LLM 算法/实战：逻辑回归识别涂鸦.html">实战：逻辑回归识别涂鸦</a><a href="../ML &amp; LLM 算法/分类模型的评估.html">分类模型的评估</a><a href="../ML &amp; LLM 算法/多分类问题：Softmax 回归.html">多分类问题：Softmax 回归</a><a href="../ML &amp; LLM 算法/K 近邻算法.html">K 近邻算法</a><a href="../ML &amp; LLM 算法/实战：KNN 识别手写数字.html">实战：KNN 识别手写数字</a><a href="../ML &amp; LLM 算法/K-Means 聚类.html">K-Means 聚类</a><a href="../ML &amp; LLM 算法/实战：K-Means 颜色量化.html">实战：K-Means 颜色量化</a><a href="../ML &amp; LLM 算法/模拟退火算法.html">模拟退火算法</a><h2>Agent 开发基础</h2><a href="../Agent 开发基础/动手实现一个 AI 聊天机器人.html">动手实现一个 AI 聊天机器人</a><a href="../Agent 开发基础/动手实现一个 RAG 问答机器人.html">动手实现一个 RAG 问答机器人</a><a href="../Agent 开发基础/RAG 原理和使用场景.html">RAG 原理和使用场景</a><a href="../Agent 开发基础/动手实现一个 Coding Agent.html">动手实现一个 Coding Agent</a><a href="../Agent 开发基础/用 Agent SDK 简化开发.html">用 Agent SDK 简化开发</a><a href="../Agent 开发基础/其他主流 Agent SDK 对比.html">其他主流 Agent SDK 对比</a><a href="../Agent 开发基础/给 Agent 加上可观测性.html">给 Agent 加上可观测性</a><a href="../Agent 开发基础/详解 LLM API 的流式响应模式.html">详解 LLM API 的流式响应模式</a><a href="../Agent 开发基础/Workflow vs Agent.html">Workflow vs Agent</a><a href="../Agent 开发基础/动手开发 MCP 工具.html">动手开发 MCP 工具</a><a href="../Agent 开发基础/拆解 MCP 通信协议.html">拆解 MCP 通信协议</a><a href="../Agent 开发基础/Claude Code 抓包分析工具.html">Claude Code 抓包分析工具</a><a href="../Agent 开发基础/给 Claude Code 发一句 Hi 会发生什么.html">给 Claude Code 发一句 Hi 会发生什么</a><a href="../Agent 开发基础/System Prompt 应该怎么写.html">System Prompt 应该怎么写</a><a class="current" href="../Agent 开发基础/如何实现上下文压缩.html">如何实现上下文压缩</a><a href="../Agent 开发基础/Claude Code 自动记忆系统.html">Claude Code 自动记忆系统</a><a href="../Agent 开发基础/Codex 自动记忆系统.html">Codex 自动记忆系统</a><a href="../Agent 开发基础/mem0 记忆库的实现思路.html">mem0 记忆库的实现思路</a><a href="../Agent 开发基础/Zep 记忆系统的实现思路.html">Zep 记忆系统的实现思路</a><a href="../Agent 开发基础/权限检查是怎么实现的.html">权限检查是怎么实现的</a><a href="../Agent 开发基础/Plan Mode 是怎么实现的.html">Plan Mode 是怎么实现的</a><a href="../Agent 开发基础/文件读写是怎么实现的.html">文件读写是怎么实现的</a><a href="../Agent 开发基础/Harness Engineering 是什么.html">Harness Engineering 是什么</a><h2>实现 Claude Code</h2><a href="../实现 Claude Code/Coding Agent 的命令系统.html">Coding Agent 的命令系统</a><a href="../实现 Claude Code/Agent 循环的逐步输出.html">Agent 循环的逐步输出</a><a href="../实现 Claude Code/Agent 的错误处理与重试.html">Agent 的错误处理与重试</a><a href="../实现 Claude Code/持久化聊天记录.html">持久化聊天记录</a><a href="../实现 Claude Code/工具调用的权限检查.html">工具调用的权限检查</a><a href="../实现 Claude Code/auto 模式自动进行权限审批.html">auto 模式自动进行权限审批</a><a href="../实现 Claude Code/可靠的文件编辑工具.html">可靠的文件编辑工具</a><a href="../实现 Claude Code/用 @ 引用文件.html">用 @ 引用文件</a><a href="../实现 Claude Code/更灵活的上下文注入机制.html">更灵活的上下文注入机制</a><a href="../实现 Claude Code/让 Agent 主动向你提问.html">让 Agent 主动向你提问</a><a href="../实现 Claude Code/让 Agent 跟踪多步任务.html">让 Agent 跟踪多步任务</a><a href="../实现 Claude Code/给 Agent 加上长期记忆.html">给 Agent 加上长期记忆</a><a href="../实现 Claude Code/支持 rewind 回退对话和代码.html">支持 rewind 回退对话和代码</a><a href="../实现 Claude Code/支持 compact 压缩上下文.html">支持 compact 压缩上下文</a><a href="../实现 Claude Code/给 Agent 注册 MCP server.html">给 Agent 注册 MCP server</a><a href="../实现 Claude Code/让 Agent 在后台运行命令.html">让 Agent 在后台运行命令</a><a href="../实现 Claude Code/实现 Sub Agent 机制.html">实现 Sub Agent 机制</a><a href="../实现 Claude Code/让 Agent 监听外部事件.html">让 Agent 监听外部事件</a><a href="../实现 Claude Code/支持图片输入.html">支持图片输入</a><a href="../实现 Claude Code/渐进式加载 Skills.html">渐进式加载 Skills</a></aside><main><div class="source">原文存档 · <a href="https://labuladong.online/zh/ai-coding/claude-code/context-compaction/">查看原站</a></div><div class="algo-content prose max-w-[960px] mx-auto" data-docsearch-content="true"><div class="space-y-2 mb-8 pb-6 border-b border-border"><h1 class="algo-page-title scroll-m-20 tracking-tight">如何实现上下文压缩</h1></div><div class="prose dark:prose-invert max-w-none"><div class="bg-purple-50 dark:bg-purple-950/40 text-purple-800 dark:text-purple-200 rounded-lg p-4 my-3"><div class="flex items-center gap-2 font-semibold mb-2 text-purple-900 dark:text-purple-100"><span class="text-purple-500 dark:text-purple-400"><svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"></path></svg></span>一句话总结</div><div class="prose prose-sm max-w-none [&amp;&gt;*:last-child]:mb-0"><p>上下文快满的时候，Claude Code 会让模型把之前的对话写成一份摘要，然后只带着这份摘要继续工作。摘要里要保留用户的原话和当前的进度，文件、计划这些摘要说不清的内容，由程序单独保留下来。</p></div></div>
+<p><span class="inline-flex items-baseline"><a href="https://labuladong.online/zh/ai-coding/basics/messages-and-tokens/">和 LLM 交互：messages 数组和 token</a></span> 里讲过 LLM 是无状态的，要让模型「记住」之前聊了什么，唯一的办法就是把完整对话历史塞进 <code>messages</code> 数组。</p>
+<p>这意味着会话越长，每次请求要发的东西就越多。你和 Claude Code 聊一两个小时，messages 数组里塞着几十轮对话、几百次工具调用、读过的文件原文，token 数能轻松冲到十几万。</p>
+<p>长上下文不仅贵，还会让模型出现「中间迷失」，关键信息淹没在大量历史细节里，回答质量明显下降。更糟的是上下文满了之后，模型就无法回复了，只能给你一个错误信息。</p>
+<p>通用的解法是<strong>上下文压缩</strong>，把太长的对话历史压一压，腾出空间继续聊。Claude Code 作为一个工业级 Coding Agent，这一篇我们就以它为例，看下它在上下文压缩上有哪些做法值得借鉴。</p>
+<p>Claude Code 的压缩有两种触发方式。一种是<strong>手动压缩</strong>，你随时可以敲 <code>/compact</code> 命令主动触发一次，比如自己感觉聊得太多了想总结一下。另一种是<strong>自动压缩</strong>，上下文快满时系统自己跑一次压缩，腾出上下文空间让你继续聊。</p>
+<p>手动压缩和自动压缩触发时机不一样，但是底层原理是一样的。</p>
+<p>压缩的具体做法是什么呢？最朴素的想法是直接丢掉最早的 N 条消息，但这样会丢掉很多关键信息：用户最早提的需求、之前修过的 bug、走过弯路的 debug 痕迹，这些信息里随便丢一条，都可能让模型在后面犯一样的错。</p>
+<p>更聪明的做法是让 LLM 把整段对话压成一份摘要，再基于这份历史对话的摘要继续聊，这样信息的密度更高，关键意图也不会丢。</p>
+<p>Claude Code 走的就是这条路，当触发上下文压缩时，它就会把当前 session 所有对话历史，以及一段压缩 Prompt 发送给模型，要求模型基于会话内容总结一份摘要。然后新开一个上下文窗口，仅保留这份摘要，你就可以继续聊了。</p>
+<p>但这条路还有几个工程问题要解决：哪些信息要保留，哪些需要去除？摘要写成什么样效果才最好？</p>
+<p><strong>说白了就是，压缩 Prompt 要怎么写，才能尽可能保留关键信息，让模型流畅地继续执行任务</strong>？</p>
+<p>我们不妨直接参考 Claude Code，看看它是怎么写压缩命令的，完整 prompt 如下：</p>
+<div data-vip-content="true"><div class="mdx-content" data-mdx-ready="true"><details class="bg-card text-muted-foreground border border-border rounded-lg my-3 group"><summary class="font-semibold text-foreground cursor-pointer select-none px-4 py-3 list-none flex items-center gap-2 [&amp;::-webkit-details-marker]:hidden"><span class="text-muted-foreground"><svg class="w-4 h-4 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></span>展开看完整 compact prompt 原文</summary><div class="prose prose-sm max-w-none px-4 pb-4 pt-0 [&amp;&gt;*:first-child]:mt-0 [&amp;&gt;*:last-child]:mb-0"><div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>CRITICAL: Respond with TEXT ONLY. Do NOT call any tools.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>- Do NOT use Read, Bash, Grep, Glob, Edit, Write, or ANY other tool.</span></span>
+<span class="line"><span>- You already have all the context you need in the conversation above.</span></span>
+<span class="line"><span>- Tool calls will be REJECTED and will waste your only turn — you will fail the task.</span></span>
+<span class="line"><span>- Your entire response must be plain text: an &lt;analysis&gt; block followed by a &lt;summary&gt; block.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Your task is to create a detailed summary of the conversation so far, paying close attention to the user's explicit requests and your previous actions.</span></span>
+<span class="line"><span>This summary should be thorough in capturing technical details, code patterns, and architectural decisions that would be essential for continuing development work without losing context.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Before providing your final summary, wrap your analysis in &lt;analysis&gt; tags to organize your thoughts and ensure you've covered all necessary points. In your analysis process:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>1. Chronologically analyze each message and section of the conversation. For each section thoroughly identify:</span></span>
+<span class="line"><span>   - The user's explicit requests and intents</span></span>
+<span class="line"><span>   - Your approach to addressing the user's requests</span></span>
+<span class="line"><span>   - Key decisions, technical concepts and code patterns</span></span>
+<span class="line"><span>   - Specific details like:</span></span>
+<span class="line"><span>     - file names</span></span>
+<span class="line"><span>     - full code snippets</span></span>
+<span class="line"><span>     - function signatures</span></span>
+<span class="line"><span>     - file edits</span></span>
+<span class="line"><span>   - Errors that you ran into and how you fixed them</span></span>
+<span class="line"><span>   - Pay special attention to specific user feedback that you received, especially if the user told you to do something differently.</span></span>
+<span class="line"><span>2. Double-check for technical accuracy and completeness, addressing each required element thoroughly.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Your summary should include the following sections:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>1. Primary Request and Intent: Capture all of the user's explicit requests and intents in detail</span></span>
+<span class="line"><span>2. Key Technical Concepts: List all important technical concepts, technologies, and frameworks discussed.</span></span>
+<span class="line"><span>3. Files and Code Sections: Enumerate specific files and code sections examined, modified, or created. Pay special attention to the most recent messages and include full code snippets where applicable and include a summary of why this file read or edit is important.</span></span>
+<span class="line"><span>4. Errors and fixes: List all errors that you ran into, and how you fixed them. Pay special attention to specific user feedback that you received, especially if the user told you to do something differently.</span></span>
+<span class="line"><span>5. Problem Solving: Document problems solved and any ongoing troubleshooting efforts.</span></span>
+<span class="line"><span>6. All user messages: List ALL user messages that are not tool results. These are critical for understanding the users' feedback and changing intent.</span></span>
+<span class="line"><span>7. Pending Tasks: Outline any pending tasks that you have explicitly been asked to work on.</span></span>
+<span class="line"><span>8. Current Work: Describe in detail precisely what was being worked on immediately before this summary request, paying special attention to the most recent messages from both user and assistant. Include file names and code snippets where applicable.</span></span>
+<span class="line"><span>9. Optional Next Step: List the next step that you will take that is related to the most recent work you were doing. IMPORTANT: ensure that this step is DIRECTLY in line with the user's most recent explicit requests, and the task you were working on immediately before this summary request. If your last task was concluded, then only list next steps if they are explicitly in line with the users request. Do not start on tangential requests or really old requests that were already completed without confirming with the user first.</span></span>
+<span class="line"><span>                       If there is a next step, include direct quotes from the most recent conversation showing exactly what task you were working on and where you left off. This should be verbatim to ensure there's no drift in task interpretation.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Here's an example of how your output should be structured:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>&lt;example&gt;</span></span>
+<span class="line"><span>&lt;analysis&gt;</span></span>
+<span class="line"><span>[Your thought process, ensuring all points are covered thoroughly and accurately]</span></span>
+<span class="line"><span>&lt;/analysis&gt;</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>&lt;summary&gt;</span></span>
+<span class="line"><span>1. Primary Request and Intent:</span></span>
+<span class="line"><span>   [Detailed description]</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>2. Key Technical Concepts:</span></span>
+<span class="line"><span>   - [Concept 1]</span></span>
+<span class="line"><span>   - [Concept 2]</span></span>
+<span class="line"><span>   - [...]</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>3. Files and Code Sections:</span></span>
+<span class="line"><span>   - [File Name 1]</span></span>
+<span class="line"><span>      - [Summary of why this file is important]</span></span>
+<span class="line"><span>      - [Summary of the changes made to this file, if any]</span></span>
+<span class="line"><span>      - [Important Code Snippet]</span></span>
+<span class="line"><span>   - [File Name 2]</span></span>
+<span class="line"><span>      - [Important Code Snippet]</span></span>
+<span class="line"><span>   - [...]</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>4. Errors and fixes:</span></span>
+<span class="line"><span>    - [Detailed description of error 1]:</span></span>
+<span class="line"><span>      - [How you fixed the error]</span></span>
+<span class="line"><span>      - [User feedback on the error if any]</span></span>
+<span class="line"><span>    - [...]</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>5. Problem Solving:</span></span>
+<span class="line"><span>   [Description of solved problems and ongoing troubleshooting]</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>6. All user messages:</span></span>
+<span class="line"><span>    - [Detailed non tool use user message]</span></span>
+<span class="line"><span>    - [...]</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>7. Pending Tasks:</span></span>
+<span class="line"><span>   - [Task 1]</span></span>
+<span class="line"><span>   - [Task 2]</span></span>
+<span class="line"><span>   - [...]</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>8. Current Work:</span></span>
+<span class="line"><span>   [Precise description of current work]</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>9. Optional Next Step:</span></span>
+<span class="line"><span>   [Optional Next step to take]</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>&lt;/summary&gt;</span></span>
+<span class="line"><span>&lt;/example&gt;</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Please provide your summary based on the conversation so far, following this structure and ensuring precision and thoroughness in your response.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>There may be additional summarization instructions provided in the included context. If so, remember to follow these instructions when creating the above summary. Examples of instructions include:</span></span>
+<span class="line"><span>&lt;example&gt;</span></span>
+<span class="line"><span>## Compact Instructions</span></span>
+<span class="line"><span>When summarizing the conversation focus on typescript code changes and also remember the mistakes you made and how you fixed them.</span></span>
+<span class="line"><span>&lt;/example&gt;</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>&lt;example&gt;</span></span>
+<span class="line"><span># Summary instructions</span></span>
+<span class="line"><span>When you are using compact - please focus on test output and code changes. Include file reads verbatim.</span></span>
+<span class="line"><span>&lt;/example&gt;</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>REMINDER: Do NOT call any tools. Respond with plain text only — an &lt;analysis&gt; block followed by a &lt;summary&gt; block. Tool calls will be rejected and you will fail the task.</span></span></code></pre></div></div></div></details>
+<p>下面会对其中的要点逐个讲解。</p>
+<h2 id="结构化摘要保留原始对话"><a aria-hidden="true" class="anchor-link" href="#结构化摘要保留原始对话" tabindex="-1"><span class="anchor-icon">¶</span></a>结构化摘要，保留原始对话</h2>
+<p>让 LLM 写总结这件事看起来简单，但你直接说「请总结一下我们的对话」，得到的可能会是一段流水账抓不住重点。</p>
+<p>Claude Code 的做法是给一份<strong>严格的结构化要求</strong>，完整 prompt 由头部禁工具约束、主体 9 段结构、输出示例、尾部禁工具提醒拼接而成。</p>
+<p>我们先看其中最核心的「9 段输出结构」的 Prompt：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>Your summary should include the following sections:</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>1. Primary Request and Intent: Capture all of the user's explicit</span></span>
+<span class="line"><span>   requests and intents in detail</span></span>
+<span class="line"><span>2. Key Technical Concepts: List all important technical concepts,</span></span>
+<span class="line"><span>   technologies, and frameworks discussed.</span></span>
+<span class="line"><span>3. Files and Code Sections: Enumerate specific files and code sections</span></span>
+<span class="line"><span>   examined, modified, or created.</span></span>
+<span class="line"><span>4. Errors and fixes: List all errors that you ran into, and how you</span></span>
+<span class="line"><span>   fixed them.</span></span>
+<span class="line"><span>5. Problem Solving: Document problems solved and any ongoing</span></span>
+<span class="line"><span>   troubleshooting efforts.</span></span>
+<span class="line"><span>6. All user messages: List ALL user messages that are not tool results.</span></span>
+<span class="line"><span>   These are critical for understanding the users' feedback and</span></span>
+<span class="line"><span>   changing intent.</span></span>
+<span class="line"><span>7. Pending Tasks: Outline any pending tasks.</span></span>
+<span class="line"><span>8. Current Work: Describe in detail precisely what was being worked on</span></span>
+<span class="line"><span>   immediately before this summary request.</span></span>
+<span class="line"><span>9. Optional Next Step: List the next step that you will take.</span></span></code></pre></div></div>
+<p>每一段都有明确的目的：</p>
+<p>「Primary Request and Intent」放在最前面，强调此次工作的核心目标和意图，是为了<strong>防压完之后跑偏</strong>。模型只要每次回头看摘要，最先映入眼帘的就是用户最初到底想干什么。</p>
+<p>「Files and Code Sections」单独成段，因为代码任务里文件清单是核心线索。「读了哪些文件、改了哪些」这种信息一旦丢了，模型重新开始干活时会到处乱翻。</p>
+<p>「All user messages」这条最关键。<strong>它要求 LLM 把所有用户原话都列出来</strong>，注意是列出原话，不是「总结用户的问题」。</p>
+<p>原因很直白，模型自己复述用户的话很容易曲解或者漏掉关键信息，但列出原话就不会。比如你最早说过「这个功能不要用 XXX 框架」，这条原话留在摘要里，模型在后续工作中还会被它约束。</p>
+<p>同样的「保留原话」思路也用在了「Optional Next Step」上。Prompt 要求 LLM 不仅写出下一步，还要<strong>把最近几条对话原文一字不差地引用出来</strong>（verbatim 这个词就是「逐字、一字不改」的意思）：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>If there is a next step, include direct quotes from the most recent</span></span>
+<span class="line"><span>conversation showing exactly what task you were working on and where</span></span>
+<span class="line"><span>you left off. This should be verbatim to ensure there's no drift in</span></span>
+<span class="line"><span>task interpretation.</span></span></code></pre></div></div>
+<p>摘要里直接放原话，模型重新接手时看到的就是当初的真实对话，不是概括，理解任务时不容易跑偏。</p>
+<p>输出本身也有结构。Claude Code 要求 LLM 把内容包在两段 XML 里，先写一段 <code>&lt;analysis&gt;</code> 当草稿（思考过程），再写正式的 <code>&lt;summary&gt;</code>。压缩之后 <code>&lt;analysis&gt;</code> 部分会被去除，只留 <code>&lt;summary&gt;</code> 作为压缩结果，注入新会话。</p>
+<p>这等于给了模型一段「先打草稿再正式写」的空间，最终摘要质量比一上来就写要好。</p>
+<p>这套思路其实可以套到其他让 LLM 写摘要的场景上：</p>
+<ul>
+<li>与其简单地说「请总结」，不如给一份固定的段落结构，每段说清楚要写什么，关键信息单独成段。</li>
+<li>涉及用户原话、当前进度这类容易丢失的关键信息，就让模型直接引用原话，单独成段</li>
+<li>最后再留一段草稿空间让它先输出 analysis，再输出正式的 summary，质量会比一次成型更好</li>
+</ul>
+<h2 id="摘要还原不了的东西单独保留"><a aria-hidden="true" class="anchor-link" href="#摘要还原不了的东西单独保留" tabindex="-1"><span class="anchor-icon">¶</span></a>摘要还原不了的东西，单独保留</h2>
+<p>摘要再结构化，本质上还是文字概述。有些信息是文字概述还原不了的：</p>
+<ul>
+<li>你刚才让模型读过的某个 800 行的源码文件，摘要里只能写「读了 <code>auth.ts</code>」，但具体代码没了，下次接着改还得重读</li>
+<li><code>.claude/PLAN.md</code> 里的执行计划，是 plan mode（Claude Code 的一种工作模式，会先把执行计划写下来再按计划逐步执行）下模型工作的依据，丢了就乱套</li>
+<li>这次会话用过的 Skill 配置，里面是行为约束指令，丢了模型立刻就失忆</li>
+</ul>
+<p>Claude Code 的做法是<strong>摘要 + 程序保留双管齐下</strong>。压缩之后，除了把摘要注入新会话，还会单独把这些关键状态重新塞回上下文：</p>
+<ul>
+<li><strong>最近读过的文件</strong>：取最近读过的几个，按访问时间排序，总预算 50k token</li>
+<li><strong><code>.claude/PLAN.md</code></strong>：plan mode 下的执行计划，全文注入</li>
+<li><strong>本会话用过的 Skills</strong>：每个 Skill 内容截断到 5k token，整体预算 25k token</li>
+</ul>
+<p>这套做法的本质是<strong>把「能让 LLM 概括」和「不能让 LLM 概括」的内容分开</strong>。意图、决策、bug 修复历史这些适合让 LLM 写摘要；文件原文、计划文件、行为约束这些是结构化的「事实」，让程序自己管比较稳。</p>
+<p>注意每一类都有 token 预算上限。比如最近文件总共 50k 是上限，超过就只保留最新的几个。这是为了保证压缩之后整体 token 数确实降下来了，不会被「单独保留」的部分把上下文又撑爆。</p>
+<p>自己做长会话 Agent 时，摘要不要当万能药用。用户上传的文件、当前任务计划、运行时配置这类关键状态，让代码自己管比交给 LLM 概括靠谱。每一类保留下来的内容都要带 token 上限，否则「单独保留」很容易演变成「等于没压缩」。</p>
+<h2 id="明确禁止调用工具"><a aria-hidden="true" class="anchor-link" href="#明确禁止调用工具" tabindex="-1"><span class="anchor-icon">¶</span></a>明确禁止调用工具</h2>
+<p>LLM 看到一段长对话里有 Read、Grep、Bash 这些工具调用记录，很容易自己又想去翻文件查证。</p>
+<p>但压缩任务的目的「基于现有对话生成一份摘要」，再去调用工具反而可能混入新的主观判断。而且，如果意外调用了写入工具意外修改了文件，那更是灾难。</p>
+<p>所以 Claude Code 的压缩 prompt 头部有一段强约束（<code>NO_TOOLS_PREAMBLE</code>）：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>CRITICAL: Respond with TEXT ONLY. Do NOT call any tools.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>- Do NOT use Read, Bash, Grep, Glob, Edit, Write, or ANY other tool.</span></span>
+<span class="line"><span>- You already have all the context you need in the conversation above.</span></span>
+<span class="line"><span>- Tool calls will be REJECTED and will waste your only turn — you</span></span>
+<span class="line"><span>  will fail the task.</span></span>
+<span class="line"><span>- Your entire response must be plain text: an &lt;analysis&gt; block</span></span>
+<span class="line"><span>  followed by a &lt;summary&gt; block.</span></span></code></pre></div></div>
+<p>注意几个细节：</p>
+<ul>
+<li>开头的 <code>CRITICAL</code> 全大写，着重强调这条约束。</li>
+<li>把常见工具名一个个列出来，避免模型有「XXX 算不算工具？」之类的疑问。</li>
+<li>给出惩罚：「Tool calls will be REJECTED and will waste your only turn」，告诉模型调了工具不仅没用，还会让它任务失败。</li>
+</ul>
+<p>除了开头强调，结尾还会再提醒一次：</p>
+<div class="code-block relative group border border-border rounded-lg overflow-hidden"><div class="!m-0 !p-4 font-mono leading-relaxed overflow-x-auto border-0 bg-transparent [&amp;&gt;pre]:!m-0 [&amp;&gt;pre]:!p-0 [&amp;&gt;pre]:!bg-transparent" style="font-size: var(--mdx-code-size);"><pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>REMINDER: Do NOT call any tools. Respond with plain text only ...</span></span>
+<span class="line"><span>Tool calls will be rejected and you will fail the task.</span></span></code></pre></div></div>
+<p>同一个意思头尾各说一遍，应对的是 LLM 对长 prompt 的开头和结尾注意力最强、中间最弱的特点（业内俗称 lost in the middle）。</p>
+<p>而且这不仅仅是 prompt 层面的软约束，Claude Code 在代码里还加了一道真正的硬拦截：哪怕模型忽略 prompt 强行调工具，调用也会被直接拒绝，整次压缩直接失败。</p>
+<p>所以 prompt 里那句「Tool calls will be REJECTED」并不是吓唬模型，是真的会被拒绝。</p>
+<h2 id="压缩动作也需要上下文"><a aria-hidden="true" class="anchor-link" href="#压缩动作也需要上下文" tabindex="-1"><span class="anchor-icon">¶</span></a>压缩动作也需要上下文</h2>
+<p>压缩不是等到上下文写满了才触发，因为压缩本身其实也是一次 LLM 调用。这次调用要把整段对话历史和压缩 prompt 塞进去当作输入，还要让模型写一份完整的摘要作为输出，两部分都要占上下文的空间。</p>
+<p>换句话说，如果对话已经把 200k 上下文塞满才想到要压缩，那压缩调用自己就没空间写摘要了，反而卡死。</p>
+<p>所以 Claude Code 不会等上下文真正写满才压缩，而是提前预留一块「自动压缩缓冲」，里面包含压缩调用要写的摘要长度（约 20k token）加一段安全余量。对话占用接近这条预留线时，下一次发请求前就会自动跑一次压缩。</p>
+<p>你在 Claude Code 里敲 <code>/context</code> 命令可以直观看到这块预留：</p>
+<p><img alt="" src="../资源/5f673830647419b8d6b4.png"/></p>
+<p>图里 Sonnet 4.6 的 200k 上下文中，Autocompact buffer 占了 33k，这就是 Claude Code 默认给自动压缩留出的空间（约 20k 摘要输出 + 13k 安全缓冲）。所以这个会话「实际可用」的上下文预算其实只有 167k 而不是 200k。</p>
+<h2 id="总结"><a aria-hidden="true" class="anchor-link" href="#总结" tabindex="-1"><span class="anchor-icon">¶</span></a>总结</h2>
+<p>回到开头那个问题：长会话 Agent 会撞墙怎么办？Claude Code 的答案不是单点解法，而是一套组合拳。</p>
+<p>最核心的是让 LLM 写结构化摘要，9 段固定结构加上原原本本的用户原话，保证信息不丢。摘要还原不了的东西（文件、计划、Skill）走程序保留路径，避开 LLM 概括的失真。</p>
+<p>prompt 头尾各加一道禁工具的强约束，确保压缩过程不污染上下文。压缩阈值要先把摘要输出空间扣掉再算，避免到点压缩时连写摘要的预算都没了。最后用重试和断路器兜住压缩本身可能的失败。</p>
+<p>每一条单看都不复杂，合在一起就是 Claude Code 这种成熟 Agent 处理上下文该有的样子。你自己写 Agent 时，这些点一条条对照着实现，能少踩很多坑。</p>
+<p>最后提一句，上下文压缩是事后补救手段。事前更主动的策略其实是 <span class="inline-flex items-baseline"><a href="https://labuladong.online/zh/ai-coding/basics/sub-agent/">Sub Agent：上下文管理的艺术</a></span> 里讲的隔离做法，把脏活留在子上下文里干完，主线干干净净。压缩和隔离配合使用，才能让长会话真的跑得长。</p></div></div></div><div data-article-end="true"></div></div></main></body></html>

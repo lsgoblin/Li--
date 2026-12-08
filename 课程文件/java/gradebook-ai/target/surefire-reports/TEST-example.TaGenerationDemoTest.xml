@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="example.TaGenerationDemoTest" time="0.057" tests="10" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="GBK"/>
+    <property name="java.class.path" value="D:\大三上\课程文件\java\gradebook-ai\target\test-classes;D:\大三上\课程文件\java\gradebook-ai\target\classes;C:\Users\李\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.18.3\jackson-databind-2.18.3.jar;C:\Users\李\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.18.3\jackson-annotations-2.18.3.jar;C:\Users\李\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.18.3\jackson-core-2.18.3.jar;C:\Users\李\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.2\junit-jupiter-5.10.2.jar;C:\Users\李\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;C:\Users\李\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\李\.m2\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;C:\Users\李\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\李\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.2\junit-jupiter-params-5.10.2.jar;C:\Users\李\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.2\junit-jupiter-engine-5.10.2.jar;C:\Users\李\.m2\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar;"/>
+    <property name="java.vm.vendor" value="Oracle Corporation"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://java.oracle.com/"/>
+    <property name="user.timezone" value="Asia/Shanghai"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="CN"/>
+    <property name="sun.boot.library.path" value="C:\Program Files\Java\jdk-21.0.10\bin"/>
+    <property name="sun.java.command" value="D:\temp\surefire13916861005178855909\surefirebooter-20261104151243672_3.jar D:\temp\surefire13916861005178855909 2026-11-04T15-12-43_498-jvmRun1 surefire-20261104151243672_1tmp surefire_0-20261104151243672_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="test" value="TaGenerationDemoTest"/>
+    <property name="surefire.test.class.path" value="D:\大三上\课程文件\java\gradebook-ai\target\test-classes;D:\大三上\课程文件\java\gradebook-ai\target\classes;C:\Users\李\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.18.3\jackson-databind-2.18.3.jar;C:\Users\李\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.18.3\jackson-annotations-2.18.3.jar;C:\Users\李\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.18.3\jackson-core-2.18.3.jar;C:\Users\李\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.2\junit-jupiter-5.10.2.jar;C:\Users\李\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;C:\Users\李\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\李\.m2\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;C:\Users\李\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\李\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.2\junit-jupiter-params-5.10.2.jar;C:\Users\李\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.2\junit-jupiter-engine-5.10.2.jar;C:\Users\李\.m2\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\李"/>
+    <property name="user.language" value="zh"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-01-20"/>
+    <property name="java.home" value="C:\Program Files\Java\jdk-21.0.10"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="D:\大三上\课程文件\java\gradebook-ai"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="D:\temp\surefire13916861005178855909\surefirebooter-20261104151243672_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.10+8-LTS-217"/>
+    <property name="user.name" value="李"/>
+    <property name="stdout.encoding" value="GBK"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="Java(TM) SE Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="Java HotSpot(TM) 64-Bit Server VM"/>
+    <property name="localRepository" value="C:\Users\李\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+    <property name="java.io.tmpdir" value="D:\temp\"/>
+    <property name="java.version" value="21.0.10"/>
+    <property name="user.dir" value="D:\大三上\课程文件\java\gradebook-ai"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="native.encoding" value="GBK"/>
+    <property name="java.library.path" value="C:\Program Files\Java\jdk-21.0.10\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;D:\anaconda3\condabin;C:\Users\李\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\powershell;C:\Users\李\.codex\tmp\arg0-windows\codex-arg0xKpYJc;C:\Users\李\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\libheif\libheif\bin;C:\Users\李\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\jxrlib\jxrlib\bin;C:\Users\李\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\poppler\Library\bin;C:\Users\李\.cache\codex-runtimes\codex-primary-runtime\dependencies\bin\override;D:\Mware_station\bin\;C:\SIMULIA\Commands;C:\Program Files\Microsoft MPI\Bin\;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;D:\新建文件夹\微信web开发者工具\dll;C:\Program ;iles (x86)\Microsoft SQL Server\160\Tools\Binn\;C:\Program Files\Microsoft SQL Server\160\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;D:\anaconda3;D:\anaconda3\Scripts;D:\mingw64\bin;D:\Git\cmd;C:\Program Files\nodejs\;C:\Program Files\CMake\bin;C:\Program Files\dotnet\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files\Docker\Docker\resources\bin;C:\Users\李\AppData\Local\Programs\DeepSeek Harness\resources\runtime\cli\bin;C:\Users\李\.local\bin;D:\cocos2d-x-4.0\templates;D:\cocos2d-x-4.0\tools\cocos2d-console\bin;D:\anaconda3\Library\mingw-w64\bin;D:\anaconda3\Library\usr\bin;D:\anaconda3\Library\bin;C:\Users\李\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\李\AppData\Local\Programs\Python\Python312\;C:\Users\李\AppData\Local\Programs\Python\Launcher\;C:\Users\李\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\powershell;C:\Users\李\AppData\Local\Microsoft\WindowsApps;C:\Users\李\AppData\Local\GitHubDesktop\bin;D:\VScode\Microsoft VS Code\bin;C:\msys64\ucrt64\bin;C:\Users\李\AppData\Roaming\npm;C:\Users\李\.dotnet\tools;C:\Users\李\AppData\Local\Microsoft\WinGet\Packages\astral-sh.uv_Microsoft.Winget.Source_8wekyb3d8bbwe;D:\tools\ffmpeg\ffmpeg-8.1.2-full_build\bin;C:\Users\李\.dotnet\tools;D:\IntelliJ IDEA 2026.2.3\bin;C:\Users\李\AppData\Local\Programs\Ollama;D:\tools\mysql-8.4.13-winx64\bin;C:\Users\李\.cache\codex-runtimes\codex-primary-runtime\dependencies\bin\fallback;C:\Users\李\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin;C:\Users\李\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\git\cmd;C:\Users\李\AppData\Local\OpenAI\Codex\bin\a4e5c06113fae101;C:\Users\李\AppData\Local\OpenAI\Codex\bin\b6c7fc9497179c98;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="GBK"/>
+    <property name="java.vendor" value="Oracle Corporation"/>
+    <property name="java.vm.version" value="21.0.10+8-LTS-217"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="65.0"/>
+  </properties>
+  <testcase name="trimsLeadingAndTrailingWhitespace" classname="example.TaGenerationDemoTest" time="0.018"/>
+  <testcase name="preservesInternalWhitespace" classname="example.TaGenerationDemoTest" time="0.001"/>
+  <testcase name="nonBreakingSpaceIsNotTrimmed" classname="example.TaGenerationDemoTest" time="0.006"/>
+  <testcase name="singleWhitespaceCharacterReturnsEmptyString" classname="example.TaGenerationDemoTest" time="0.001"/>
+  <testcase name="longStringBoundary" classname="example.TaGenerationDemoTest" time="0.003"/>
+  <testcase name="singleCharacterUnchanged" classname="example.TaGenerationDemoTest" time="0.0"/>
+  <testcase name="emptyStringReturnsEmptyString" classname="example.TaGenerationDemoTest" time="0.001"/>
+  <testcase name="whitespaceOnlyReturnsEmptyString" classname="example.TaGenerationDemoTest" time="0.002"/>
+  <testcase name="nullReturnsEmptyString" classname="example.TaGenerationDemoTest" time="0.001"/>
+  <testcase name="alreadyNormalizedValueUnchanged" classname="example.TaGenerationDemoTest" time="0.001"/>
+</testsuite>

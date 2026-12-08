@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2a5a"/>
+      <stop offset="1" stop-color="#0d1633"/>
+    </linearGradient>
+    <radialGradient id="body" cx="0.4" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#ff9ec0"/>
+      <stop offset="1" stop-color="#d94b86"/>
+    </radialGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7a4a24"/>
+      <stop offset="0.5" stop-color="#a96b38"/>
+      <stop offset="1" stop-color="#6b3f1e"/>
+    </linearGradient>
+    <linearGradient id="pipe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9aa3ad"/>
+      <stop offset="0.45" stop-color="#f1f4f7"/>
+      <stop offset="1" stop-color="#7d8791"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- bubbles -->
+  <g fill="none" stroke="#9fc6ff" stroke-opacity="0.5">
+    <circle cx="90" cy="120" r="12"/><circle cx="130" cy="70" r="7"/>
+    <circle cx="700" cy="150" r="14"/><circle cx="740" cy="90" r="8"/>
+    <circle cx="60" cy="300" r="9"/><circle cx="745" cy="320" r="10"/>
+  </g>
+  <!-- floating notes -->
+  <g fill="#ffd86b" font-family="serif" font-size="34">
+    <text x="95" y="210">♪</text><text x="660" y="230">♫</text>
+    <text x="150" y="140" font-size="26">♩</text><text x="615" y="130" font-size="28">♪</text>
+  </g>
+
+  <!-- floor -->
+  <rect y="540" width="800" height="60" fill="#2a2347"/>
+
+  <!-- organ pipes -->
+  <g stroke="#59616a" stroke-width="2">
+    <rect x="190" y="150" width="50" height="230" rx="6" fill="url(#pipe)"/>
+    <rect x="245" y="110" width="50" height="270" rx="6" fill="url(#pipe)"/>
+    <rect x="300" y="70" width="50" height="310" rx="6" fill="url(#pipe)"/>
+    <rect x="355" y="40" width="50" height="340" rx="6" fill="url(#pipe)"/>
+    <rect x="410" y="70" width="50" height="310" rx="6" fill="url(#pipe)"/>
+    <rect x="465" y="110" width="50" height="270" rx="6" fill="url(#pipe)"/>
+    <rect x="520" y="150" width="50" height="230" rx="6" fill="url(#pipe)"/>
+  </g>
+  <g fill="#3b4048">
+    <ellipse cx="215" cy="200" rx="14" ry="8"/><ellipse cx="270" cy="170" rx="14" ry="8"/>
+    <ellipse cx="325" cy="140" rx="14" ry="8"/><ellipse cx="380" cy="115" rx="14" ry="8"/>
+    <ellipse cx="435" cy="140" rx="14" ry="8"/><ellipse cx="490" cy="170" rx="14" ry="8"/>
+    <ellipse cx="545" cy="200" rx="14" ry="8"/>
+  </g>
+
+  <!-- organ cabinet -->
+  <rect x="170" y="370" width="420" height="170" rx="10" fill="url(#wood)" stroke="#4a2a12" stroke-width="3"/>
+  <!-- keyboard shelf -->
+  <rect x="150" y="400" width="460" height="46" rx="6" fill="#4a2a12"/>
+  <rect x="165" y="404" width="430" height="34" fill="#fdfdf5"/>
+  <g stroke="#555" stroke-width="1.5">
+    <path d="M190 404v34M215 404v34M240 404v34M265 404v34M290 404v34M315 404v34M340 404v34M365 404v34M390 404v34M415 404v34M440 404v34M465 404v34M490 404v34M515 404v34M540 404v34M565 404v34"/>
+  </g>
+  <g fill="#1a1a1a">
+    <rect x="204" y="404" width="14" height="22"/><rect x="229" y="404" width="14" height="22"/>
+    <rect x="279" y="404" width="14" height="22"/><rect x="304" y="404" width="14" height="22"/><rect x="329" y="404" width="14" height="22"/>
+    <rect x="379" y="404" width="14" height="22"/><rect x="404" y="404" width="14" height="22"/>
+    <rect x="454" y="404" width="14" height="22"/><rect x="479" y="404" width="14" height="22"/><rect x="504" y="404" width="14" height="22"/>
+    <rect x="554" y="404" width="14" height="22"/>
+  </g>
+  <!-- stops knobs -->
+  <g fill="#e8d9a8" stroke="#4a2a12">
+    <circle cx="205" cy="470" r="9"/><circle cx="240" cy="470" r="9"/><circle cx="275" cy="470" r="9"/>
+    <circle cx="485" cy="470" r="9"/><circle cx="520" cy="470" r="9"/><circle cx="555" cy="470" r="9"/>
+  </g>
+  <!-- pedals -->
+  <g fill="#caa56a" stroke="#4a2a12" stroke-width="2">
+    <rect x="270" y="520" width="26" height="20" rx="3"/><rect x="305" y="520" width="26" height="20" rx="3"/>
+    <rect x="340" y="520" width="26" height="20" rx="3"/><rect x="375" y="520" width="26" height="20" rx="3"/>
+    <rect x="410" y="520" width="26" height="20" rx="3"/><rect x="445" y="520" width="26" height="20" rx="3"/>
+  </g>
+
+  <!-- octopus: tentacles at back/sides -->
+  <g fill="none" stroke="#d94b86" stroke-width="22" stroke-linecap="round">
+    <!-- left arm to keys -->
+    <path d="M330 330 C280 340 250 380 262 405"/>
+    <path d="M345 345 C320 380 330 395 335 405"/>
+    <!-- right arm to keys -->
+    <path d="M430 330 C480 340 510 380 498 405"/>
+    <path d="M415 345 C440 380 430 395 425 405"/>
+    <!-- lower tentacles curling on floor/pedals -->
+    <path d="M335 380 C300 430 240 470 250 530 C255 555 290 545 280 520"/>
+    <path d="M425 380 C470 430 520 470 510 530 C505 555 470 545 480 520"/>
+    <path d="M360 390 C350 450 340 480 350 510" stroke-width="18"/>
+    <path d="M400 390 C410 450 420 480 410 510" stroke-width="18"/>
+  </g>
+  <!-- suckers -->
+  <g fill="#ffd0e1">
+    <circle cx="272" cy="385" r="4"/><circle cx="288" cy="365" r="4"/>
+    <circle cx="488" cy="385" r="4"/><circle cx="472" cy="365" r="4"/>
+    <circle cx="262" cy="460" r="4"/><circle cx="498" cy="460" r="4"/>
+  </g>
+
+  <!-- head -->
+  <ellipse cx="380" cy="250" rx="100" ry="105" fill="url(#body)"/>
+  <ellipse cx="345" cy="195" rx="28" ry="16" fill="#fff" opacity="0.25" transform="rotate(-25 345 195)"/>
+  <!-- spots -->
+  <g fill="#b53870" opacity="0.6">
+    <circle cx="410" cy="190" r="8"/><circle cx="435" cy="215" r="5"/><circle cx="395" cy="170" r="5"/>
+  </g>
+  <!-- eyes -->
+  <g>
+    <ellipse cx="345" cy="270" rx="22" ry="26" fill="#fff"/>
+    <ellipse cx="415" cy="270" rx="22" ry="26" fill="#fff"/>
+    <circle cx="350" cy="276" r="11" fill="#1a1a2e"/>
+    <circle cx="420" cy="276" r="11" fill="#1a1a2e"/>
+    <circle cx="354" cy="271" r="4" fill="#fff"/>
+    <circle cx="424" cy="271" r="4" fill="#fff"/>
+  </g>
+  <!-- eyebrows (dreamy) -->
+  <path d="M322 238 Q345 224 368 238 M392 238 Q415 224 438 238" fill="none" stroke="#8a2457" stroke-width="4" stroke-linecap="round"/>
+  <!-- smile -->
+  <path d="M355 315 Q380 338 405 315" fill="none" stroke="#8a2457" stroke-width="5" stroke-linecap="round"/>
+  <!-- blush -->
+  <ellipse cx="318" cy="308" rx="12" ry="7" fill="#ff6b9a" opacity="0.5"/>
+  <ellipse cx="442" cy="308" rx="12" ry="7" fill="#ff6b9a" opacity="0.5"/>
+
+  <!-- title -->
+  <text x="400" y="580" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#c9d4ff">章鱼管风琴演奏会</text>
+</svg>

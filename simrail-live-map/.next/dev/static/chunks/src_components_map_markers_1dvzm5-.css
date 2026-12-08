@@ -1,0 +1,257 @@
+/* [project]/src/components/map/markers.css [app-client] (css) */
+.srm-marker {
+  background: none !important;
+  border: none !important;
+}
+
+.srm-train {
+  width: var(--size);
+  height: var(--size);
+  cursor: pointer;
+  place-items: center;
+  display: grid;
+  position: relative;
+}
+
+.srm-train__avatar {
+  z-index: 2;
+  border: 2px solid var(--ring);
+  background: #18181b;
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  transition: border-color .2s, box-shadow .2s, transform .16s cubic-bezier(.22, 1, .36, 1);
+  display: block;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 10px #00000080, 0 0 0 1px #0000004d;
+}
+
+.srm-train__avatar img, .srm-train__avatar svg {
+  -o-object-fit: cover;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.srm-train.is-bot .srm-train__avatar {
+  opacity: .88;
+  border-width: 1.5px;
+}
+
+.srm-train:hover .srm-train__avatar {
+  transform: scale(1.1);
+  box-shadow: 0 4px 16px #0009, 0 0 0 3px #ffffff29;
+}
+
+.srm-train.is-selected .srm-train__avatar {
+  box-shadow: 0 4px 20px #000000a6, 0 0 0 3px #ffffff4d;
+}
+
+.srm-train__pointer {
+  z-index: 1;
+  transition: transform .9s cubic-bezier(.33, 1, .68, 1);
+  position: absolute;
+  inset: -5px;
+}
+
+.srm-train__pointer:before {
+  content: "";
+  border-left: 5px solid #0000;
+  border-right: 5px solid #0000;
+  border-bottom: 7px solid var(--ring);
+  filter: drop-shadow(0 1px 2px #0009);
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.srm-train__halo {
+  background: #ffffff29;
+  border-radius: 50%;
+  animation: 2.2s cubic-bezier(.4, 0, .6, 1) infinite srm-halo;
+  position: absolute;
+  inset: -6px;
+}
+
+@keyframes srm-halo {
+  0% {
+    opacity: .7;
+    transform: scale(.75);
+  }
+
+  80%, 100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+.srm-train__label {
+  z-index: 3;
+  color: #f4f4f5;
+  white-space: nowrap;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  background: #09090bd9;
+  border: 1px solid #ffffff14;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.srm-train__speed {
+  z-index: 3;
+  background: var(--ring);
+  color: #09090b;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  border-radius: 3px;
+  padding: 0 4px;
+  font-size: 8.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.srm-station {
+  width: var(--size);
+  height: var(--size);
+  cursor: pointer;
+  place-items: center;
+  display: grid;
+  position: relative;
+}
+
+.srm-station__body {
+  z-index: 2;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  transition: transform .18s cubic-bezier(.22, 1, .36, 1), box-shadow .18s;
+  display: grid;
+  position: relative;
+  overflow: hidden;
+}
+
+.srm-station__body img {
+  -o-object-fit: cover;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+.srm-station:hover .srm-station__body {
+  transform: scale(1.12);
+}
+
+.srm-station.is-player .srm-station__body {
+  color: #181000;
+  background: linear-gradient(160deg, #fbbf24, #f59e0b);
+  border: 2px solid #fbbf24;
+  border-radius: 50%;
+  box-shadow: 0 2px 12px #f59e0b73, 0 0 0 1.5px #00000059;
+}
+
+.srm-station.is-bot .srm-station__body {
+  color: #a1a1aa;
+  background: #09090bd9;
+  border: 1.5px solid #71717abf;
+  border-radius: 5px;
+  box-shadow: 0 2px 8px #00000080;
+}
+
+.srm-station.is-bot.on-light .srm-station__body {
+  color: #3f3f46;
+  background: #ffffffeb;
+  border-color: #52525bcc;
+}
+
+.srm-station.is-selected .srm-station__body {
+  box-shadow: 0 2px 14px #0009, 0 0 0 3px #ffffff4d;
+}
+
+.srm-station__pulse {
+  background: #f59e0b59;
+  border-radius: 50%;
+  animation: 2.6s cubic-bezier(.4, 0, .6, 1) infinite srm-halo;
+  position: absolute;
+  inset: 0;
+}
+
+.srm-station__label {
+  z-index: 3;
+  color: #e4e4e7;
+  letter-spacing: .02em;
+  text-shadow: 0 1px 3px #000000e6, 0 0 6px #000000b3;
+  white-space: nowrap;
+  pointer-events: none;
+  font-size: 9px;
+  font-weight: 600;
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.srm-station.on-light .srm-station__label {
+  color: #18181b;
+  text-shadow: 0 1px 3px #fffffff2, 0 0 6px #ffffffd9;
+}
+
+.srm-station-static {
+  width: var(--size);
+  height: var(--size);
+  cursor: pointer;
+  background: #09090bb3;
+  border: 1.5px solid #71717a99;
+  border-radius: 2px;
+  transition: transform .15s;
+}
+
+.srm-station-static:hover {
+  transform: scale(1.3);
+}
+
+.srm-station-static.on-light {
+  background: #ffffffbf;
+  border-color: #71717ab3;
+}
+
+.srm-station-remote {
+  width: var(--size);
+  height: var(--size);
+  color: #a78bfa;
+  cursor: pointer;
+  background: #09090bd9;
+  border: 1.5px solid #a78bfabf;
+  border-radius: 50%;
+  place-items: center;
+  transition: transform .15s;
+  display: grid;
+  box-shadow: 0 2px 8px #00000073;
+}
+
+.srm-station-remote:hover {
+  transform: scale(1.15);
+}
+
+.srm-station-remote.on-light {
+  background: #ffffffe6;
+}
+
+/*# sourceMappingURL=src_components_map_markers_1dvzm5-.css.map*/
