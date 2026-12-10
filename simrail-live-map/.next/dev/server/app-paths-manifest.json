@@ -1,6 +1,0 @@
-{
-  "/[server]/page": "app/[server]/page.js",
-  "/api/simrail/[resource]/route": "app/api/simrail/[resource]/route.js",
-  "/api/steam/route": "app/api/steam/route.js",
-  "/page": "app/page.js"
-}
