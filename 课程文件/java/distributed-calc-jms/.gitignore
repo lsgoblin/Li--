@@ -1,0 +1,6 @@
+target/
+activemq-data/
+*.log
+.idea/
+*.iml
+.DS_Store

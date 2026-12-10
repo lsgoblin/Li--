@@ -1,0 +1,38 @@
+/* Limit the font to Latin letters so other scripts use the vault's text font. */
+@font-face {
+  font-family: "Obsidian Times New Roman";
+  src: local("TimesNewRomanPSMT"), local("Times New Roman");
+  font-style: normal;
+  font-weight: 400;
+  unicode-range: U+0041-005A, U+0061-007A, U+00C0-00D6, U+00D8-00F6, U+00F8-024F, U+1E00-1EFF;
+}
+
+@font-face {
+  font-family: "Obsidian Times New Roman";
+  src: local("TimesNewRomanPS-BoldMT"), local("Times New Roman Bold");
+  font-style: normal;
+  font-weight: 700;
+  unicode-range: U+0041-005A, U+0061-007A, U+00C0-00D6, U+00D8-00F6, U+00F8-024F, U+1E00-1EFF;
+}
+
+@font-face {
+  font-family: "Obsidian Times New Roman";
+  src: local("TimesNewRomanPS-ItalicMT"), local("Times New Roman Italic");
+  font-style: italic;
+  font-weight: 400;
+  unicode-range: U+0041-005A, U+0061-007A, U+00C0-00D6, U+00D8-00F6, U+00F8-024F, U+1E00-1EFF;
+}
+
+@font-face {
+  font-family: "Obsidian Times New Roman";
+  src: local("TimesNewRomanPS-BoldItalicMT"), local("Times New Roman Bold Italic");
+  font-style: italic;
+  font-weight: 700;
+  unicode-range: U+0041-005A, U+0061-007A, U+00C0-00D6, U+00D8-00F6, U+00F8-024F, U+1E00-1EFF;
+}
+
+.markdown-preview-view,
+.markdown-source-view,
+.markdown-source-view.mod-cm6 .cm-scroller {
+  font-family: "Obsidian Times New Roman", var(--font-text);
+}
