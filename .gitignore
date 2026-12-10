@@ -1,0 +1,76 @@
+# ============================================================
+# 顶层 .gitignore
+# 仓库性质：Obsidian 笔记 + 代码示例的混合工作区
+# 原则：只忽略「可再生成的依赖 / 构建产物 / 系统与编辑器垃圾」。
+#       笔记正文、图片、PDF、源码、配置一律照常跟踪。
+# ============================================================
+
+# ---------- macOS 系统垃圾 ----------
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+__MACOSX/
+
+# ---------- 编辑器 / IDE ----------
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+*.swo
+*~
+
+# ---------- Node.js / Next.js ----------
+node_modules/
+.pnpm-store/
+.yarn/cache/
+.next/
+out/
+.turbo/
+.vercel/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------- Java / Maven / Gradle ----------
+target/
+build/
+.gradle/
+*.class
+*.jar
+*.war
+*.ear
+activemq-data/
+hs_err_pid*.log
+replay_pid*.log
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ---------- 日志 / 临时文件 ----------
+*.log
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+
+# ---------- Obsidian 本机相关状态 ----------
+# 只忽略与本机窗口布局/缓存绑定的文件；
+# 插件、主题、快捷键等 .obsidian 配置照常跟踪，方便多端同步
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
