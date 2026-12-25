@@ -1,5 +1,5 @@
-/* Li-Agent reading notes. Opt in with cssclasses: [li-agent-cards]. */
-.li-agent-cards {
+/* Vault-wide Markdown card styles. */
+:is(.markdown-preview-view, .markdown-source-view) {
   --lac-surface: #f3f3f3;
   --lac-line: #e6e6e6;
   --lac-ink: #202124;
@@ -12,7 +12,7 @@
   --lac-face: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
   --lac-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='8' width='13' height='13' rx='3'/%3E%3Cpath d='M8 8V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2'/%3E%3C/svg%3E");
 }
-.theme-dark .li-agent-cards {
+.theme-dark :is(.markdown-preview-view, .markdown-source-view) {
   --lac-surface: #252629;
   --lac-line: #3a3c41;
   --lac-ink: #ededef;
@@ -25,8 +25,8 @@
 }
 
 /* Reading view. Reserve header space without putting any text in the copy buffer. */
-.li-agent-cards.markdown-rendered pre:has(> code),
-.li-agent-cards.markdown-source-view.is-live-preview .HyperMD-codeblock {
+.markdown-rendered pre:has(> code),
+.markdown-source-view.is-live-preview .HyperMD-codeblock {
   --code-background: var(--lac-surface);
   --code-normal: var(--lac-ink);
   --code-keyword: var(--lac-pink);
@@ -43,7 +43,7 @@
   font-variant-ligatures: none;
   color: var(--lac-ink);
 }
-.li-agent-cards.markdown-rendered pre:has(> code) {
+.markdown-rendered pre:has(> code) {
   --lac-lang: "Code";
   position: relative;
   background: var(--lac-surface);
@@ -51,20 +51,20 @@
   border-radius: 19px;
   padding: 46px 20px 17px;
 }
-.li-agent-cards.markdown-rendered pre > code {
+.markdown-rendered pre > code {
   font: inherit;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   background: transparent;
   padding: 0;
 }
-.li-agent-cards.markdown-rendered pre:has(> code.language-python) { --lac-lang: "Python"; }
-.li-agent-cards.markdown-rendered pre:has(> code.language-bash) { --lac-lang: "Bash"; }
-.li-agent-cards.markdown-rendered pre:has(> code.language-shell) { --lac-lang: "Shell"; }
-.li-agent-cards.markdown-rendered pre:has(> code.language-json) { --lac-lang: "JSON"; }
-.li-agent-cards.markdown-rendered pre:has(> code.language-toml) { --lac-lang: "TOML"; }
-.li-agent-cards.markdown-rendered pre:has(> code.language-text) { --lac-lang: "Text"; }
-.li-agent-cards.markdown-rendered pre:has(> code)::before {
+.markdown-rendered pre:has(> code.language-python) { --lac-lang: "Python"; }
+.markdown-rendered pre:has(> code.language-bash) { --lac-lang: "Bash"; }
+.markdown-rendered pre:has(> code.language-shell) { --lac-lang: "Shell"; }
+.markdown-rendered pre:has(> code.language-json) { --lac-lang: "JSON"; }
+.markdown-rendered pre:has(> code.language-toml) { --lac-lang: "TOML"; }
+.markdown-rendered pre:has(> code.language-text) { --lac-lang: "Text"; }
+.markdown-rendered pre:has(> code)::before {
   content: "</>  " var(--lac-lang);
   position: absolute;
   top: 12px;
@@ -74,7 +74,7 @@
   white-space: pre;
   user-select: none;
 }
-.li-agent-cards.markdown-rendered pre > button.copy-code-button {
+.markdown-rendered pre > button.copy-code-button {
   display: flex !important;
   align-items: center;
   justify-content: center;
@@ -90,39 +90,39 @@
   font-size: 0;
   cursor: pointer;
 }
-.li-agent-cards.markdown-rendered pre > button.copy-code-button svg { display: none; }
-.li-agent-cards.markdown-rendered pre > button.copy-code-button::before,
-.li-agent-cards.markdown-source-view.is-live-preview .code-block-flair::after {
+.markdown-rendered pre > button.copy-code-button svg { display: none; }
+.markdown-rendered pre > button.copy-code-button::before,
+.markdown-source-view.is-live-preview .code-block-flair::after {
   content: "";
   width: 17px;
   height: 17px;
   background: currentColor;
   mask: var(--lac-copy) center / contain no-repeat;
 }
-.li-agent-cards.markdown-rendered pre > button.copy-code-button:active { color: var(--lac-green); }
+.markdown-rendered pre > button.copy-code-button:active { color: var(--lac-green); }
 
 /* Live Preview uses individual lines with a background layer. */
-.li-agent-cards.markdown-source-view.is-live-preview {
+.markdown-source-view.is-live-preview {
   --code-radius: 19px;
   --code-border-width: 1px;
   --code-border-color: var(--lac-line);
   --code-padding-x: 20px;
 }
-.li-agent-cards.markdown-source-view.is-live-preview .HyperMD-codeblock-bg {
+.markdown-source-view.is-live-preview .HyperMD-codeblock-bg {
   --code-background: var(--lac-surface);
   background-color: var(--lac-surface);
 }
-.li-agent-cards.markdown-source-view.is-live-preview .cm-line.HyperMD-codeblock-begin {
+.markdown-source-view.is-live-preview .cm-line.HyperMD-codeblock-begin {
   min-height: 45px;
   padding-top: 10px;
 }
-.li-agent-cards.markdown-source-view.is-live-preview .cm-line.HyperMD-codeblock-end {
+.markdown-source-view.is-live-preview .cm-line.HyperMD-codeblock-end {
   min-height: 16px;
 }
-.li-agent-cards.markdown-source-view.is-live-preview .cm-line:is(.HyperMD-codeblock-begin,.HyperMD-codeblock-end):not(.cm-active) :is(.cm-formatting-code-block, .cm-hmd-codeblock, .cm-formatting-code-block-begin, .cm-formatting-code-block-end) {
+.markdown-source-view.is-live-preview .cm-line:is(.HyperMD-codeblock-begin,.HyperMD-codeblock-end):not(.cm-active) :is(.cm-formatting-code-block, .cm-hmd-codeblock, .cm-formatting-code-block-begin, .cm-formatting-code-block-end) {
   color: transparent;
 }
-.li-agent-cards.markdown-source-view.is-live-preview .code-block-flair {
+.markdown-source-view.is-live-preview .code-block-flair {
   display: flex;
   align-items: center;
   gap: 9px;
@@ -135,90 +135,90 @@
   border-radius: 9px;
   cursor: pointer;
 }
-.li-agent-cards.markdown-source-view.is-live-preview .code-block-flair::before {
+.markdown-source-view.is-live-preview .code-block-flair::before {
   content: "</>";
   font: 600 14px/1 var(--lac-face);
 }
-.li-agent-cards.markdown-source-view.is-live-preview .code-block-flair::after { margin-left: auto; }
-.li-agent-cards.markdown-source-view.is-live-preview .cm-active.HyperMD-codeblock-begin .code-block-flair { inset-inline-start: auto; }
-.li-agent-cards.markdown-source-view.is-live-preview .code-block-flair:hover { background: transparent; color: var(--lac-purple); }
-.li-agent-cards :is(pre > code, .cm-line.HyperMD-codeblock) :is(.token.class-name,.token.builtin,.token.function,.cm-builtin,.cm-def,.cm-type,.cm-property) { color: var(--lac-purple); }
-.li-agent-cards :is(pre > code, .cm-line.HyperMD-codeblock) :is(.token.keyword,.cm-keyword) { color: var(--lac-pink); }
-.li-agent-cards :is(pre > code, .cm-line.HyperMD-codeblock) :is(.token.string,.cm-string,.cm-string-2) { color: var(--lac-green); }
-.li-agent-cards :is(pre > code, .cm-line.HyperMD-codeblock) :is(.token.number,.token.boolean,.cm-number,.cm-atom) { color: var(--lac-rust); }
-.li-agent-cards :is(pre > code, .cm-line.HyperMD-codeblock) :is(.token.decorator,.cm-meta) { color: var(--lac-amber); }
-.li-agent-cards :is(pre > code, .cm-line.HyperMD-codeblock) :is(.token.operator,.token.punctuation,.cm-operator,.cm-variable) { color: var(--lac-ink); }
+.markdown-source-view.is-live-preview .code-block-flair::after { margin-left: auto; }
+.markdown-source-view.is-live-preview .cm-active.HyperMD-codeblock-begin .code-block-flair { inset-inline-start: auto; }
+.markdown-source-view.is-live-preview .code-block-flair:hover { background: transparent; color: var(--lac-purple); }
+:is(.markdown-preview-view, .markdown-source-view) :is(pre > code, .cm-line.HyperMD-codeblock) :is(.token.class-name,.token.builtin,.token.function,.cm-builtin,.cm-def,.cm-type,.cm-property) { color: var(--lac-purple); }
+:is(.markdown-preview-view, .markdown-source-view) :is(pre > code, .cm-line.HyperMD-codeblock) :is(.token.keyword,.cm-keyword) { color: var(--lac-pink); }
+:is(.markdown-preview-view, .markdown-source-view) :is(pre > code, .cm-line.HyperMD-codeblock) :is(.token.string,.cm-string,.cm-string-2) { color: var(--lac-green); }
+:is(.markdown-preview-view, .markdown-source-view) :is(pre > code, .cm-line.HyperMD-codeblock) :is(.token.number,.token.boolean,.cm-number,.cm-atom) { color: var(--lac-rust); }
+:is(.markdown-preview-view, .markdown-source-view) :is(pre > code, .cm-line.HyperMD-codeblock) :is(.token.decorator,.cm-meta) { color: var(--lac-amber); }
+:is(.markdown-preview-view, .markdown-source-view) :is(pre > code, .cm-line.HyperMD-codeblock) :is(.token.operator,.token.punctuation,.cm-operator,.cm-variable) { color: var(--lac-ink); }
 
 
 
 /* Li-Agent typography: reading view and Live Preview. */
-:is(.markdown-preview-view, .markdown-source-view).li-agent-cards,
-.markdown-source-view.mod-cm6.li-agent-cards .cm-scroller,
-.li-agent-cards :is(.callout-title, .callout-content, th, td) {
+:is(.markdown-preview-view, .markdown-source-view):is(.markdown-preview-view, .markdown-source-view),
+.markdown-source-view.mod-cm6:is(.markdown-preview-view, .markdown-source-view) .cm-scroller,
+:is(.markdown-preview-view, .markdown-source-view) :is(.callout-title, .callout-content, th, td) {
   font-family: "Obsidian Times New Roman", "Songti SC", "STSong", "SimSun", serif;
 }
 
-.li-agent-cards :is(code, pre, .cm-inline-code, .HyperMD-codeblock) {
+:is(.markdown-preview-view, .markdown-source-view) :is(code, pre, .cm-inline-code, .HyperMD-codeblock) {
   font-family: var(--lac-face), "Songti SC", "SimSun", monospace;
 }
 
 /* Obsidian uses RGB triplets for callout icons, titles and translucent fills. */
-.li-agent-cards .callout[data-callout="note"] {
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="note"] {
   --callout-color: 78, 98, 121; /* #4E6279 */
 }
-.li-agent-cards .callout[data-callout="abstract"],
-.li-agent-cards .callout[data-callout="summary"],
-.li-agent-cards .callout[data-callout="tldr"] {
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="abstract"],
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="summary"],
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="tldr"] {
   --callout-color: 69, 109, 104; /* #456D68 */
 }
-.li-agent-cards .callout[data-callout="info"] {
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="info"] {
   --callout-color: 65, 107, 128; /* #416B80 */
 }
-.li-agent-cards .callout[data-callout="todo"] {
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="todo"] {
   --callout-color: 80, 94, 136; /* #505E88 */
 }
-.li-agent-cards .callout[data-callout="tip"],
-.li-agent-cards .callout[data-callout="hint"],
-.li-agent-cards .callout[data-callout="important"] {
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="tip"],
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="hint"],
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="important"] {
   --callout-color: 85, 115, 77; /* #55734D */
 }
-.li-agent-cards .callout[data-callout="success"],
-.li-agent-cards .callout[data-callout="check"],
-.li-agent-cards .callout[data-callout="done"] {
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="success"],
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="check"],
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="done"] {
   --callout-color: 63, 107, 87; /* #3F6B57 */
 }
-.li-agent-cards .callout[data-callout="question"],
-.li-agent-cards .callout[data-callout="help"],
-.li-agent-cards .callout[data-callout="faq"] {
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="question"],
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="help"],
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="faq"] {
   --callout-color: 137, 101, 64; /* #896540 */
 }
-.li-agent-cards .callout[data-callout="warning"],
-.li-agent-cards .callout[data-callout="caution"],
-.li-agent-cards .callout[data-callout="attention"] {
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="warning"],
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="caution"],
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="attention"] {
   --callout-color: 156, 91, 53; /* #9C5B35 */
 }
-.li-agent-cards .callout[data-callout="failure"],
-.li-agent-cards .callout[data-callout="fail"],
-.li-agent-cards .callout[data-callout="missing"] {
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="failure"],
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="fail"],
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="missing"] {
   --callout-color: 150, 82, 85; /* #965255 */
 }
-.li-agent-cards .callout[data-callout="danger"],
-.li-agent-cards .callout[data-callout="error"] {
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="danger"],
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="error"] {
   --callout-color: 140, 61, 75; /* #8C3D4B */
 }
-.li-agent-cards .callout[data-callout="bug"] {
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="bug"] {
   --callout-color: 135, 89, 110; /* #87596E */
 }
-.li-agent-cards .callout[data-callout="example"] {
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="example"] {
   --callout-color: 112, 91, 131; /* #705B83 */
 }
-.li-agent-cards .callout[data-callout="quote"],
-.li-agent-cards .callout[data-callout="cite"] {
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="quote"],
+:is(.markdown-preview-view, .markdown-source-view) .callout[data-callout="cite"] {
   --callout-color: 106, 100, 96; /* #6A6460 */
 }
 
 /* Three horizontal rules: top, header separator, bottom. */
-.li-agent-cards table {
+:is(.markdown-preview-view, .markdown-source-view) table {
   border-collapse: collapse !important;
   border: none !important;
   box-shadow: none !important;
@@ -229,20 +229,20 @@
   --lac-rule: var(--text-normal);
 }
 
-.li-agent-cards table :is(thead, tbody, tr, th, td) {
+:is(.markdown-preview-view, .markdown-source-view) table :is(thead, tbody, tr, th, td) {
   border: none !important;
   background-color: transparent !important;
 }
 
-.li-agent-cards table thead tr:first-child > :is(th, td) {
+:is(.markdown-preview-view, .markdown-source-view) table thead tr:first-child > :is(th, td) {
   border-top: 2px solid var(--lac-rule) !important;
 }
 
-.li-agent-cards table thead tr:last-child > :is(th, td) {
+:is(.markdown-preview-view, .markdown-source-view) table thead tr:last-child > :is(th, td) {
   border-bottom: 1px solid var(--lac-rule) !important;
 }
 
-.li-agent-cards table tbody:last-child tr:last-child > :is(td, th) {
+:is(.markdown-preview-view, .markdown-source-view) table tbody:last-child tr:last-child > :is(td, th) {
   border-bottom: 2px solid var(--lac-rule) !important;
 }
 
@@ -356,7 +356,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   font-display: swap;
 }
 
-.li-agent-cards .mermaid {
+:is(.markdown-preview-view, .markdown-source-view) .mermaid {
   --lac-diagram-face: "Caveat", "Li Diagram Kai", "Songti SC", "STSong", "SimSun", serif;
   --mermaid-font: var(--lac-diagram-face);
   --lac-node: #dae8fc;
@@ -368,7 +368,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   --lac-text: #202124;
 }
 
-.theme-dark .li-agent-cards .mermaid {
+.theme-dark :is(.markdown-preview-view, .markdown-source-view) .mermaid {
   --lac-node: #24384e;
   --lac-outline: #94b8de;
   --lac-choice: #473c25;
@@ -378,52 +378,52 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   --lac-text: #f1f3f5;
 }
 
-.li-agent-cards .mermaid :is(svg, text, tspan, foreignObject, div, span, p) {
+:is(.markdown-preview-view, .markdown-source-view) .mermaid :is(svg, text, tspan, foreignObject, div, span, p) {
   font-family: var(--lac-diagram-face) !important;
 }
 
-.li-agent-cards .mermaid svg :is(text, tspan) {
+:is(.markdown-preview-view, .markdown-source-view) .mermaid svg :is(text, tspan) {
   fill: var(--lac-text) !important;
 }
 
-.li-agent-cards .mermaid :is(.nodeLabel, .edgeLabel, .cluster-label, foreignObject, foreignObject *) {
+:is(.markdown-preview-view, .markdown-source-view) .mermaid :is(.nodeLabel, .edgeLabel, .cluster-label, foreignObject, foreignObject *) {
   color: var(--lac-text) !important;
 }
 
-.li-agent-cards .mermaid svg :is(.node rect, .node circle, .node ellipse, rect.actor, .activation0, .activation1, .activation2) {
+:is(.markdown-preview-view, .markdown-source-view) .mermaid svg :is(.node rect, .node circle, .node ellipse, rect.actor, .activation0, .activation1, .activation2) {
   fill: var(--lac-node) !important;
   stroke: var(--lac-outline) !important;
   stroke-width: 1.5px !important;
 }
 
-.li-agent-cards .mermaid svg :is(.node rect, rect.actor) {
+:is(.markdown-preview-view, .markdown-source-view) .mermaid svg :is(.node rect, rect.actor) {
   rx: 7px;
   ry: 7px;
 }
 
-.li-agent-cards .mermaid svg :is(.node polygon, .note, .labelBox) {
+:is(.markdown-preview-view, .markdown-source-view) .mermaid svg :is(.node polygon, .note, .labelBox) {
   fill: var(--lac-choice) !important;
   stroke: var(--lac-choice-line) !important;
 }
 
-.li-agent-cards .mermaid svg .cluster rect {
+:is(.markdown-preview-view, .markdown-source-view) .mermaid svg .cluster rect {
   fill: var(--lac-group) !important;
   stroke: var(--lac-link) !important;
   rx: 8px;
   ry: 8px;
 }
 
-.li-agent-cards .mermaid svg :is(.flowchart-link, .messageLine0, .messageLine1, .actor-line) {
+:is(.markdown-preview-view, .markdown-source-view) .mermaid svg :is(.flowchart-link, .messageLine0, .messageLine1, .actor-line) {
   stroke: var(--lac-link) !important;
   stroke-width: 1.5px !important;
   stroke-linejoin: round;
 }
 
-.li-agent-cards .mermaid svg marker path {
+:is(.markdown-preview-view, .markdown-source-view) .mermaid svg marker path {
   fill: var(--lac-link) !important;
   stroke: var(--lac-link) !important;
 }
 
-.li-agent-cards .mermaid .edgeLabel :is(p, span) {
+:is(.markdown-preview-view, .markdown-source-view) .mermaid .edgeLabel :is(p, span) {
   background-color: var(--background-primary) !important;
 }

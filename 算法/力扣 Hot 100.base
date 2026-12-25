@@ -1,0 +1,55 @@
+filters:
+  and:
+    - file.inFolder("算法/力扣 Hot 100")
+    - file.ext == "md"
+properties:
+  file.name:
+    displayName: 题目
+  note.status:
+    displayName: 刷题状态
+views:
+  - type: table
+    name: 全部题目
+    order:
+      - file.name
+      - status
+      - 专题
+      - 难度
+      - 题解
+    sort:
+      - property: 顺序
+        direction: ASC
+    columnSize:
+      file.name: 310
+  - type: table
+    name: 待重做
+    filters:
+      and:
+        - status == "待重做"
+    order:
+      - file.name
+      - status
+      - 专题
+      - 难度
+      - 题解
+    sort:
+      - property: 顺序
+        direction: ASC
+    columnSize:
+      file.name: 310
+  - type: table
+    name: 未标记
+    filters:
+      and:
+        - ""
+    order:
+      - file.name
+      - status
+      - 专题
+      - 难度
+      - 题解
+    sort:
+      - property: 顺序
+        direction: ASC
+    columnSize:
+      file.name: 310
