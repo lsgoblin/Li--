@@ -1,6 +1,7 @@
 {
   "showRibbon": false,
   "enabledCssSnippets": [
-    "english-times-new-roman"
+    "english-times-new-roman",
+    "li-agent-code-cards"
   ]
 }
